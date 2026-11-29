@@ -1,0 +1,6 @@
+source_route_id,route_unit,reason
+BX18,BX18AB,Pre-redesign route; January 2023 is excluded from estimation
+BX18A,BX18AB,Post-redesign branch of treated corridor
+BX18B,BX18AB,Post-redesign branch of treated corridor
+S46,S46_S96,Local member of treated local/limited pair
+S96,S46_S96,Limited member of treated local/limited pair

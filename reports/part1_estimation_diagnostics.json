@@ -1,0 +1,59 @@
+{
+  "selected_donors": {
+    "B60": 20,
+    "BX18AB": 20,
+    "M116": 20,
+    "Q4": 20,
+    "S46_S96": 20
+  },
+  "spillover_exclusions": {
+    "B60": 0,
+    "BX18AB": 0,
+    "M116": 0,
+    "Q4": 3,
+    "S46_S96": 1
+  },
+  "optimizer_failures": 0,
+  "speed_pre_fit_above_5_percent": [],
+  "outcomes_with_pre_fit_above_10_percent": [
+    {
+      "treated_route": "BX18AB",
+      "outcome": "actual_peak_trips_index"
+    },
+    {
+      "treated_route": "BX18AB",
+      "outcome": "scheduled_peak_trips_index"
+    }
+  ],
+  "placebo_date_effects_pct": {
+    "B60": 0.5467094865904673,
+    "BX18AB": -0.3739959049655403,
+    "M116": 0.7852160774631805,
+    "Q4": -0.6835599099198187,
+    "S46_S96": 1.6216783419181566
+  },
+  "leave_one_out_effect_ranges_pct": {
+    "B60": {
+      "min": -2.8720053777807157,
+      "max": -2.6263391360506594
+    },
+    "BX18AB": {
+      "min": 0.13210403333588794,
+      "max": 0.5999731290297858
+    },
+    "M116": {
+      "min": 0.38226330221187776,
+      "max": 1.0434293364381155
+    },
+    "Q4": {
+      "min": -3.946858033902476,
+      "max": -1.5339867542532166
+    },
+    "S46_S96": {
+      "min": -1.4863352761755182,
+      "max": 1.5421202838018961
+    }
+  },
+  "reliability_outcomes_included": false,
+  "ridership_effect_estimated": false
+}

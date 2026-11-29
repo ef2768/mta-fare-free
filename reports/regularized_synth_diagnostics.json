@@ -1,0 +1,5 @@
+{
+  "all_optimizers_succeeded": true,
+  "lambda_selection_uses_pilot_data": false,
+  "reliability_outcomes_included": false
+}

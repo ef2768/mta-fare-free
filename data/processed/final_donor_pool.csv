@@ -1,0 +1,1251 @@
+treated_route,donor_route,borough,same_borough,complete_pre_period,complete_analysis_window,shared_stops,stop_overlap_share,spillover_excluded,passes_hard_rules,exclusion_reasons,pre_distance,selected_final
+B60,B1,Brooklyn,True,True,True,0,0.0,False,True,,1.3931165130403875,True
+B60,B100,Brooklyn,True,True,True,0,0.0,False,True,,3.8529596258059766,False
+B60,B103,Brooklyn,True,True,True,0,0.0,False,True,,3.1206599798391785,False
+B60,B11,Brooklyn,True,True,True,0,0.0,False,True,,3.2433346432141192,False
+B60,B12,Brooklyn,True,True,True,0,0.0,False,True,,2.630777367685255,False
+B60,B13,Brooklyn,True,True,True,0,0.0,False,True,,1.898320578879455,False
+B60,B14,Brooklyn,True,True,True,0,0.0,False,True,,1.0242279721760277,True
+B60,B15,Brooklyn,True,True,True,0,0.0,False,True,,1.3904121545832047,True
+B60,B16,Brooklyn,True,True,True,0,0.0,False,True,,2.8355087395301384,False
+B60,B17,Brooklyn,True,True,True,0,0.0,False,True,,1.4740442055959664,True
+B60,B2,Brooklyn,True,True,True,0,0.0,False,True,,3.972835735424461,False
+B60,B20,Brooklyn,True,True,True,0,0.0,False,True,,1.2922572308271405,True
+B60,B24,Brooklyn,True,True,True,0,0.0,False,True,,3.1009902901705715,False
+B60,B25,Brooklyn,True,True,True,0,0.0,False,True,,1.3333341901964402,True
+B60,B26,Brooklyn,True,True,True,0,0.0,False,True,,1.950101023668573,False
+B60,B3,Brooklyn,True,True,True,0,0.0,False,True,,1.781701416647625,False
+B60,B31,Brooklyn,True,True,True,0,0.0,False,True,,4.209378120863893,False
+B60,B32,Brooklyn,True,True,True,0,0.0,False,True,,4.116494099520956,False
+B60,B35,Brooklyn,True,True,True,0,0.0,False,True,,2.0225483949023295,False
+B60,B36,Brooklyn,True,True,True,0,0.0,False,True,,1.4529701475326369,True
+B60,B37,Brooklyn,True,True,True,0,0.0,False,True,,2.5155657956918884,False
+B60,B38,Brooklyn,True,True,True,0,0.0,False,True,,2.913612017678739,False
+B60,B39,Brooklyn,True,True,True,2,0.5,False,True,,10.052872834619317,False
+B60,B4,Brooklyn,True,True,True,0,0.0,False,True,,1.6142458053192517,True
+B60,B41,Brooklyn,True,True,True,0,0.0,False,True,,3.0150628753502344,False
+B60,B42,Brooklyn,True,True,True,0,0.0,False,True,,2.2379500086219553,False
+B60,B43,Brooklyn,True,True,True,0,0.0,False,True,,1.760300365971292,True
+B60,B44,Brooklyn,True,True,True,0,0.0,False,True,,2.656796550968652,False
+B60,B44+,Brooklyn,True,True,True,0,0.0,False,True,,4.231741013261444,False
+B60,B45,Brooklyn,True,True,True,0,0.0,False,True,,1.5838818647835415,True
+B60,B46,Brooklyn,True,True,True,0,0.0,False,True,,1.8157950007374817,False
+B60,B46+,Brooklyn,True,True,True,0,0.0,False,True,,3.6718975796668536,False
+B60,B47,Brooklyn,True,True,True,0,0.0,False,True,,1.1165710685652674,True
+B60,B48,Brooklyn,True,True,True,0,0.0,False,True,,3.4029890478598603,False
+B60,B49,Brooklyn,True,True,True,0,0.0,False,True,,2.866055189342647,False
+B60,B52,Brooklyn,True,True,True,0,0.0,False,True,,2.4993590859026176,False
+B60,B54,Brooklyn,True,True,True,0,0.0,False,True,,3.0470871724938644,False
+B60,B57,Brooklyn,True,True,True,0,0.0,False,True,,1.692649104115734,True
+B60,B6,Brooklyn,True,True,True,1,0.05555555555555555,False,True,,4.222513371885823,False
+B60,B61,Brooklyn,True,True,True,0,0.0,False,True,,1.734413447015549,True
+B60,B62,Brooklyn,True,True,True,0,0.0,False,True,,1.5590373593849485,True
+B60,B63,Brooklyn,True,True,True,0,0.0,False,True,,1.9077089701361234,False
+B60,B64,Brooklyn,True,True,True,0,0.0,False,True,,2.7797768763930892,False
+B60,B65,Brooklyn,True,True,True,0,0.0,False,True,,3.256394863539113,False
+B60,B67,Brooklyn,True,True,True,0,0.0,False,True,,2.0447704119335453,False
+B60,B68,Brooklyn,True,True,True,0,0.0,False,True,,1.6156570749203967,True
+B60,B69,Brooklyn,True,True,True,0,0.0,False,True,,1.7336315270306184,True
+B60,B7,Brooklyn,True,True,True,0,0.0,False,True,,3.378347899780163,False
+B60,B70,Brooklyn,True,True,True,0,0.0,False,True,,1.096177554530949,True
+B60,B74,Brooklyn,True,True,True,0,0.0,False,True,,4.1503244865280475,False
+B60,B8,Brooklyn,True,True,True,0,0.0,False,True,,1.0365295824373981,True
+B60,B82,Brooklyn,True,True,True,0,0.0,False,True,,1.5301703958008404,True
+B60,B82+,Brooklyn,True,True,True,0,0.0,False,True,,3.5305937740734965,False
+B60,B83,Brooklyn,True,True,True,0,0.0,False,True,,1.8770894963046352,False
+B60,B84,Brooklyn,True,True,True,0,0.0,False,True,,5.563454258790735,False
+B60,B9,Brooklyn,True,True,True,0,0.0,False,True,,1.6081009902207253,True
+B60,BX1,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX10,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX11,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX12,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX12+,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX13,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX15,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX16,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX17,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX19,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX2,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX20,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX21,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX22,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX23,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX24,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX25,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX26,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX27,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX28,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX29,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX3,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX30,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX31,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX32,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX33,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX34,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX35,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX36,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX38,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX39,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX4,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX40,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX41,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX41+,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX42,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX46,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX4A,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX5,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX6,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX6+,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX7,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX8,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,BX9,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M1,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M10,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M100,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M101,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M102,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M103,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M104,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M106,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M11,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M12,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M125,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M14A+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M14D+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M15,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M15+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M2,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M20,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M21,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M22,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M23+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M3,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M31,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M34+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M34A+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M35,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M4,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M42,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M5,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M50,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M55,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M57,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M60+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M66,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M7,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M72,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M79+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M8,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M86+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M9,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M96,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,M98,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q1,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q10,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q100,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q101,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q102,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q103,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q104,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q11,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q110,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q111,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q112,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q113,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q114,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q12,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q13,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q15,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q15A,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q16,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q17,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q18,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q19,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q2,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q20A,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q20B,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q21,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q22,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q23,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q24,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q25,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q26,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q27,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q28,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q29,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q3,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q30,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q31,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q32,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q33,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q34,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q35,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q36,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q37,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q38,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q39,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q40,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q41,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q42,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q43,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q44+,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q46,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q47,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q48,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q49,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q5,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q50,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q52+,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q53+,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q54,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q55,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q56,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q58,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q59,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q6,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q60,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q64,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q65,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q66,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q67,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q69,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q7,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q70+,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q72,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q76,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q77,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q8,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q83,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q84,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q85,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q88,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,Q9,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+B60,S40,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+B60,S42,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+B60,S44,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+B60,S48,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+B60,S51,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+B60,S52,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+B60,S53,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+B60,S54,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+B60,S55,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+B60,S56,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+B60,S57,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+B60,S59,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+B60,S61,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+B60,S62,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+B60,S66,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+B60,S74,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+B60,S76,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+B60,S78,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+B60,S79+,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+B60,S81,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+B60,S84,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+B60,S86,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+B60,S89,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+B60,S90,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+B60,S91,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+B60,S92,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+B60,S93,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+B60,S94,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+B60,S98,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B1,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B100,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B103,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B11,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B12,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B13,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B14,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B15,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B16,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B17,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B2,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B20,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B24,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B25,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B26,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B3,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B31,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B32,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B35,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B36,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B37,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B38,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B39,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B4,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B41,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B42,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B43,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B44,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B44+,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B45,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B46,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B46+,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B47,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B48,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B49,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B52,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B54,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B57,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B6,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B61,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B62,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B63,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B64,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B65,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B67,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B68,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B69,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B7,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B70,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B74,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B8,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B82,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B82+,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B83,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B84,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,B9,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,BX1,Bronx,True,True,True,0,0.0,False,True,,1.3131554183033107,True
+BX18AB,BX10,Bronx,True,True,True,0,0.0,False,True,,2.520334371182229,False
+BX18AB,BX11,Bronx,True,True,True,0,0.0,False,True,,1.915083189189901,True
+BX18AB,BX12,Bronx,True,True,True,0,0.0,False,True,,8.64381739684346,False
+BX18AB,BX12+,Bronx,True,True,True,0,0.0,False,True,,2.8690666712950135,False
+BX18AB,BX13,Bronx,True,True,True,0,0.0,False,True,,1.7331928594629198,True
+BX18AB,BX15,Bronx,True,True,True,0,0.0,False,True,,2.9899139326805426,False
+BX18AB,BX16,Bronx,True,True,True,0,0.0,False,True,,2.076732120253922,False
+BX18AB,BX17,Bronx,True,True,True,0,0.0,False,True,,1.3592547294711803,True
+BX18AB,BX19,Bronx,True,True,True,0,0.0,False,True,,2.2187136138541295,False
+BX18AB,BX2,Bronx,True,True,True,0,0.0,False,True,,1.5578897780611003,True
+BX18AB,BX20,Bronx,True,True,True,0,0.0,False,True,,2.759830038717062,False
+BX18AB,BX21,Bronx,True,True,True,0,0.0,False,True,,1.6758236569234735,True
+BX18AB,BX22,Bronx,True,True,True,0,0.0,False,True,,1.8513932998980611,True
+BX18AB,BX23,Bronx,True,True,True,0,0.0,False,True,,3.187468041193677,False
+BX18AB,BX24,Bronx,True,True,True,0,0.0,False,True,,4.50365912230693,False
+BX18AB,BX25,Bronx,True,True,True,0,0.0,False,True,,2.6070378600850748,False
+BX18AB,BX26,Bronx,True,True,True,0,0.0,False,True,,2.43722144457765,False
+BX18AB,BX27,Bronx,True,True,True,0,0.0,False,True,,1.1661928213418957,True
+BX18AB,BX28,Bronx,True,True,True,0,0.0,False,True,,2.022962833943735,True
+BX18AB,BX29,Bronx,True,True,True,0,0.0,False,True,,7.64832828561726,False
+BX18AB,BX3,Bronx,True,True,True,0,0.0,False,True,,1.4352832048062838,True
+BX18AB,BX30,Bronx,True,True,True,0,0.0,False,True,,2.5618772302531982,False
+BX18AB,BX31,Bronx,True,True,True,0,0.0,False,True,,2.2064432292582765,False
+BX18AB,BX32,Bronx,True,True,True,0,0.0,False,True,,1.4540814566811855,True
+BX18AB,BX33,Bronx,True,True,True,0,0.0,False,True,,2.11850716924959,False
+BX18AB,BX34,Bronx,True,True,True,0,0.0,False,True,,2.4602569090333204,False
+BX18AB,BX35,Bronx,True,True,True,0,0.0,False,True,,1.1507844038294592,True
+BX18AB,BX36,Bronx,True,True,True,0,0.0,False,True,,2.9455146254803437,False
+BX18AB,BX38,Bronx,True,True,True,0,0.0,False,True,,1.1171444028529,True
+BX18AB,BX39,Bronx,True,True,True,0,0.0,False,True,,1.1827196781649916,True
+BX18AB,BX4,Bronx,True,True,True,0,0.0,False,True,,1.3194046724686235,True
+BX18AB,BX40,Bronx,True,True,True,0,0.0,False,True,,2.353273579026607,False
+BX18AB,BX41,Bronx,True,True,True,0,0.0,False,True,,1.1952406608878487,True
+BX18AB,BX41+,Bronx,True,True,True,0,0.0,False,True,,2.0607117683561653,True
+BX18AB,BX42,Bronx,True,True,True,0,0.0,False,True,,2.061780666852767,False
+BX18AB,BX46,Bronx,True,True,True,0,0.0,False,True,,5.15059189823542,False
+BX18AB,BX4A,Bronx,True,True,True,0,0.0,False,True,,1.6232490341756936,True
+BX18AB,BX5,Bronx,True,True,True,0,0.0,False,True,,2.111244785234434,False
+BX18AB,BX6,Bronx,True,True,True,0,0.0,False,True,,1.5384519650494113,True
+BX18AB,BX6+,Bronx,True,True,True,0,0.0,False,True,,2.641380949175285,False
+BX18AB,BX7,Bronx,True,True,True,0,0.0,False,True,,1.6430199356223003,True
+BX18AB,BX8,Bronx,True,True,True,0,0.0,False,True,,2.183978877794269,False
+BX18AB,BX9,Bronx,True,True,True,0,0.0,False,True,,2.4786057969664115,False
+BX18AB,M1,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M10,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M100,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M101,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M102,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M103,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M104,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M106,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M11,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M12,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M125,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M14A+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M14D+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M15,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M15+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M2,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M20,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M21,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M22,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M23+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M3,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M31,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M34+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M34A+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M35,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M4,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M42,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M5,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M50,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M55,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M57,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M60+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M66,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M7,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M72,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M79+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M8,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M86+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M9,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M96,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,M98,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q1,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q10,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q100,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q101,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q102,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q103,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q104,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q11,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q110,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q111,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q112,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q113,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q114,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q12,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q13,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q15,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q15A,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q16,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q17,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q18,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q19,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q2,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q20A,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q20B,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q21,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q22,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q23,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q24,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q25,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q26,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q27,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q28,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q29,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q3,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q30,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q31,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q32,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q33,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q34,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q35,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q36,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q37,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q38,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q39,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q40,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q41,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q42,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q43,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q44+,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q46,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q47,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q48,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q49,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q5,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q50,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q52+,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q53+,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q54,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q55,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q56,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q58,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q59,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q6,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q60,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q64,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q65,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q66,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q67,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q69,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q7,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q70+,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q72,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q76,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q77,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q8,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q83,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q84,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q85,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q88,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,Q9,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,S40,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,S42,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,S44,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,S48,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,S51,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,S52,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,S53,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,S54,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,S55,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,S56,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,S57,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,S59,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,S61,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,S62,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,S66,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,S74,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,S76,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,S78,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,S79+,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,S81,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,S84,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,S86,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,S89,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,S90,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,S91,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,S92,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,S93,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,S94,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+BX18AB,S98,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B1,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B100,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B103,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B11,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B12,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B13,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B14,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B15,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B16,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B17,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B2,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B20,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B24,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B25,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B26,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B3,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B31,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B32,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B35,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B36,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B37,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B38,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B39,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B4,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B41,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B42,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B43,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B44,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B44+,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B45,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B46,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B46+,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B47,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B48,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B49,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B52,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B54,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B57,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B6,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B61,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B62,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B63,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B64,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B65,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B67,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B68,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B69,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B7,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B70,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B74,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B8,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B82,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B82+,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B83,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B84,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,B9,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX1,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX10,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX11,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX12,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX12+,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX13,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX15,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX16,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX17,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX19,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX2,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX20,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX21,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX22,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX23,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX24,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX25,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX26,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX27,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX28,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX29,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX3,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX30,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX31,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX32,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX33,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX34,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX35,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX36,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX38,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX39,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX4,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX40,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX41,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX41+,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX42,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX46,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX4A,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX5,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX6,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX6+,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX7,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX8,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,BX9,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+M116,M1,Manhattan,True,True,True,0,0.0,False,True,,3.150674695329255,False
+M116,M10,Manhattan,True,True,True,0,0.0,False,True,,2.408428169306456,True
+M116,M100,Manhattan,True,True,True,0,0.0,False,True,,1.9340654146820146,True
+M116,M101,Manhattan,True,True,True,0,0.0,False,True,,3.912674641470717,False
+M116,M102,Manhattan,True,True,True,0,0.0,False,True,,3.1191732718012,False
+M116,M103,Manhattan,True,True,True,0,0.0,False,True,,4.930350131723348,False
+M116,M104,Manhattan,True,True,True,0,0.0,False,True,,2.046310792885934,True
+M116,M106,Manhattan,True,True,True,0,0.0,False,True,,2.162126759823164,True
+M116,M11,Manhattan,True,True,True,0,0.0,False,True,,1.8628803678262542,True
+M116,M12,Manhattan,True,True,True,0,0.0,False,True,,4.187382318730396,False
+M116,M125,Manhattan,True,True,True,0,0.0,False,True,,3.1243751033503506,False
+M116,M14A+,Manhattan,True,True,True,0,0.0,False,True,,2.764661596919125,False
+M116,M14D+,Manhattan,True,True,True,0,0.0,False,True,,2.1504761418282263,True
+M116,M15,Manhattan,True,True,True,0,0.0,False,True,,2.625937646145539,True
+M116,M15+,Manhattan,True,True,True,0,0.0,False,True,,3.1843988245691315,False
+M116,M2,Manhattan,True,True,True,0,0.0,False,True,,2.260713806869853,True
+M116,M20,Manhattan,True,True,True,0,0.0,False,True,,3.0163643047192656,False
+M116,M21,Manhattan,True,True,True,0,0.0,False,True,,2.7350935772965648,False
+M116,M22,Manhattan,True,True,True,0,0.0,False,True,,2.7352914580050474,False
+M116,M23+,Manhattan,True,True,True,0,0.0,False,True,,1.462932213372768,True
+M116,M3,Manhattan,True,True,True,0,0.0,False,True,,2.8597524588174386,False
+M116,M31,Manhattan,True,True,True,0,0.0,False,True,,0.9810229837038904,True
+M116,M34+,Manhattan,True,True,True,0,0.0,False,True,,2.7161741586577057,True
+M116,M34A+,Manhattan,True,True,True,0,0.0,False,True,,2.543567435406718,True
+M116,M35,Manhattan,True,True,True,0,0.0,False,True,,8.474271733451607,False
+M116,M4,Manhattan,True,True,True,0,0.0,False,True,,2.699179689843361,True
+M116,M42,Manhattan,True,True,True,0,0.0,False,True,,3.1718919702989683,False
+M116,M5,Manhattan,True,True,True,0,0.0,False,True,,2.7886237978354784,False
+M116,M50,Manhattan,True,True,True,0,0.0,False,True,,3.219792434213553,False
+M116,M55,Manhattan,True,True,True,0,0.0,False,True,,2.556868330609578,True
+M116,M57,Manhattan,True,True,True,0,0.0,False,True,,1.85097179833559,True
+M116,M60+,Manhattan,True,True,True,0,0.0,False,True,,3.77047958487765,False
+M116,M66,Manhattan,True,True,True,0,0.0,False,True,,2.755418076958217,False
+M116,M7,Manhattan,True,True,True,2,0.14285714285714285,False,True,,2.5419881254375323,True
+M116,M72,Manhattan,True,True,True,0,0.0,False,True,,1.8352025142421806,True
+M116,M79+,Manhattan,True,True,True,0,0.0,False,True,,4.64678603100372,False
+M116,M8,Manhattan,True,True,True,0,0.0,False,True,,2.5042457315026403,True
+M116,M86+,Manhattan,True,True,True,0,0.0,False,True,,1.8701555015898759,True
+M116,M9,Manhattan,True,True,True,0,0.0,False,True,,3.0755387282530355,False
+M116,M96,Manhattan,True,True,True,0,0.0,False,True,,2.4065628597002897,True
+M116,M98,Manhattan,True,True,True,0,0.0,False,True,,3.2659994822973557,False
+M116,Q1,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q10,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q100,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q101,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q102,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q103,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q104,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q11,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q110,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q111,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q112,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q113,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q114,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q12,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q13,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q15,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q15A,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q16,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q17,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q18,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q19,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q2,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q20A,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q20B,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q21,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q22,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q23,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q24,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q25,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q26,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q27,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q28,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q29,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q3,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q30,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q31,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q32,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q33,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q34,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q35,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q36,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q37,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q38,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q39,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q40,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q41,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q42,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q43,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q44+,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q46,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q47,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q48,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q49,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q5,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q50,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q52+,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q53+,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q54,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q55,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q56,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q58,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q59,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q6,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q60,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q64,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q65,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q66,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q67,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q69,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q7,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q70+,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q72,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q76,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q77,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q8,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q83,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q84,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q85,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q88,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,Q9,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+M116,S40,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+M116,S42,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+M116,S44,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+M116,S48,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+M116,S51,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+M116,S52,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+M116,S53,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+M116,S54,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+M116,S55,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+M116,S56,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+M116,S57,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+M116,S59,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+M116,S61,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+M116,S62,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+M116,S66,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+M116,S74,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+M116,S76,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+M116,S78,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+M116,S79+,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+M116,S81,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+M116,S84,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+M116,S86,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+M116,S89,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+M116,S90,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+M116,S91,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+M116,S92,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+M116,S93,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+M116,S94,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+M116,S98,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B1,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B100,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B103,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B11,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B12,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B13,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B14,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B15,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B16,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B17,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B2,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B20,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B24,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B25,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B26,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B3,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B31,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B32,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B35,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B36,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B37,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B38,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B39,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B4,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B41,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B42,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B43,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B44,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B44+,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B45,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B46,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B46+,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B47,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B48,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B49,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B52,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B54,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B57,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B6,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B61,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B62,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B63,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B64,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B65,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B67,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B68,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B69,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B7,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B70,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B74,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B8,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B82,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B82+,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B83,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B84,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,B9,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX1,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX10,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX11,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX12,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX12+,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX13,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX15,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX16,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX17,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX19,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX2,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX20,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX21,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX22,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX23,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX24,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX25,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX26,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX27,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX28,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX29,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX3,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX30,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX31,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX32,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX33,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX34,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX35,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX36,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX38,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX39,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX4,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX40,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX41,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX41+,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX42,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX46,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX4A,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX5,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX6,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX6+,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX7,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX8,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,BX9,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M1,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M10,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M100,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M101,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M102,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M103,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M104,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M106,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M11,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M12,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M125,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M14A+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M14D+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M15,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M15+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M2,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M20,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M21,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M22,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M23+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M3,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M31,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M34+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M34A+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M35,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M4,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M42,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M5,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M50,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M55,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M57,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M60+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M66,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M7,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M72,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M79+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M8,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M86+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M9,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M96,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,M98,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,Q1,Queens,True,True,True,0,0.0,False,True,,2.512634726999121,True
+Q4,Q10,Queens,True,True,True,0,0.0,False,True,,3.957323224995247,False
+Q4,Q100,Queens,True,True,True,0,0.0,False,True,,4.675147739968628,False
+Q4,Q101,Queens,True,True,True,0,0.0,False,True,,3.750386897371588,False
+Q4,Q102,Queens,True,True,True,0,0.0,False,True,,3.9994752672129184,False
+Q4,Q103,Queens,True,True,True,0,0.0,False,True,,4.804375035150226,False
+Q4,Q104,Queens,True,True,True,0,0.0,False,True,,4.266542684439088,False
+Q4,Q11,Queens,True,True,True,0,0.0,False,True,,3.312743375872095,False
+Q4,Q110,Queens,True,True,True,0,0.0,False,True,,4.48278168563627,False
+Q4,Q111,Queens,True,True,True,0,0.0,False,True,,3.1533261342639647,False
+Q4,Q112,Queens,True,True,True,0,0.0,False,True,,3.8198756931413214,False
+Q4,Q113,Queens,True,True,True,0,0.0,False,True,,4.417411502760411,False
+Q4,Q114,Queens,True,True,True,0,0.0,False,True,,4.588773259360375,False
+Q4,Q12,Queens,True,True,True,0,0.0,False,True,,2.729702524216307,True
+Q4,Q13,Queens,True,True,True,0,0.0,False,True,,3.80075271163002,False
+Q4,Q15,Queens,True,True,True,0,0.0,False,True,,5.076281757730378,False
+Q4,Q15A,Queens,True,True,True,0,0.0,False,True,,4.537210242410395,False
+Q4,Q16,Queens,True,True,True,0,0.0,False,True,,3.328099756112626,False
+Q4,Q17,Queens,True,True,True,0,0.0,False,True,,2.134202081173185,True
+Q4,Q18,Queens,True,True,True,0,0.0,False,True,,2.7081712740491413,True
+Q4,Q19,Queens,True,True,True,0,0.0,False,True,,4.1406517325056065,False
+Q4,Q2,Queens,True,True,True,0,0.0,False,True,,2.3021074904123884,True
+Q4,Q20A,Queens,True,True,True,0,0.0,False,True,,4.0770359873744,False
+Q4,Q20B,Queens,True,True,True,0,0.0,False,True,,4.414927308681605,False
+Q4,Q21,Queens,True,True,True,0,0.0,False,True,,5.766476570343356,False
+Q4,Q22,Queens,True,True,True,0,0.0,False,True,,4.176597972984355,False
+Q4,Q23,Queens,True,True,True,0,0.0,False,True,,4.224634579501034,False
+Q4,Q24,Queens,True,True,True,0,0.0,False,True,,2.9843300258703533,False
+Q4,Q25,Queens,True,True,True,0,0.0,False,True,,3.25461361930297,False
+Q4,Q26,Queens,True,True,True,0,0.0,False,True,,3.126265993590436,False
+Q4,Q27,Queens,True,True,True,0,0.0,False,True,,2.591634428260672,True
+Q4,Q28,Queens,True,True,True,0,0.0,False,True,,2.851267922500696,True
+Q4,Q29,Queens,True,True,True,0,0.0,False,True,,2.873952613868001,False
+Q4,Q3,Queens,True,True,True,0,0.0,False,True,,4.0180970850129505,False
+Q4,Q30,Queens,True,True,True,0,0.0,False,True,,1.4437982814446186,True
+Q4,Q31,Queens,True,True,True,0,0.0,False,True,,3.611160103269864,False
+Q4,Q32,Queens,True,True,True,0,0.0,False,True,,3.9388630157498876,False
+Q4,Q33,Queens,True,True,True,0,0.0,False,True,,3.6354375250394093,False
+Q4,Q34,Queens,True,True,True,0,0.0,False,True,,3.23560932333748,False
+Q4,Q35,Queens,True,True,True,0,0.0,False,True,,5.7867264746621565,False
+Q4,Q36,Queens,True,True,True,0,0.0,False,True,,2.899775013801345,False
+Q4,Q37,Queens,True,True,True,0,0.0,False,True,,4.4408738101538106,False
+Q4,Q38,Queens,True,True,True,0,0.0,False,True,,2.6142686873847203,True
+Q4,Q39,Queens,True,True,True,0,0.0,False,True,,2.738482236588725,True
+Q4,Q40,Queens,True,True,True,0,0.0,False,True,,4.597467162775807,False
+Q4,Q41,Queens,True,True,True,0,0.0,False,True,,3.1630253733849623,False
+Q4,Q42,Queens,True,True,True,2,0.2857142857142857,False,True,,4.5283323020567625,False
+Q4,Q43,Queens,True,True,True,0,0.0,False,True,,2.008140902435113,True
+Q4,Q44+,Queens,True,True,True,0,0.0,False,True,,2.8381920382089243,True
+Q4,Q46,Queens,True,True,True,0,0.0,False,True,,3.078607601385323,False
+Q4,Q47,Queens,True,True,True,0,0.0,False,True,,2.1166225633632405,True
+Q4,Q48,Queens,True,True,True,0,0.0,False,True,,5.025339002510692,False
+Q4,Q49,Queens,True,True,True,0,0.0,False,True,,4.339460076956458,False
+Q4,Q5,Queens,True,True,True,4,0.3333333333333333,True,False,possible_corridor_spillover,,False
+Q4,Q50,Queens,True,True,True,0,0.0,False,True,,4.498374698911545,False
+Q4,Q52+,Queens,True,True,True,0,0.0,False,True,,4.7881155380929945,False
+Q4,Q53+,Queens,True,True,True,0,0.0,False,True,,3.1789822821243514,False
+Q4,Q54,Queens,True,True,True,0,0.0,False,True,,2.9407989263585046,False
+Q4,Q55,Queens,True,True,True,0,0.0,False,True,,2.053651721765912,True
+Q4,Q56,Queens,True,True,True,0,0.0,False,True,,4.553814338569225,False
+Q4,Q58,Queens,True,True,True,0,0.0,False,True,,3.0128717928786126,False
+Q4,Q59,Queens,True,True,True,0,0.0,False,True,,2.5461984558835025,True
+Q4,Q6,Queens,True,True,True,0,0.0,False,True,,4.972719544520049,False
+Q4,Q60,Queens,True,True,True,0,0.0,False,True,,3.305861868562919,False
+Q4,Q64,Queens,True,True,True,0,0.0,False,True,,4.684497799765319,False
+Q4,Q65,Queens,True,True,True,0,0.0,False,True,,2.144912214697285,True
+Q4,Q66,Queens,True,True,True,0,0.0,False,True,,2.3526782002841906,True
+Q4,Q67,Queens,True,True,True,0,0.0,False,True,,3.2495816560267716,False
+Q4,Q69,Queens,True,True,True,0,0.0,False,True,,2.8402473596335955,True
+Q4,Q7,Queens,True,True,True,0,0.0,False,True,,4.206181454038457,False
+Q4,Q70+,Queens,True,True,True,0,0.0,False,True,,3.892738854485573,False
+Q4,Q72,Queens,True,True,True,0,0.0,False,True,,3.0134576809389677,False
+Q4,Q76,Queens,True,True,True,0,0.0,False,True,,3.039568409549475,False
+Q4,Q77,Queens,True,True,True,0,0.0,False,True,,2.899292005003158,False
+Q4,Q8,Queens,True,True,True,0,0.0,False,True,,3.5895937335230377,False
+Q4,Q83,Queens,True,True,True,1,0.08333333333333333,False,True,,2.6383165061276497,True
+Q4,Q84,Queens,True,True,True,3,0.25,True,False,possible_corridor_spillover,,False
+Q4,Q85,Queens,True,True,True,4,0.3333333333333333,True,False,possible_corridor_spillover,,False
+Q4,Q88,Queens,True,True,True,0,0.0,False,True,,2.119662489730838,True
+Q4,Q9,Queens,True,True,True,0,0.0,False,True,,4.005231594513983,False
+Q4,S40,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,S42,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,S44,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,S48,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,S51,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,S52,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,S53,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,S54,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,S55,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,S56,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,S57,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,S59,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,S61,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,S62,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,S66,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,S74,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,S76,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,S78,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,S79+,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,S81,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,S84,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,S86,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,S89,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,S90,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,S91,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,S92,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,S93,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,S94,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+Q4,S98,Staten Island,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B1,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B100,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B103,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B11,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B12,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B13,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B14,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B15,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B16,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B17,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B2,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B20,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B24,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B25,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B26,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B3,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B31,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B32,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B35,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B36,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B37,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B38,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B39,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B4,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B41,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B42,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B43,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B44,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B44+,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B45,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B46,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B46+,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B47,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B48,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B49,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B52,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B54,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B57,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B6,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B61,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B62,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B63,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B64,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B65,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B67,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B68,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B69,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B7,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B70,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B74,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B8,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B82,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B82+,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B83,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B84,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,B9,Brooklyn,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX1,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX10,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX11,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX12,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX12+,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX13,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX15,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX16,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX17,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX19,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX2,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX20,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX21,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX22,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX23,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX24,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX25,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX26,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX27,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX28,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX29,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX3,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX30,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX31,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX32,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX33,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX34,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX35,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX36,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX38,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX39,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX4,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX40,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX41,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX41+,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX42,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX46,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX4A,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX5,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX6,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX6+,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX7,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX8,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,BX9,Bronx,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M1,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M10,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M100,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M101,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M102,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M103,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M104,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M106,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M11,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M12,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M125,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M14A+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M14D+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M15,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M15+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M2,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M20,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M21,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M22,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M23+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M3,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M31,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M34+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M34A+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M35,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M4,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M42,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M5,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M50,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M55,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M57,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M60+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M66,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M7,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M72,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M79+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M8,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M86+,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M9,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M96,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,M98,Manhattan,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q1,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q10,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q100,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q101,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q102,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q103,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q104,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q11,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q110,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q111,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q112,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q113,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q114,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q12,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q13,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q15,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q15A,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q16,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q17,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q18,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q19,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q2,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q20A,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q20B,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q21,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q22,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q23,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q24,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q25,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q26,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q27,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q28,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q29,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q3,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q30,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q31,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q32,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q33,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q34,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q35,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q36,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q37,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q38,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q39,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q40,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q41,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q42,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q43,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q44+,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q46,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q47,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q48,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q49,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q5,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q50,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q52+,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q53+,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q54,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q55,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q56,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q58,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q59,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q6,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q60,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q64,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q65,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q66,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q67,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q69,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q7,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q70+,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q72,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q76,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q77,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q8,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q83,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q84,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q85,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q88,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,Q9,Queens,False,True,True,0,0.0,False,False,different_borough,,False
+S46_S96,S40,Staten Island,True,True,True,0,0.0,False,True,,3.71199111310562,True
+S46_S96,S42,Staten Island,True,True,True,0,0.0,False,True,,3.2550425426413288,True
+S46_S96,S44,Staten Island,True,True,True,0,0.0,False,True,,2.44910218982446,True
+S46_S96,S48,Staten Island,True,True,True,0,0.0,False,True,,2.4625275744892097,True
+S46_S96,S51,Staten Island,True,True,True,0,0.0,False,True,,3.219249949124396,True
+S46_S96,S52,Staten Island,True,True,True,0,0.0,False,True,,2.933904169593616,True
+S46_S96,S53,Staten Island,True,True,True,2,0.14285714285714285,False,True,,1.038617609951137,True
+S46_S96,S54,Staten Island,True,True,True,0,0.0,False,True,,2.4578157858068943,True
+S46_S96,S55,Staten Island,True,True,True,0,0.0,False,True,,4.706047169546885,False
+S46_S96,S56,Staten Island,True,True,True,0,0.0,False,True,,4.334008333188929,False
+S46_S96,S57,Staten Island,True,True,True,0,0.0,False,True,,2.769328599553589,True
+S46_S96,S59,Staten Island,True,True,True,0,0.0,False,True,,3.333648214946833,True
+S46_S96,S61,Staten Island,True,True,True,2,0.11764705882352941,False,True,,2.8777955363222207,True
+S46_S96,S62,Staten Island,True,True,True,2,0.125,False,True,,3.2309778695997315,True
+S46_S96,S66,Staten Island,True,True,True,4,0.2222222222222222,True,False,possible_corridor_spillover,,False
+S46_S96,S74,Staten Island,True,True,True,1,0.05555555555555555,False,True,,2.7192788973601423,True
+S46_S96,S76,Staten Island,True,True,True,0,0.0,False,True,,1.2608320768971217,True
+S46_S96,S78,Staten Island,True,True,True,1,0.05,False,True,,3.0006661822988865,True
+S46_S96,S79+,Staten Island,True,True,True,0,0.0,False,True,,2.9944453126231045,True
+S46_S96,S81,Staten Island,True,True,True,0,0.0,False,True,,5.059025665658865,False
+S46_S96,S84,Staten Island,True,True,True,0,0.0,False,True,,5.257715632367461,False
+S46_S96,S86,Staten Island,True,True,True,0,0.0,False,True,,5.650952148045499,False
+S46_S96,S89,Staten Island,True,True,True,0,0.0,False,True,,4.5122957165485476,False
+S46_S96,S90,Staten Island,True,True,True,0,0.0,False,True,,5.05670327058325,False
+S46_S96,S91,Staten Island,True,True,True,2,0.11764705882352941,False,True,,3.817385922814006,False
+S46_S96,S92,Staten Island,True,True,True,2,0.13333333333333333,False,True,,3.10102562230803,True
+S46_S96,S93,Staten Island,True,True,True,0,0.0,False,True,,2.776183641730452,True
+S46_S96,S94,Staten Island,True,True,True,0,0.0,False,True,,3.0086788557387085,True
+S46_S96,S98,Staten Island,True,True,True,0,0.0,False,True,,2.131035264038878,True

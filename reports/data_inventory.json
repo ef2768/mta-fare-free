@@ -1,0 +1,640 @@
+{
+  "route_speed": {
+    "dataset_id": "cudb-vcni",
+    "name": "MTA Bus Speeds: Beginning 2015",
+    "role": "Primary route travel-performance outcome",
+    "metadata_description": "Bus Speeds measure how quickly buses travel along their routes.",
+    "fields": [
+      {
+        "name": "month",
+        "field": "month",
+        "type": "calendar_date"
+      },
+      {
+        "name": "borough",
+        "field": "borough",
+        "type": "text"
+      },
+      {
+        "name": "day_type",
+        "field": "day_type",
+        "type": "number"
+      },
+      {
+        "name": "trip_type",
+        "field": "trip_type",
+        "type": "text"
+      },
+      {
+        "name": "route_id",
+        "field": "route_id",
+        "type": "text"
+      },
+      {
+        "name": "period",
+        "field": "period",
+        "type": "text"
+      },
+      {
+        "name": "total_operating_time",
+        "field": "total_operating_time",
+        "type": "number"
+      },
+      {
+        "name": "total_mileage",
+        "field": "total_mileage",
+        "type": "number"
+      },
+      {
+        "name": "average_speed",
+        "field": "average_speed",
+        "type": "number"
+      }
+    ],
+    "downloaded_rows": 34079,
+    "downloaded_min_month": "2022-09",
+    "downloaded_max_month": "2024-12",
+    "downloaded_route_ids": 337,
+    "downloaded_null_cells": {
+      "month": 0,
+      "borough": 0,
+      "day_type": 0,
+      "trip_type": 0,
+      "route_id": 0,
+      "period": 0,
+      "total_operating_time": 0,
+      "total_mileage": 0,
+      "average_speed": 0
+    }
+  },
+  "service_delivered": {
+    "dataset_id": "6qwi-vjde",
+    "name": "MTA Bus Service Delivered: Beginning 2015",
+    "role": "Effective service quantity B; not a reliability outcome",
+    "metadata_description": "Service Delivered measures the percentage of scheduled buses that are actually provided during peak hours.",
+    "fields": [
+      {
+        "name": "month",
+        "field": "month",
+        "type": "calendar_date"
+      },
+      {
+        "name": "borough",
+        "field": "borough",
+        "type": "text"
+      },
+      {
+        "name": "day_type",
+        "field": "day_type",
+        "type": "number"
+      },
+      {
+        "name": "trip_type",
+        "field": "trip_type",
+        "type": "text"
+      },
+      {
+        "name": "route_id",
+        "field": "route_id",
+        "type": "text"
+      },
+      {
+        "name": "period",
+        "field": "period",
+        "type": "text"
+      },
+      {
+        "name": "actual_number_of_buses",
+        "field": "actual_number_of_buses",
+        "type": "number"
+      },
+      {
+        "name": "scheduled_number_of_buses",
+        "field": "scheduled_number_of_buses",
+        "type": "number"
+      },
+      {
+        "name": "service_delivered",
+        "field": "service_delivered",
+        "type": "number"
+      }
+    ],
+    "downloaded_rows": 17029,
+    "downloaded_min_month": "2022-09",
+    "downloaded_max_month": "2024-12",
+    "downloaded_route_ids": 337,
+    "downloaded_null_cells": {
+      "month": 0,
+      "borough": 0,
+      "day_type": 0,
+      "trip_type": 0,
+      "route_id": 0,
+      "period": 0,
+      "actual_number_of_buses": 0,
+      "scheduled_number_of_buses": 0,
+      "service_delivered": 0
+    }
+  },
+  "apc_stop_ridership": {
+    "dataset_id": "fvdm-uavx",
+    "name": "MTA Bus Stop Ridership Estimates: Beginning 2024",
+    "role": "Incomplete APC boarding index; not total route ridership Q",
+    "metadata_description": "This dataset includes estimated boardings for bus stop level ridership. Each record represents ridership activity for a route, direction, and stop during a specific month-day of week-hour. Boarding estimates are derived from Automatic Passenger Counters (APCs) that are in use on the buses along MTA\u2019s routes.",
+    "fields": [
+      {
+        "name": "Month",
+        "field": "month",
+        "type": "calendar_date"
+      },
+      {
+        "name": "Weekday",
+        "field": "weekday",
+        "type": "text"
+      },
+      {
+        "name": "Day Type",
+        "field": "day_type",
+        "type": "text"
+      },
+      {
+        "name": "Hour",
+        "field": "hour",
+        "type": "text"
+      },
+      {
+        "name": "Route ID",
+        "field": "route_id",
+        "type": "text"
+      },
+      {
+        "name": "Trip Type",
+        "field": "trip_type",
+        "type": "text"
+      },
+      {
+        "name": "Stop ID",
+        "field": "stop_id",
+        "type": "text"
+      },
+      {
+        "name": "Direction ID",
+        "field": "direction_id",
+        "type": "text"
+      },
+      {
+        "name": "Stop Sequence",
+        "field": "stop_sequence",
+        "type": "text"
+      },
+      {
+        "name": "Estimated Ridership",
+        "field": "estimated_ridership",
+        "type": "number"
+      }
+    ],
+    "downloaded_rows": 26843,
+    "downloaded_min_month": "2024-01",
+    "downloaded_max_month": "2024-12",
+    "downloaded_route_ids": 357,
+    "downloaded_null_cells": {
+      "month": 0,
+      "weekday": 0,
+      "route_id": 0,
+      "apc_boarding_index": 43,
+      "source_row_count": 0,
+      "nonnull_ridership_rows": 0
+    }
+  },
+  "segment_speed": {
+    "dataset_id": "58t6-89vi",
+    "name": "MTA Bus Route Segment Speeds: 2023-2024",
+    "role": "Later segment travel-time mechanism analysis",
+    "metadata_description": "This dataset provides data on how fast buses are traveling between pairs of subsequent timepoints (the major stops on a bus route) for every bus route in the system. It will provide the average speed in miles per hour between pairs of timepoints, the average travel time in minutes, the road distance in miles, and the number of bus trips for each bus route aggregated by month, day of the week, and hour of day. It also provides the type of bus trip (Local, Limited, SBS, Express, School), the borough of the bus route, the names of the timepoints, their coordinates, and the stop sequence order of the first two timepoints in a pair.",
+    "fields": [
+      {
+        "name": "Year",
+        "field": "year",
+        "type": "number"
+      },
+      {
+        "name": "Month",
+        "field": "month",
+        "type": "number"
+      },
+      {
+        "name": "Timestamp",
+        "field": "timestamp",
+        "type": "calendar_date"
+      },
+      {
+        "name": "Day of Week",
+        "field": "day_of_week",
+        "type": "text"
+      },
+      {
+        "name": "Hour of Day",
+        "field": "hour_of_day",
+        "type": "number"
+      },
+      {
+        "name": "Route ID",
+        "field": "route_id",
+        "type": "text"
+      },
+      {
+        "name": "Direction",
+        "field": "direction",
+        "type": "text"
+      },
+      {
+        "name": "Borough",
+        "field": "borough",
+        "type": "text"
+      },
+      {
+        "name": "Route Type",
+        "field": "route_type",
+        "type": "text"
+      },
+      {
+        "name": "Stop Order",
+        "field": "stop_order",
+        "type": "number"
+      },
+      {
+        "name": "Timepoint Stop ID",
+        "field": "timepoint_stop_id",
+        "type": "number"
+      },
+      {
+        "name": "Timepoint Stop Name",
+        "field": "timepoint_stop_name",
+        "type": "text"
+      },
+      {
+        "name": "Timepoint Stop Latitude",
+        "field": "timepoint_stop_latitude",
+        "type": "number"
+      },
+      {
+        "name": "Timepoint Stop Longitude",
+        "field": "timepoint_stop_longitude",
+        "type": "number"
+      },
+      {
+        "name": "Next Timepoint Stop ID",
+        "field": "next_timepoint_stop_id",
+        "type": "number"
+      },
+      {
+        "name": "Next Timepoint Stop Name",
+        "field": "next_timepoint_stop_name",
+        "type": "text"
+      },
+      {
+        "name": "Next Timepoint Stop Latitude",
+        "field": "next_timepoint_stop_latitude",
+        "type": "number"
+      },
+      {
+        "name": "Next Timepoint Stop Longitude",
+        "field": "next_timepoint_stop_longitude",
+        "type": "number"
+      },
+      {
+        "name": "Road Distance",
+        "field": "road_distance",
+        "type": "number"
+      },
+      {
+        "name": "Average Travel Time",
+        "field": "average_travel_time",
+        "type": "number"
+      },
+      {
+        "name": "Average Road Speed",
+        "field": "average_road_speed",
+        "type": "number"
+      },
+      {
+        "name": "Bus Trip Count",
+        "field": "bus_trip_count",
+        "type": "number"
+      },
+      {
+        "name": "Timepoint Stop Georeference",
+        "field": "timepoint_stop_georeference",
+        "type": "point"
+      },
+      {
+        "name": "Next Timepoint Stop Georeference",
+        "field": "next_timepoint_stop_georeference",
+        "type": "point"
+      }
+    ]
+  },
+  "paid_ridership": {
+    "dataset_id": "kv7t-n8in",
+    "name": "MTA Bus Hourly Ridership: 2020-2024",
+    "role": "Paid entries only; invalid as treated-route Q while fare-free",
+    "metadata_description": "This dataset provides bus ridership estimates on an hourly basis by bus route and class of fare payment.",
+    "fields": [
+      {
+        "name": "transit_timestamp",
+        "field": "transit_timestamp",
+        "type": "calendar_date"
+      },
+      {
+        "name": "bus_route",
+        "field": "bus_route",
+        "type": "text"
+      },
+      {
+        "name": "payment_method",
+        "field": "payment_method",
+        "type": "text"
+      },
+      {
+        "name": "fare_class_category",
+        "field": "fare_class_category",
+        "type": "text"
+      },
+      {
+        "name": "ridership",
+        "field": "ridership",
+        "type": "number"
+      },
+      {
+        "name": "transfers",
+        "field": "transfers",
+        "type": "number"
+      }
+    ]
+  },
+  "schedule_2023": {
+    "dataset_id": "x5mx-4rfs",
+    "name": "MTA Bus Schedules 2023",
+    "role": "Future all-day scheduled-trip construction from origin rows",
+    "metadata_description": "This dataset includes data for all bus schedules. It includes rows for each scheduled timepoint stop on a trip.",
+    "fields": [
+      {
+        "name": "Schedule Day",
+        "field": "schedule_date",
+        "type": "calendar_date"
+      },
+      {
+        "name": "Day Type",
+        "field": "day_type",
+        "type": "text"
+      },
+      {
+        "name": "Borough",
+        "field": "borough",
+        "type": "text"
+      },
+      {
+        "name": "Operator",
+        "field": "operator",
+        "type": "text"
+      },
+      {
+        "name": "Service ID",
+        "field": "service_id",
+        "type": "text"
+      },
+      {
+        "name": "Direction",
+        "field": "direction",
+        "type": "text"
+      },
+      {
+        "name": "Shape ID",
+        "field": "shape_id",
+        "type": "text"
+      },
+      {
+        "name": "Trip Type",
+        "field": "trip_type",
+        "type": "text"
+      },
+      {
+        "name": "Route ID",
+        "field": "route_id",
+        "type": "text"
+      },
+      {
+        "name": "Stop Sequence",
+        "field": "stop_sequence",
+        "type": "number"
+      },
+      {
+        "name": "Stop ID",
+        "field": "stop_id",
+        "type": "text"
+      },
+      {
+        "name": "Stop Name",
+        "field": "stop_name",
+        "type": "text"
+      },
+      {
+        "name": "Schedule Time",
+        "field": "schedule_time",
+        "type": "calendar_date"
+      },
+      {
+        "name": "Origin",
+        "field": "origin",
+        "type": "text"
+      },
+      {
+        "name": "Destination",
+        "field": "destination",
+        "type": "text"
+      },
+      {
+        "name": "School",
+        "field": "school",
+        "type": "text"
+      },
+      {
+        "name": "Revenue Stop",
+        "field": "revenue_stop",
+        "type": "text"
+      },
+      {
+        "name": "Timepoint",
+        "field": "timepoint",
+        "type": "text"
+      },
+      {
+        "name": "Boarding",
+        "field": "boarding",
+        "type": "text"
+      },
+      {
+        "name": "Alighting",
+        "field": "alighting",
+        "type": "text"
+      },
+      {
+        "name": "Distance from Start",
+        "field": "distance_from_start",
+        "type": "number"
+      },
+      {
+        "name": "Trip Headsign",
+        "field": "trip_headsign",
+        "type": "text"
+      },
+      {
+        "name": "Block ID",
+        "field": "block_id",
+        "type": "text"
+      },
+      {
+        "name": "Depot Code",
+        "field": "depot_code",
+        "type": "text"
+      },
+      {
+        "name": "Bundle",
+        "field": "bundle",
+        "type": "text"
+      }
+    ]
+  },
+  "schedule_2024": {
+    "dataset_id": "udt9-hvjq",
+    "name": "MTA Bus Schedules 2024",
+    "role": "Future all-day scheduled-trip construction from origin rows",
+    "metadata_description": "This dataset includes data for all bus schedules. It includes rows for each scheduled timepoint stop on a trip.",
+    "fields": [
+      {
+        "name": "Schedule Day",
+        "field": "schedule_date",
+        "type": "calendar_date"
+      },
+      {
+        "name": "Day Type",
+        "field": "day_type",
+        "type": "text"
+      },
+      {
+        "name": "Borough",
+        "field": "borough",
+        "type": "text"
+      },
+      {
+        "name": "Operator",
+        "field": "operator",
+        "type": "text"
+      },
+      {
+        "name": "Service ID",
+        "field": "service_id",
+        "type": "text"
+      },
+      {
+        "name": "Direction",
+        "field": "direction",
+        "type": "text"
+      },
+      {
+        "name": "Shape ID",
+        "field": "shape_id",
+        "type": "text"
+      },
+      {
+        "name": "Trip Type",
+        "field": "trip_type",
+        "type": "text"
+      },
+      {
+        "name": "Route ID",
+        "field": "route_id",
+        "type": "text"
+      },
+      {
+        "name": "Stop Sequence",
+        "field": "stop_sequence",
+        "type": "number"
+      },
+      {
+        "name": "Stop ID",
+        "field": "stop_id",
+        "type": "text"
+      },
+      {
+        "name": "Stop Name",
+        "field": "stop_name",
+        "type": "text"
+      },
+      {
+        "name": "Schedule Time",
+        "field": "schedule_time",
+        "type": "calendar_date"
+      },
+      {
+        "name": "Origin",
+        "field": "origin",
+        "type": "text"
+      },
+      {
+        "name": "Destination",
+        "field": "destination",
+        "type": "text"
+      },
+      {
+        "name": "School",
+        "field": "school",
+        "type": "text"
+      },
+      {
+        "name": "Revenue Stop",
+        "field": "revenue_stop",
+        "type": "text"
+      },
+      {
+        "name": "Timepoint",
+        "field": "timepoint",
+        "type": "text"
+      },
+      {
+        "name": "Boarding",
+        "field": "boarding",
+        "type": "text"
+      },
+      {
+        "name": "Alighting",
+        "field": "alighting",
+        "type": "text"
+      },
+      {
+        "name": "Distance from Start",
+        "field": "distance_from_start",
+        "type": "number"
+      },
+      {
+        "name": "Trip Headsign",
+        "field": "trip_headsign",
+        "type": "text"
+      },
+      {
+        "name": "Block ID",
+        "field": "block_id",
+        "type": "text"
+      },
+      {
+        "name": "Depot Code",
+        "field": "depot_code",
+        "type": "text"
+      },
+      {
+        "name": "Bundle",
+        "field": "bundle",
+        "type": "text"
+      }
+    ]
+  }
+}
