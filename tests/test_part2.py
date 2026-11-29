@@ -411,7 +411,7 @@ def test_change_sufficient_statistic_matches_explicit_month_fe() -> None:
     assert np.isclose(actual, expected)
 
 
-def test_part3_action_vocabulary_success_and_bounds() -> None:
+def test_decision_vocabulary_success_and_bounds() -> None:
     primary = RegressionResult(
         "primary",
         100,
@@ -455,23 +455,22 @@ def test_part3_action_vocabulary_success_and_bounds() -> None:
         {"is_pooled_fe_estimand": True, "two_sided_randomization_p": 0.05},
         rows,
     )
-    assert success["part3_action"] == "use_point_mechanism_estimate"
+    assert success["decision"] == "report_proxy_point_estimate"
+    assert "part3_action" not in success
     bounds = validation_gates(
         primary,
         checks,
         {"is_pooled_fe_estimand": False, "diagnostic_two_sided_p": 0.05},
         rows,
     )
-    assert bounds["part3_action"] == "use_bounds_and_break_even_frontiers"
+    assert bounds["decision"] == "prefer_bounds_over_point_estimate"
+    assert "part3_action" not in bounds
 
 
-def test_generated_part3_action_uses_downstream_vocabulary() -> None:
+def test_generated_decision_prefers_bounds() -> None:
     gates = json.loads(
         (PROCESSED_DIR / "part2_validation_gates.json").read_text(encoding="utf-8")
     )
-    assert gates["part3_action"] in {
-        "use_point_mechanism_estimate",
-        "use_bounds_and_break_even_frontiers",
-    }
-    assert gates["part3_action"] == "use_bounds_and_break_even_frontiers"
+    assert gates["decision"] == "prefer_bounds_over_point_estimate"
+    assert "part3_action" not in gates
     assert gates["route_assignment_p_value"] is None

@@ -1,6 +1,0 @@
-route,display_route,pre_ridership,pilot_ridership,total_cost_millions,farebox_loss_millions,adjusted_ridership_ratio,benchmark_required_boarding_gain,benchmark_minimum_passenger_dwell_share,dwell_share_threshold_status,reference_implied_gain_at_50pct_dwell_share,maximum_fiscal_shadow_cost_at_reference_gain,fiscal_tolerance_feasible_at_reference_gain
-B60,B60,10081,13545,4.787,2.76,1.2675629289547121,0.11854805167063909,0.7331715670036121,within_feasible_share,0.08773800456968761,,False
-BX18AB,Bx18A/B,4703,6072,1.269,0.722,1.2180101821799816,0.09860926450322109,0.5632005020070429,within_feasible_share,0.08773800456968761,,False
-M116,M116,10424,13435,3.914,2.831,1.2158987242792394,0.09774174706046734,0.5575763993101807,within_feasible_share,0.08773800456968761,,False
-Q4,Q4,10762,14506,3.865,2.987,1.2715950251233374,0.12013601887500845,0.7512277682427133,within_feasible_share,0.08773800456968761,,False
-S46_S96,S46/S96,8228,10074,2.641,1.579,1.155052696269526,0.07207298370438611,0.4304039155975987,within_feasible_share,0.08773800456968761,0.21734941527539653,True

@@ -303,7 +303,7 @@ prefer_bounds_over_point_estimate
 
 In plain English:
 
-> We successfully tested the available public data, but they cannot reliably identify the exact number of boarding seconds saved. Part 3 must show the assumptions under which free fares are worthwhile rather than pretending Part 2 produced a precise answer.
+> We successfully tested the available public data, but they cannot reliably identify the exact number of boarding seconds saved. The result is a bound, not a precise per-passenger saving.
 
 ---
 

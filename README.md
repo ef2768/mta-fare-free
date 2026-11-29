@@ -1,4 +1,4 @@
-# MTA Fare-Free Bus Pilot — Empirical Parts 1–3
+# MTA Fare-Free Bus Pilot — Empirical Parts 1–2
 
 Course project analysis of New York City’s 2023–2024 fare-free bus pilot (routes B60, Bx18A/B, M116, Q4, and S46/S96).
 
@@ -6,7 +6,6 @@ This repository packages the **code, processed data, tests, and writeups** for:
 
 1. **Part 1** — route-level speed effects via synthetic controls (standard + ridge)
 2. **Part 2** — boarding-delay mechanism using APC × segment travel time
-3. **Part 3** — break-even / welfare sensitivity when Part 2 prefers bounds over a point estimate
 
 Raw open-data downloads (~1 GB) are **not** committed. Rebuild them with the panel builders if needed.
 
@@ -18,9 +17,8 @@ Raw open-data downloads (~1 GB) are **not** committed. Rebuild them with the pan
 - **Speed (Part 1):** Five-route average about **−0.5%** vs synthetic paid routes. **B60** slows ~**2.6–2.8%**, reverses after fares return, and is unusual in regularized placebos. Other routes are mixed.
 - **Boarding seconds (Part 2):** No clear evidence that each passenger boarded faster. Per-boarding interaction ≈ **+0.61** seconds (95% CI **−0.46** to **+1.67**). Prefer bounds over a point estimate.
 - **Intensity pattern (Part 2):** Busiest segments slowed less than quietest (~**4.5** s across routes; ~**3.8** s within route). Direction is stable; intervals include zero.
-- **Part 3:** Reports break-even frontiers and fiscal/crowding sensitivities under Part 2’s bounds decision rather than pretending a precise boarding-time saving.
 
-See `reports/PART1_RESULTS.md`, `reports/PART2_RESULTS.md`, and `reports/PART3_RESULTS.md`.
+See `reports/PART1_RESULTS.md` and `reports/PART2_RESULTS.md`.
 
 ## Repository layout
 
@@ -34,7 +32,6 @@ analysis/
   estimate_part2.py           # boarding × free interaction
   estimate_part2_intensity.py # intensity-group analysis
   estimate_part2_traffic.py   # traffic-control sensitivity
-  estimate_part3.py           # welfare / break-even frontiers
 data/
   processed/                  # analysis-ready outputs (committed)
   raw/                        # source cache (not committed)
@@ -71,9 +68,6 @@ python -m analysis.build_part2_panel
 python -m analysis.estimate_part2
 python -m analysis.estimate_part2_intensity
 python -m analysis.estimate_part2_traffic
-
-# Part 3 (uses Part 2 decision artifacts)
-python -m analysis.estimate_part3
 ```
 
 Use `--refresh` on the panel builders to replace the local raw cache.
@@ -92,9 +86,7 @@ python -m pytest -q
 | 2 | `data/processed/part2_segment_boarding_panel.csv` | Segment boarding panel |
 | 2 | `data/processed/part2_mechanism_estimates.csv` | Boarding interaction estimates |
 | 2 | `data/processed/part2_intensity_estimates.csv` | Intensity-group results |
-| 3 | `data/processed/part3_break_even_frontiers.csv` | Break-even frontiers |
-| 3 | `data/processed/part3_route_thresholds.csv` | Route-level thresholds |
-| — | `reports/PART*_RESULTS.md` | Readable results |
+| — | `reports/PART1_RESULTS.md`, `reports/PART2_RESULTS.md` | Readable results |
 
 ## Data notes
 

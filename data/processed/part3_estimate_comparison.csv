@@ -1,6 +1,0 @@
-route,display_route,part2_output_path,point_boarding_gain,point_boarding_gain_low,point_boarding_gain_high,benchmark_required_boarding_gain,estimate_based_comparison
-B60,B60,bounds_and_break_even_frontiers,,,,0.11854805167063909,suppressed_by_part2_decision
-BX18AB,Bx18A/B,bounds_and_break_even_frontiers,,,,0.09860926450322109,suppressed_by_part2_decision
-M116,M116,bounds_and_break_even_frontiers,,,,0.09774174706046734,suppressed_by_part2_decision
-Q4,Q4,bounds_and_break_even_frontiers,,,,0.12013601887500845,suppressed_by_part2_decision
-S46_S96,S46/S96,bounds_and_break_even_frontiers,,,,0.07207298370438611,suppressed_by_part2_decision

@@ -723,11 +723,6 @@ def validation_gates(
         ),
         "primary_exposure": "boardings_per_trip",
         "sample_definition": "weekday peak hours only",
-        "part3_action": (
-            "use_bounds_and_break_even_frontiers"
-            if decision == "prefer_bounds_over_point_estimate"
-            else "use_point_mechanism_estimate"
-        ),
         "decision": decision,
         "interpretation": (
             "A negative free×boardings-per-trip coefficient would indicate less "
@@ -1070,15 +1065,14 @@ def write_report(
             "## Decision",
             "",
             f"- Decision: `{gates['decision']}`.",
-            f"- Part 3 action: `{gates['part3_action']}`.",
             f"- Specification sign stable: {gates['specification_sign_stable']}.",
             f"- Route-assignment persuasive: {gates['route_assignment_persuasive']}.",
             f"- Converged FE validation passed: {gates['fixed_effect_absorption_valid']}.",
             "",
             gates["interpretation"],
             "",
-            "Unless all stop-rule gates pass, Part 3 should use bounds and",
-            "break-even frontiers rather than a point mechanism estimate.",
+            "Unless all stop-rule gates pass, report a bound rather than a",
+            "point estimate of boarding seconds saved.",
             "",
         ]
     )

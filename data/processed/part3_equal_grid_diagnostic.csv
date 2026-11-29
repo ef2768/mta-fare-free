@@ -1,6 +1,0 @@
-route,display_route,equal_grid_pass_share_diagnostic,grid_cells,weighting,role
-B60,B60,0.244,500,equal computational grid; not a probability,secondary diagnostic only
-BX18AB,Bx18A/B,0.176,500,equal computational grid; not a probability,secondary diagnostic only
-M116,M116,0.174,500,equal computational grid; not a probability,secondary diagnostic only
-Q4,Q4,0.25,500,equal computational grid; not a probability,secondary diagnostic only
-S46_S96,S46/S96,0.116,500,equal computational grid; not a probability,secondary diagnostic only
