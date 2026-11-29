@@ -1,0 +1,2 @@
+estimand,beta_minutes,se_route_clustered_descriptive,ci95_low,ci95_high,balanced_pairs,fe_iterations,max_abs_fe_mean,weighted_by
+balanced_jan_aug_2024_minus_2023_segment_time_change,0.09438778306069824,0.050273680367975686,-0.004148630460534097,0.19292419658193058,277333,1,3.5750820244218846e-17,harmonic_mean_of_2023_and_2024_bus_trip_count

@@ -1,0 +1,956 @@
+{
+  "rows": 365507,
+  "routes": 99,
+  "route_units": 97,
+  "treated_route_units": [
+    "B60",
+    "BX18AB",
+    "M116",
+    "Q4",
+    "S46_S96"
+  ],
+  "months": [
+    "2024-01",
+    "2024-02",
+    "2024-03",
+    "2024-04",
+    "2024-05",
+    "2024-06",
+    "2024-07",
+    "2024-08",
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2024-12"
+  ],
+  "primary_sample_rows": 365507,
+  "free_fare_rows": 14991,
+  "mean_segment_boardings": 254.55332182420582,
+  "mean_boardings_per_trip": 10.772229968115997,
+  "mean_travel_time": 9.065456126666255,
+  "sample_definition": "weekday peak hours 07-09 and 16-18 only",
+  "service_types": [
+    "Limited",
+    "Local",
+    "Pooled Local/Limited"
+  ],
+  "join": {
+    "apc_rows": 3087305,
+    "apc_rows_with_direction": 2632722,
+    "apc_rows_with_segment": 2632722,
+    "mapped_boardings": 97237215.0,
+    "total_boardings": 103718639.0,
+    "segments_with_sequence": 1084,
+    "segments_missing_sequence": 166,
+    "stop_assignments": 7687,
+    "routes_processed": [
+      "B1",
+      "B14",
+      "B15",
+      "B17",
+      "B20",
+      "B25",
+      "B36",
+      "B4",
+      "B43",
+      "B45",
+      "B47",
+      "B57",
+      "B60",
+      "B61",
+      "B62",
+      "B68",
+      "B69",
+      "B70",
+      "B8",
+      "B82",
+      "B9",
+      "BX1",
+      "BX11",
+      "BX13",
+      "BX17",
+      "BX18A",
+      "BX18B",
+      "BX2",
+      "BX21",
+      "BX22",
+      "BX27",
+      "BX28",
+      "BX3",
+      "BX32",
+      "BX35",
+      "BX38",
+      "BX39",
+      "BX4",
+      "BX41",
+      "BX4A",
+      "BX6",
+      "BX7",
+      "M10",
+      "M100",
+      "M104",
+      "M106",
+      "M11",
+      "M116",
+      "M15",
+      "M2",
+      "M31",
+      "M4",
+      "M55",
+      "M57",
+      "M7",
+      "M72",
+      "M8",
+      "M96",
+      "Q1",
+      "Q12",
+      "Q17",
+      "Q18",
+      "Q2",
+      "Q27",
+      "Q28",
+      "Q30",
+      "Q38",
+      "Q39",
+      "Q4",
+      "Q43",
+      "Q47",
+      "Q55",
+      "Q59",
+      "Q65",
+      "Q66",
+      "Q69",
+      "Q83",
+      "Q88",
+      "S40",
+      "S42",
+      "S44",
+      "S46",
+      "S48",
+      "S51",
+      "S52",
+      "S53",
+      "S54",
+      "S57",
+      "S59",
+      "S61",
+      "S62",
+      "S74",
+      "S76",
+      "S78",
+      "S92",
+      "S93",
+      "S94",
+      "S96",
+      "S98"
+    ],
+    "routes_skipped_empty": [
+      "BX18",
+      "BX41+",
+      "M14D+",
+      "M23+",
+      "M34+",
+      "M34A+",
+      "M86+",
+      "Q44+",
+      "S79+"
+    ],
+    "route_mapping": [
+      {
+        "route_id": "B1",
+        "route_unit": "B1",
+        "mapped_boardings": 853264.0,
+        "total_boardings": 971644.0,
+        "boarding_share_mapped": 0.8781652539407437,
+        "below_90_percent": true
+      },
+      {
+        "route_id": "B14",
+        "route_unit": "B14",
+        "mapped_boardings": 726163.0,
+        "total_boardings": 791343.0,
+        "boarding_share_mapped": 0.9176336936069441,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "B15",
+        "route_unit": "B15",
+        "mapped_boardings": 1915679.0,
+        "total_boardings": 2044232.0,
+        "boarding_share_mapped": 0.9371142805708941,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "B17",
+        "route_unit": "B17",
+        "mapped_boardings": 1036052.0,
+        "total_boardings": 1273481.0,
+        "boarding_share_mapped": 0.8135590558477119,
+        "below_90_percent": true
+      },
+      {
+        "route_id": "B20",
+        "route_unit": "B20",
+        "mapped_boardings": 952298.0,
+        "total_boardings": 956952.0,
+        "boarding_share_mapped": 0.9951366421722302,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "B25",
+        "route_unit": "B25",
+        "mapped_boardings": 888832.0,
+        "total_boardings": 936756.0,
+        "boarding_share_mapped": 0.94884046646085,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "B36",
+        "route_unit": "B36",
+        "mapped_boardings": 1399395.0,
+        "total_boardings": 1595251.0,
+        "boarding_share_mapped": 0.877225590204927,
+        "below_90_percent": true
+      },
+      {
+        "route_id": "B4",
+        "route_unit": "B4",
+        "mapped_boardings": 704688.0,
+        "total_boardings": 747987.0,
+        "boarding_share_mapped": 0.9421126302997245,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "B43",
+        "route_unit": "B43",
+        "mapped_boardings": 1063223.0,
+        "total_boardings": 1108196.0,
+        "boarding_share_mapped": 0.9594178286151547,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "B45",
+        "route_unit": "B45",
+        "mapped_boardings": 480539.0,
+        "total_boardings": 543508.0,
+        "boarding_share_mapped": 0.8841433796742643,
+        "below_90_percent": true
+      },
+      {
+        "route_id": "B47",
+        "route_unit": "B47",
+        "mapped_boardings": 1315347.0,
+        "total_boardings": 1355275.0,
+        "boarding_share_mapped": 0.9705388205345779,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "B57",
+        "route_unit": "B57",
+        "mapped_boardings": 879230.0,
+        "total_boardings": 903725.0,
+        "boarding_share_mapped": 0.9728955157819027,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "B60",
+        "route_unit": "B60",
+        "mapped_boardings": 1485952.0,
+        "total_boardings": 1513124.0,
+        "boarding_share_mapped": 0.9820424499247914,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "B61",
+        "route_unit": "B61",
+        "mapped_boardings": 880335.0,
+        "total_boardings": 920771.0,
+        "boarding_share_mapped": 0.9560846290771539,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "B62",
+        "route_unit": "B62",
+        "mapped_boardings": 816301.0,
+        "total_boardings": 858498.0,
+        "boarding_share_mapped": 0.9508478761744349,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "B68",
+        "route_unit": "B68",
+        "mapped_boardings": 1227842.0,
+        "total_boardings": 1359186.0,
+        "boarding_share_mapped": 0.9033656909356041,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "B69",
+        "route_unit": "B69",
+        "mapped_boardings": 640721.0,
+        "total_boardings": 667367.0,
+        "boarding_share_mapped": 0.9600729433729867,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "B70",
+        "route_unit": "B70",
+        "mapped_boardings": 821199.0,
+        "total_boardings": 833813.0,
+        "boarding_share_mapped": 0.9848719077299106,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "B8",
+        "route_unit": "B8",
+        "mapped_boardings": 2066158.0,
+        "total_boardings": 2135188.0,
+        "boarding_share_mapped": 0.9676702941380337,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "B82",
+        "route_unit": "B82",
+        "mapped_boardings": 1764981.0,
+        "total_boardings": 1914926.0,
+        "boarding_share_mapped": 0.9216967130844743,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "B9",
+        "route_unit": "B9",
+        "mapped_boardings": 1495347.0,
+        "total_boardings": 1552795.0,
+        "boarding_share_mapped": 0.9630034872600698,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "BX1",
+        "route_unit": "BX1",
+        "mapped_boardings": 1253923.0,
+        "total_boardings": 1344053.0,
+        "boarding_share_mapped": 0.9329416325100275,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "BX11",
+        "route_unit": "BX11",
+        "mapped_boardings": 2331668.0,
+        "total_boardings": 2385636.0,
+        "boarding_share_mapped": 0.9773779403060652,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "BX13",
+        "route_unit": "BX13",
+        "mapped_boardings": 1716963.0,
+        "total_boardings": 1753484.0,
+        "boarding_share_mapped": 0.9791723220742248,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "BX17",
+        "route_unit": "BX17",
+        "mapped_boardings": 1435031.0,
+        "total_boardings": 1601970.0,
+        "boarding_share_mapped": 0.8957914317995967,
+        "below_90_percent": true
+      },
+      {
+        "route_id": "BX18A",
+        "route_unit": "BX18AB",
+        "mapped_boardings": 238507.0,
+        "total_boardings": 323121.0,
+        "boarding_share_mapped": 0.7381352496433224,
+        "below_90_percent": true
+      },
+      {
+        "route_id": "BX18B",
+        "route_unit": "BX18AB",
+        "mapped_boardings": 308668.0,
+        "total_boardings": 388661.0,
+        "boarding_share_mapped": 0.7941831055855875,
+        "below_90_percent": true
+      },
+      {
+        "route_id": "BX2",
+        "route_unit": "BX2",
+        "mapped_boardings": 1683096.0,
+        "total_boardings": 1693724.0,
+        "boarding_share_mapped": 0.9937250697280077,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "BX21",
+        "route_unit": "BX21",
+        "mapped_boardings": 1892841.0,
+        "total_boardings": 1971658.0,
+        "boarding_share_mapped": 0.960025014480199,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "BX22",
+        "route_unit": "BX22",
+        "mapped_boardings": 1400476.0,
+        "total_boardings": 1407265.0,
+        "boarding_share_mapped": 0.9951757487040465,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "BX27",
+        "route_unit": "BX27",
+        "mapped_boardings": 981808.0,
+        "total_boardings": 994401.0,
+        "boarding_share_mapped": 0.9873360947947558,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "BX28",
+        "route_unit": "BX28",
+        "mapped_boardings": 1164282.0,
+        "total_boardings": 1199022.0,
+        "boarding_share_mapped": 0.9710263865050016,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "BX3",
+        "route_unit": "BX3",
+        "mapped_boardings": 1837906.0,
+        "total_boardings": 1948078.0,
+        "boarding_share_mapped": 0.9434457963182172,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "BX32",
+        "route_unit": "BX32",
+        "mapped_boardings": 739654.0,
+        "total_boardings": 916105.0,
+        "boarding_share_mapped": 0.807389982589332,
+        "below_90_percent": true
+      },
+      {
+        "route_id": "BX35",
+        "route_unit": "BX35",
+        "mapped_boardings": 2357140.0,
+        "total_boardings": 2363008.0,
+        "boarding_share_mapped": 0.9975167244461297,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "BX38",
+        "route_unit": "BX38",
+        "mapped_boardings": 972399.0,
+        "total_boardings": 991843.0,
+        "boarding_share_mapped": 0.980396090913582,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "BX39",
+        "route_unit": "BX39",
+        "mapped_boardings": 1750063.0,
+        "total_boardings": 2070461.0,
+        "boarding_share_mapped": 0.8452528205071238,
+        "below_90_percent": true
+      },
+      {
+        "route_id": "BX4",
+        "route_unit": "BX4",
+        "mapped_boardings": 476188.0,
+        "total_boardings": 498000.0,
+        "boarding_share_mapped": 0.9562008032128514,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "BX41",
+        "route_unit": "BX41",
+        "mapped_boardings": 933140.0,
+        "total_boardings": 945316.0,
+        "boarding_share_mapped": 0.9871196509950112,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "BX4A",
+        "route_unit": "BX4A",
+        "mapped_boardings": 316590.0,
+        "total_boardings": 356748.0,
+        "boarding_share_mapped": 0.8874331460863131,
+        "below_90_percent": true
+      },
+      {
+        "route_id": "BX6",
+        "route_unit": "BX6",
+        "mapped_boardings": 1986117.0,
+        "total_boardings": 1993689.0,
+        "boarding_share_mapped": 0.9962020154597834,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "BX7",
+        "route_unit": "BX7",
+        "mapped_boardings": 1648867.0,
+        "total_boardings": 1739371.0,
+        "boarding_share_mapped": 0.9479673974097533,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "M10",
+        "route_unit": "M10",
+        "mapped_boardings": 684074.0,
+        "total_boardings": 884780.0,
+        "boarding_share_mapped": 0.7731571690137662,
+        "below_90_percent": true
+      },
+      {
+        "route_id": "M100",
+        "route_unit": "M100",
+        "mapped_boardings": 1237143.0,
+        "total_boardings": 1367317.0,
+        "boarding_share_mapped": 0.904796034862435,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "M104",
+        "route_unit": "M104",
+        "mapped_boardings": 716055.0,
+        "total_boardings": 788138.0,
+        "boarding_share_mapped": 0.9085401287591767,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "M106",
+        "route_unit": "M106",
+        "mapped_boardings": 310261.0,
+        "total_boardings": 338039.0,
+        "boarding_share_mapped": 0.9178260496569922,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "M11",
+        "route_unit": "M11",
+        "mapped_boardings": 1474223.0,
+        "total_boardings": 1485642.0,
+        "boarding_share_mapped": 0.9923137606502778,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "M116",
+        "route_unit": "M116",
+        "mapped_boardings": 1495963.0,
+        "total_boardings": 1526000.0,
+        "boarding_share_mapped": 0.9803165137614679,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "M15",
+        "route_unit": "M15",
+        "mapped_boardings": 1490906.0,
+        "total_boardings": 1510882.0,
+        "boarding_share_mapped": 0.9867785836352541,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "M2",
+        "route_unit": "M2",
+        "mapped_boardings": 1207242.0,
+        "total_boardings": 1280291.0,
+        "boarding_share_mapped": 0.9429434402022665,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "M31",
+        "route_unit": "M31",
+        "mapped_boardings": 1076722.0,
+        "total_boardings": 1270414.0,
+        "boarding_share_mapped": 0.8475363149335571,
+        "below_90_percent": true
+      },
+      {
+        "route_id": "M4",
+        "route_unit": "M4",
+        "mapped_boardings": 1971244.0,
+        "total_boardings": 1989127.0,
+        "boarding_share_mapped": 0.9910096238198969,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "M55",
+        "route_unit": "M55",
+        "mapped_boardings": 197335.0,
+        "total_boardings": 220490.0,
+        "boarding_share_mapped": 0.8949838994965759,
+        "below_90_percent": true
+      },
+      {
+        "route_id": "M57",
+        "route_unit": "M57",
+        "mapped_boardings": 864925.0,
+        "total_boardings": 907074.0,
+        "boarding_share_mapped": 0.953533008332286,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "M7",
+        "route_unit": "M7",
+        "mapped_boardings": 1393558.0,
+        "total_boardings": 1402827.0,
+        "boarding_share_mapped": 0.9933926278864037,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "M72",
+        "route_unit": "M72",
+        "mapped_boardings": 425058.0,
+        "total_boardings": 484216.0,
+        "boarding_share_mapped": 0.8778272506484709,
+        "below_90_percent": true
+      },
+      {
+        "route_id": "M8",
+        "route_unit": "M8",
+        "mapped_boardings": 186830.0,
+        "total_boardings": 192728.0,
+        "boarding_share_mapped": 0.9693972852932631,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "M96",
+        "route_unit": "M96",
+        "mapped_boardings": 1516640.0,
+        "total_boardings": 1590563.0,
+        "boarding_share_mapped": 0.9535240037647047,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "Q1",
+        "route_unit": "Q1",
+        "mapped_boardings": 434245.0,
+        "total_boardings": 457567.0,
+        "boarding_share_mapped": 0.9490304152178807,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "Q12",
+        "route_unit": "Q12",
+        "mapped_boardings": 772039.0,
+        "total_boardings": 840287.0,
+        "boarding_share_mapped": 0.9187801310742639,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "Q17",
+        "route_unit": "Q17",
+        "mapped_boardings": 1511875.0,
+        "total_boardings": 1519109.0,
+        "boarding_share_mapped": 0.9952379980633385,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "Q18",
+        "route_unit": "Q18",
+        "mapped_boardings": 526566.0,
+        "total_boardings": 684874.0,
+        "boarding_share_mapped": 0.7688509127226322,
+        "below_90_percent": true
+      },
+      {
+        "route_id": "Q2",
+        "route_unit": "Q2",
+        "mapped_boardings": 655153.0,
+        "total_boardings": 662633.0,
+        "boarding_share_mapped": 0.9887117001417074,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "Q27",
+        "route_unit": "Q27",
+        "mapped_boardings": 2394860.0,
+        "total_boardings": 2599250.0,
+        "boarding_share_mapped": 0.9213657785899779,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "Q28",
+        "route_unit": "Q28",
+        "mapped_boardings": 855848.0,
+        "total_boardings": 1025304.0,
+        "boarding_share_mapped": 0.8347260909935005,
+        "below_90_percent": true
+      },
+      {
+        "route_id": "Q30",
+        "route_unit": "Q30",
+        "mapped_boardings": 1009364.0,
+        "total_boardings": 1029067.0,
+        "boarding_share_mapped": 0.9808535304309632,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "Q38",
+        "route_unit": "Q38",
+        "mapped_boardings": 788274.0,
+        "total_boardings": 947497.0,
+        "boarding_share_mapped": 0.8319540853427504,
+        "below_90_percent": true
+      },
+      {
+        "route_id": "Q39",
+        "route_unit": "Q39",
+        "mapped_boardings": 377773.0,
+        "total_boardings": 405705.0,
+        "boarding_share_mapped": 0.9311519453790316,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "Q4",
+        "route_unit": "Q4",
+        "mapped_boardings": 1320550.0,
+        "total_boardings": 1330897.0,
+        "boarding_share_mapped": 0.9922255441255033,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "Q43",
+        "route_unit": "Q43",
+        "mapped_boardings": 1342606.0,
+        "total_boardings": 1636281.0,
+        "boarding_share_mapped": 0.8205228808499274,
+        "below_90_percent": true
+      },
+      {
+        "route_id": "Q47",
+        "route_unit": "Q47",
+        "mapped_boardings": 668552.0,
+        "total_boardings": 685310.0,
+        "boarding_share_mapped": 0.9755468328201836,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "Q55",
+        "route_unit": "Q55",
+        "mapped_boardings": 738820.0,
+        "total_boardings": 871508.0,
+        "boarding_share_mapped": 0.8477489592751873,
+        "below_90_percent": true
+      },
+      {
+        "route_id": "Q59",
+        "route_unit": "Q59",
+        "mapped_boardings": 871072.0,
+        "total_boardings": 891465.0,
+        "boarding_share_mapped": 0.9771241720089964,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "Q65",
+        "route_unit": "Q65",
+        "mapped_boardings": 2529455.0,
+        "total_boardings": 2589083.0,
+        "boarding_share_mapped": 0.9769694521187617,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "Q66",
+        "route_unit": "Q66",
+        "mapped_boardings": 1565952.0,
+        "total_boardings": 1984971.0,
+        "boarding_share_mapped": 0.7889042207669533,
+        "below_90_percent": true
+      },
+      {
+        "route_id": "Q69",
+        "route_unit": "Q69",
+        "mapped_boardings": 510168.0,
+        "total_boardings": 921071.0,
+        "boarding_share_mapped": 0.5538856396521007,
+        "below_90_percent": true
+      },
+      {
+        "route_id": "Q83",
+        "route_unit": "Q83",
+        "mapped_boardings": 1040993.0,
+        "total_boardings": 1057268.0,
+        "boarding_share_mapped": 0.9846065519811439,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "Q88",
+        "route_unit": "Q88",
+        "mapped_boardings": 1405350.0,
+        "total_boardings": 1411800.0,
+        "boarding_share_mapped": 0.9954313642158946,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "S40",
+        "route_unit": "S40",
+        "mapped_boardings": 452600.0,
+        "total_boardings": 461955.0,
+        "boarding_share_mapped": 0.9797491097617733,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "S42",
+        "route_unit": "S42",
+        "mapped_boardings": 126664.0,
+        "total_boardings": 128236.0,
+        "boarding_share_mapped": 0.9877413518824667,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "S44",
+        "route_unit": "S44",
+        "mapped_boardings": 562131.0,
+        "total_boardings": 605971.0,
+        "boarding_share_mapped": 0.9276533035409286,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "S46",
+        "route_unit": "S46_S96",
+        "mapped_boardings": 864169.0,
+        "total_boardings": 868859.0,
+        "boarding_share_mapped": 0.9946021161085976,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "S48",
+        "route_unit": "S48",
+        "mapped_boardings": 590798.0,
+        "total_boardings": 602896.0,
+        "boarding_share_mapped": 0.9799335208725883,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "S51",
+        "route_unit": "S51",
+        "mapped_boardings": 368861.0,
+        "total_boardings": 371572.0,
+        "boarding_share_mapped": 0.9927039712357228,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "S52",
+        "route_unit": "S52",
+        "mapped_boardings": 429066.0,
+        "total_boardings": 453784.0,
+        "boarding_share_mapped": 0.945529150432805,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "S53",
+        "route_unit": "S53",
+        "mapped_boardings": 998746.0,
+        "total_boardings": 1014281.0,
+        "boarding_share_mapped": 0.9846837316286118,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "S54",
+        "route_unit": "S54",
+        "mapped_boardings": 195048.0,
+        "total_boardings": 197069.0,
+        "boarding_share_mapped": 0.9897447087060877,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "S57",
+        "route_unit": "S57",
+        "mapped_boardings": 200307.0,
+        "total_boardings": 207408.0,
+        "boarding_share_mapped": 0.9657631335339042,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "S59",
+        "route_unit": "S59",
+        "mapped_boardings": 402614.0,
+        "total_boardings": 417652.0,
+        "boarding_share_mapped": 0.9639939471138651,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "S61",
+        "route_unit": "S61",
+        "mapped_boardings": 311102.0,
+        "total_boardings": 314339.0,
+        "boarding_share_mapped": 0.9897022004905532,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "S62",
+        "route_unit": "S62",
+        "mapped_boardings": 292848.0,
+        "total_boardings": 314356.0,
+        "boarding_share_mapped": 0.9315807555764801,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "S74",
+        "route_unit": "S74",
+        "mapped_boardings": 547810.0,
+        "total_boardings": 551096.0,
+        "boarding_share_mapped": 0.9940373365076139,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "S76",
+        "route_unit": "S76",
+        "mapped_boardings": 480360.0,
+        "total_boardings": 492292.0,
+        "boarding_share_mapped": 0.9757623524249835,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "S78",
+        "route_unit": "S78",
+        "mapped_boardings": 736309.0,
+        "total_boardings": 742754.0,
+        "boarding_share_mapped": 0.9913228336703673,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "S92",
+        "route_unit": "S92",
+        "mapped_boardings": 124403.0,
+        "total_boardings": 132244.0,
+        "boarding_share_mapped": 0.9407080850548986,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "S93",
+        "route_unit": "S93",
+        "mapped_boardings": 616468.0,
+        "total_boardings": 640046.0,
+        "boarding_share_mapped": 0.9631620227296163,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "S94",
+        "route_unit": "S94",
+        "mapped_boardings": 144253.0,
+        "total_boardings": 148343.0,
+        "boarding_share_mapped": 0.972428763069373,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "S96",
+        "route_unit": "S46_S96",
+        "mapped_boardings": 169687.0,
+        "total_boardings": 171872.0,
+        "boarding_share_mapped": 0.9872870508285235,
+        "below_90_percent": false
+      },
+      {
+        "route_id": "S98",
+        "route_unit": "S98",
+        "mapped_boardings": 216404.0,
+        "total_boardings": 222507.0,
+        "boarding_share_mapped": 0.9725716494312538,
+        "below_90_percent": false
+      }
+    ],
+    "duplicate_stop_assignments_prevented": 98,
+    "apc_boarding_share_mapped": 0.9375095540927798
+  },
+  "unique_keys_ok": true
+}

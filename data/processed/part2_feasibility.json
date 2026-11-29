@@ -1,0 +1,5 @@
+{
+  "reduced_form": "completed; total-effect coefficient 0.0944 minutes, descriptive 95% CI [-0.0041, 0.1929], exact-estimator route-assignment p=0.1038, using 277,333 balanced segment\u00d7weekday\u00d7hour\u00d7calendar-month pairs. Jan-Aug 2023 is paid pre-pilot and Jan-Aug 2024 is fare-free for pilot routes",
+  "leave_period_out_exposure": "completed using Sep-Dec 2024 post-resumption segment boardings per trip; heterogeneity coefficient -0.0019 minutes. This is not cleanly predetermined because policy carryover after fare resumption is possible",
+  "resumption_checks": "completed; treated-minus-donor August-to-September contrast -0.2156 minutes (assignment p=0.1367); July-August and September-October placebo cutoffs also reported"
+}

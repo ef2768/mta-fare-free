@@ -1,0 +1,67 @@
+{
+  "sample": "weekday peak hours only",
+  "quantiles_boardings_per_trip": {
+    "0.0": 0.0,
+    "0.01": 0.0,
+    "0.05": 0.1764705882352941,
+    "0.25": 3.4347826086956523,
+    "0.5": 8.107142857142858,
+    "0.75": 14.75,
+    "0.95": 30.5,
+    "0.99": 47.91980000000001,
+    "1.0": 1585.0
+  },
+  "minimum_trip_rules": {
+    "5": {
+      "cells_failing": 4081,
+      "share_failing": 0.011165312839425784
+    },
+    "10": {
+      "cells_failing": 21783,
+      "share_failing": 0.05959666983122074
+    }
+  },
+  "denominator_compatibility": {
+    "definition": "At least 5 segment bus trips and no more than 100 mapped APC boardings per trip. APC has no route-pattern identifier, so exact numerator/denominator pattern matching is unavailable.",
+    "cells_flagged": 4232,
+    "one_trip_cells": 253,
+    "over_100_boardings_per_trip_cells": 218
+  },
+  "treated_route_maxima": [
+    {
+      "route_unit": "B60",
+      "max_boardings_per_trip": 69.68,
+      "bus_trip_count": 25.0,
+      "month": "2024-09",
+      "segment_id": "B60|N|304960->901478"
+    },
+    {
+      "route_unit": "BX18AB",
+      "max_boardings_per_trip": 56.66666666666666,
+      "bus_trip_count": 9.0,
+      "month": "2024-03",
+      "segment_id": "BX18B|E|902170->902201"
+    },
+    {
+      "route_unit": "M116",
+      "max_boardings_per_trip": 57.96666666666667,
+      "bus_trip_count": 30.0,
+      "month": "2024-03",
+      "segment_id": "M116|W|401999->402005"
+    },
+    {
+      "route_unit": "Q4",
+      "max_boardings_per_trip": 58.22727272727273,
+      "bus_trip_count": 22.0,
+      "month": "2024-09",
+      "segment_id": "Q4|W|503568->500410"
+    },
+    {
+      "route_unit": "S46_S96",
+      "max_boardings_per_trip": 110.0,
+      "bus_trip_count": 4.0,
+      "month": "2024-10",
+      "segment_id": "S96|E|202536->200247"
+    }
+  ]
+}

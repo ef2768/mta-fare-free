@@ -12,3 +12,6 @@ Thumbs.db
 *.out
 data/raw/*
 !data/raw/.gitkeep
+
+data/processed/part2_reduced_form_panel.csv
+

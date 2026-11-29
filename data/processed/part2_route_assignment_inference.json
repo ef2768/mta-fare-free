@@ -1,0 +1,15 @@
+{
+  "estimand": "equal_route_mean_of_route_specific_interactions",
+  "assignment_unit": "route group",
+  "donor_sets": "Part 1 selected same-borough matched donors",
+  "draws": 10000,
+  "actual_equal_route_mean_interaction": -0.007318616662270486,
+  "placebo_mean": -0.000248685182352355,
+  "placebo_q025": -0.01118076548317232,
+  "placebo_q975": 0.012077722372916632,
+  "diagnostic_two_sided_p": 0.20837916208379162,
+  "treated_route_count": 5,
+  "is_pooled_fe_estimand": false,
+  "use_as_pooled_fe_p_value": false,
+  "ordinary_single_treated_cluster_t_stats_primary": false
+}

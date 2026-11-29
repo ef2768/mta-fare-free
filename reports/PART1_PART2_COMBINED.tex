@@ -1,0 +1,465 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{setspace}
+\usepackage{url}
+
+\setcounter{secnumdepth}{2}
+\setstretch{1.15}
+\setlist[itemize]{leftmargin=1.5em,itemsep=0.25em,topsep=0.35em}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=0.25em,topsep=0.35em}
+
+\title{Empirical Results: Synthetic Routes and the Boarding-Delay Mechanism\\
+\large Parts 1 and 2 of the Fare-Free Bus Pilot Analysis}
+\author{}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\noindent
+This note estimates what the MTA fare-free bus pilot did to ridership and speed, and whether free boarding reduced per-passenger delay. The main findings are: ridership rose sharply on the pilot routes; speed slowed on some routes but not all; there is no clear evidence that each passenger boarded faster; and the busiest segments slowed less than the quietest ones, though that gap is not precisely established.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Part 1: Speed effects via synthetic controls}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Data}
+
+We constructed consistent route groups so that route-name and service-pattern changes would not break the before-and-after comparison. For example, after a redesign the Bronx corridor changed from Bx18 to Bx18A and Bx18B; we treat this corridor as one case, Bx18AB.
+
+Original MTA data were converted into one panel dataset. One row looks like:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+Route: & B60 \\
+Month: & October 2023 \\
+Day type: & Weekday \\
+Period: & Peak \\
+Average speed: & 6.8~mph \\
+Actual peak trips: & 590 \\
+Scheduled peak trips: & 610 \\
+Fare-free: & Yes \\
+\end{tabular}
+\end{center}
+Another row would be November 2023 for B60. The panel runs from September~2022 through December~2024.
+
+Because the pilot began late in September, we treat September~2023 as a transition month rather than a fully fare-free month. It began on September~24, 2023, so September~2023 had 7 fare-free days out of 30, or \(7/30 \approx 23.3\%\) treatment exposure.
+\begin{itemize}
+  \item Before: September~2022--August~2023.
+  \item Transition: September~2023.
+  \item Fully fare-free: October~2023--August~2024.
+  \item After fares returned: September--December~2024.
+\end{itemize}
+
+The fare-free routes cannot be evaluated only by comparing their own before and after values. If B60's speed fell by \(5\%\), that does not automatically mean free fares caused the decline: speeds may have fallen across Brooklyn because of traffic, construction, weather, seasonality, or systemwide ridership. We therefore construct a ``fake B60'' from paid-fare routes that behaved like B60 before the pilot, and compare the real fare-free B60 with that synthetic paid-fare B60 during the pilot.
+
+A route entered the preliminary comparison pool if it was not part of the pilot, was not an express route, had valid data for at least 10 of the 12 pre-pilot months, and had a valid positive speed. This produced 250 possible comparison routes.
+
+We recalculated speed as
+\[
+\text{average speed}
+  = \frac{\text{total miles traveled}}{\text{total operating hours}}.
+\]
+This matters when combining routes under one window. Suppose Bx18A operated 300~miles in 50~hours and Bx18B operated 700~miles in 100~hours. Then
+\[
+\frac{300+700}{50+100}
+  = \frac{1{,}000}{150}
+  = 6.67~\text{mph}.
+\]
+We do not simply average the two MTA speeds, because the routes may have different amounts of service.
+
+The main dataset uses weekday peak hours, where both speed and service data are consistently available. The MTA field name ``Actual buses'' means trips measured at a route location.
+
+The APC dataset uses sensors on buses to estimate boardings. The public file begins in January~2024, after the pilot had already started in September~2023; not every bus had usable coverage; and the MTA says stop-level sums are not complete route-level totals. APC can show a boarding pattern or index, but not the exact total number of people who rode the route.
+
+\subsection{Method}
+
+The synthetic-control method follows Abadie, Diamond, and Hainmueller (2010).\footnote{\url{https://doi.org/10.1198/jasa.2009.ap08746}} The idea is to estimate the missing no-treatment outcome for a treated unit with a weighted average of untreated units that closely reproduces its pre-treatment behavior. Nonnegative, sum-to-one weights keep the comparison transparent and prevent extrapolation outside the observed donor routes.
+
+When there are many potential donors and few pre-treatment observations, or when several treated units are estimated separately, many weight vectors can fit the pre-period equally well. Doudchenko and Imbens (2016) and Abadie and L'Hour (2021) develop penalized synthetic-control estimators for that setting.\footnote{\url{https://www.nber.org/papers/w22791}; \url{https://doi.org/10.1080/01621459.2021.1971535}} We use a ridge penalty for the same reason, adapted to this pilot's short pre-period and large NYC donor pool.
+
+For one pilot route, the standard model selects donor weights by solving
+\[
+\widehat{\mathbf{w}}
+=
+\underset{\mathbf{w}}{\operatorname{arg\,min}}
+\;
+\frac{1}{T_0}
+\sum_{t=1}^{T_0}
+\left(
+Y_t-\sum_{j=1}^{J}w_jX_{jt}
+\right)^2
+\]
+subject to
+\[
+w_j \geq 0
+\quad\text{for every }j,
+\qquad
+\sum_{j=1}^{J}w_j=1.
+\]
+Here \(Y_t\) is the pilot route's speed in pre-pilot month \(t\), \(X_{jt}\) is comparison route \(j\)'s speed, \(w_j\) is its weight, \(T_0\) is the number of pre-pilot months, and \(J\) is the number of comparison routes. The model finds a weighted average of paid routes that tracks the pilot route as closely as possible before free fares begin.
+
+\subsection{Standard results}
+
+These are observational estimates, not randomized effects. The primary sample is weekday peak service; September~2023 is excluded. Relative to the preliminary pool above, the final donor set for each treated route is restricted to the same borough, screened for historical stop overlap using the September~6, 2023 schedule, required to have complete analysis-window data, and narrowed to up to 20 nearest routes on pre-pilot speed and service features. Weights remain nonnegative and sum to one. A negative speed effect means the treated route was slower than its synthetic paid-fare comparison during the pilot.
+
+\begin{table}[ht]
+\centering
+\caption{Standard synthetic-control speed estimates}
+\label{tab:standard-sc}
+\begin{tabular}{lrrrrrr}
+\toprule
+Route & Effect & Pre RMSPE & Placebo \(p\) & LOO range & Post & Fake pre \\
+\midrule
+B60 & $-2.78\%$ & $0.42\%$ & $0.050$ & $-2.87$ to $-2.63$ & $+0.39\%$ & $+0.55\%$ \\
+Bx18 & $+0.38\%$ & $1.04\%$ & $0.632$ & $+0.13$ to $+0.60$ & $+0.06\%$ & $-0.37\%$ \\
+M116 & $+0.97\%$ & $0.62\%$ & $0.476$ & $+0.38$ to $+1.04$ & $+2.47\%$ & $+0.79\%$ \\
+Q4 & $-1.78\%$ & $0.91\%$ & $0.400$ & $-3.95$ to $-1.53$ & $-2.59\%$ & $-0.68\%$ \\
+S46/S96 & $+0.84\%$ & $0.74\%$ & $0.526$ & $-1.49$ to $+1.54$ & $+2.97\%$ & $+1.62\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each route used 20 candidate donors. The equal-weight mean across the five routes is \(-0.47\%\).
+
+Only B60 combines a clear negative estimate, a stable leave-one-donor range, a near-minimum placebo \(p\)-value, and reversal after fares resumed. Q4 remains negative under donor deletion, but does not reverse after the pilot and is not unusual relative to its route placebos. S46/S96's leave-one-donor range already crosses zero, so its sign is unsettled under the standard specification.
+
+\subsection{Ridge regularization}
+
+The standard results expose a real-data problem. We have only about 12 pre-pilot months, but dozens of paid routes that can enter the comparison pool. Many different weight vectors can then reproduce the same pre-pilot history almost equally well. The synthetic control can put most of its weight on a few routes, and the estimated effect can change when one influential donor is removed---as S46/S96 already shows.
+
+Ridge keeps the same synthetic-control idea---a paid-fare comparison with nonnegative weights that sum to one---but adds a penalty that discourages concentrating weight on a small number of donors. The goal is not a new causal design; it is a more stable comparison when NYC offers many near-substitutes and only a short pre-period for matching.
+
+The ridge objective is
+\[
+\widehat{\mathbf{w}}_{\lambda}
+=
+\underset{\mathbf{w}}{\operatorname{arg\,min}}
+\left[
+\frac{1}{T_0}
+\sum_{t=1}^{T_0}
+\left(
+Y_t-\sum_{j=1}^{J}w_jX_{jt}
+\right)^2
++
+\lambda\sum_{j=1}^{J}w_j^2
+\right]
+\]
+subject to the same simplex constraints \(w_j\geq0\) and \(\sum_j w_j=1\). The first term is pre-pilot prediction error; the second is the ridge penalty. Concentrated weights cost more: \(1^2+0^2+0^2+0^2=1\), while equal weights across four routes give \(4\times0.25^2=0.25\). Thus \(\lambda=0\) recovers ordinary synthetic control; a small \(\lambda\) mostly prioritizes historical fit; a large \(\lambda\) accepts some loss of fit for more stable, distributed weights.
+
+We select \(\lambda\) separately for each pilot route by leave-one-pre-treatment-month-out cross-validation:
+\[
+CV(\lambda)
+=
+\frac{1}{T_0}
+\sum_{t=1}^{T_0}
+\left(
+Y_t-\mathbf{X}_t^{\mathsf{T}}
+\widehat{\mathbf{w}}_{\lambda}^{(-t)}
+\right)^2.
+\]
+\(\widehat{\mathbf{w}}_{\lambda}^{(-t)}\) are the weights estimated after removing pre-pilot month \(t\), and \(\mathbf{X}_t^{\mathsf{T}}\) is the vector of donor speeds in that withheld month. In other words, we fit on the other pre-treatment months and score prediction error on the month left out. We then apply the one-standard-error rule:
+\[
+\widehat{\lambda}_{1SE}
+=
+\max
+\left\{
+\lambda:
+CV(\lambda)
+\leq
+CV(\lambda_{\min})
++
+SE\!\left[CV(\lambda_{\min})\right]
+\right\},
+\]
+which selects the strongest regularization whose validation error remains statistically close to the minimum. Pilot-period outcomes are never used to select \(\lambda\).
+
+\begin{table}[ht]
+\centering
+\caption{Standard versus ridge pilot-period speed effects}
+\label{tab:ridge-sc}
+\begin{tabular}{lrrr}
+\toprule
+Route & Standard & Ridge & Selected \(\lambda\) \\
+\midrule
+B60 & $-2.78\%$ & $-2.62\%$ & $0.001$ \\
+Bx18 & $+0.38\%$ & $+0.10\%$ & $0.30$ \\
+M116 & $+0.97\%$ & $+0.35\%$ & $0.03$ \\
+Q4 & $-1.78\%$ & $-2.43\%$ & $1.00$ \\
+S46/S96 & $+0.84\%$ & $-1.34\%$ & $0.30$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On B60, the estimate barely changes: the slowdown is stable to regularization. On Bx18, both estimates are essentially zero. On M116, the small positive estimate moves toward zero. On Q4, the sign remains negative even though ridge spreads weight across almost every eligible donor, so the negative result is not an artifact of one highly weighted comparison route. On S46/S96, the sign reverses, so the conclusion depends on how the weights are stabilized; together with the leave-one-donor range already reported above, this indicates weak identification.
+
+So far, the estimates show that a slowdown does not necessarily occur with free fares: the five-route picture is mixed. We next test the robustness of these results to see how confident we can be in them.
+
+\subsection{Robustness checks}
+
+\paragraph{Reversal test.}
+The reversal test asks whether the real-versus-synthetic speed gap moves back toward zero after fare collection resumes. If fare removal caused the pilot-period gap, removing the policy should generally reduce that gap:
+\[
+\left|
+\widehat{\tau}_{\text{post}}
+\right|
+<
+\left|
+\widehat{\tau}_{\text{pilot}}
+\right|.
+\]
+This is a diagnostic, not a definitive causal test. Effects may persist because ridership and operating conditions adjust slowly, and the dataset contains only four post-pilot months.
+
+\begin{table}[ht]
+\centering
+\caption{Ridge pilot versus post-resumption effects}
+\label{tab:reversal}
+\begin{tabular}{lrrl}
+\toprule
+Route & Pilot & Post & Reading \\
+\midrule
+B60 & $-2.62\%$ & $+0.23\%$ & clearest reversal; gap returns near zero \\
+Bx18 & $+0.10\%$ & $-0.04\%$ & no meaningful pilot effect to reverse \\
+M116 & $+0.35\%$ & $+2.57\%$ & gap widens; later route-specific change \\
+Q4 & $-2.43\%$ & $-3.71\%$ & slowdown grows after fares return \\
+S46/S96 & $-1.34\%$ & $+1.70\%$ & overshoots zero; estimate already unstable \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+B60 shows the timing expected if fare removal contributed to the slowdown. Q4 was consistently slower than its synthetic comparison under both specifications, but the timing does not clearly attribute that gap to fare removal: traffic, construction, route changes, or an unmatched local trend could produce the same pattern. That does not prove free fares had no effect on Q4; it means the post-period evidence does not confirm the mechanism. For S46/S96, the sign flip after fares return is somewhat consistent with reversal, but cannot rescue an otherwise unstable estimate.
+
+\paragraph{Placebo test.}
+The placebo test asks how often a gap as large as the treated-route gap appears when we pretend a paid route was treated. For every paid-fare placebo route, we construct a new synthetic version of that route and calculate a fake pilot-period effect. Those fake effects estimate the size of real-versus-synthetic gaps that can appear without the fare-free policy.
+
+The regularized placebo \(p\)-value is
+\[
+p
+=
+\frac{
+1+
+\#\left\{
+\left|\widehat{\tau}^{\text{placebo}}\right|
+\geq
+\left|\widehat{\tau}^{\text{real}}\right|
+\right\}
+}{
+1+N_{\text{valid placebos}}
+}.
+\]
+Absolute values count unusually large positive and negative placebo effects. The added one includes the real treatment assignment among the possible assignments and prevents a \(p\)-value of exactly zero. Placebos whose synthetic controls fit badly before the pilot are excluded. Each route uses the \(\lambda\) selected from that route's pre-treatment cross-validation; placebo weights are re-estimated, but pilot outcomes are not used to tune \(\lambda\).
+
+\begin{table}[ht]
+\centering
+\caption{Regularized placebo diagnostics}
+\label{tab:placebo}
+\begin{tabular}{lrrrr}
+\toprule
+Route & Ridge effect & Valid \(N\) & Extreme \(N\) & \(p\) \\
+\midrule
+B60 & $-2.62\%$ & 55 & 1 & $(1+1)/(1+55)=0.036$ \\
+Bx18 & $+0.10\%$ & 41 & 39 & $(1+39)/(1+41)=0.952$ \\
+M116 & $+0.35\%$ & 40 & 38 & $(1+38)/(1+40)=0.951$ \\
+Q4 & $-2.43\%$ & 76 & 7 & $(1+7)/(1+76)=0.104$ \\
+S46/S96 & $-1.34\%$ & 26 & 8 & $(1+8)/(1+26)=0.333$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Only one valid placebo matched or exceeded B60 in absolute size, so the B60 slowdown is unusual relative to the regularized placebo distribution. Bx18 and M116 are ordinary relative to placebos. Q4 is more unusual under ridge than under the original specification, but about \(10\%\) of real-plus-placebo assignments remain at least as extreme---suggestive, not strong conventional evidence at \(5\%\)---and its lack of post-resumption reversal remains an important causal concern. An effect at least as large as S46/S96 appears in roughly one-third of assignments; with the sign reversal and donor sensitivity, that is not convincing evidence of a fare-free speed effect.
+
+These are permutation-style placebo \(p\)-values. They are not the probability that the null is true, and not the percentage of each estimated effect that is random. They measure how unusual each treated-route effect is relative to fake effects on routes that did not receive the policy.
+
+\clearpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Part 2: Boarding-delay mechanism}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Research question}
+
+The theoretical model says charging fares causes boarding delay because passengers must tap or pay. We would ideally measure how many seconds one passenger takes to board when fares are charged versus when fares are free. Public data do not contain door-opening, door-closing, or individual boarding-time measurements, so we use segment travel time as an indirect proxy.
+
+\subsection{Boardings and segment travel time}
+
+\paragraph{Data.}
+We combine two MTA datasets. As noted in Part~1, APC estimates boardings at each stop, by route, month, weekday, and hour; the Part~2 sample covers January--December~2024. Segment travel-time data measure average travel time between two major stops; the number of bus trips used to calculate that average; and route, direction, month, weekday, and hour. For example: B60 northbound, from Stop~A to Stop~B, Mondays at 8~AM in March.
+
+\paragraph{Matching stops to segments.}
+A travel-time segment can contain several ordinary bus stops. Suppose a segment is
+\[
+\text{Major Stop A} \to \text{Major Stop B}
+\]
+and contains
+\[
+A \to \text{Stop 1} \to \text{Stop 2} \to \text{Stop 3} \to B.
+\]
+We add the estimated boardings at A, Stop~1, Stop~2, and Stop~3. Passengers boarding at \(B\) belong to the following segment. The mapping uses route, direction, stop ID, and stop sequence. Each stop is assigned to at most one segment so its passengers are not counted twice.
+
+\paragraph{Boardings per bus.}
+For every segment-month-weekday-hour observation,
+\[
+\text{boardings per trip}
+  = \frac{\text{estimated segment boardings}}{\text{number of bus trips}}.
+\]
+Example: 600 estimated boardings and 50 bus trips give \(600/50=12\) boardings per trip. The travel-time outcome is also measured per bus trip.
+
+\paragraph{Free and paid service.}
+For pilot routes, January--August~2024 is free and September--December~2024 is paid again. For comparison routes, January--December~2024 is paid. Pilot routes are compared with paid routes selected in Part~1 as similar donors.
+
+\paragraph{Sample.}
+The dataset includes weekday peak hours only: 7--9~AM and 4--6~PM. The primary analysis also drops observations with fewer than five bus trips or more than 100 estimated boardings per trip, which can create absurd ratios---one Bx2 observation showed 1{,}585 boardings per trip because its denominator contained only one recorded trip. The final primary sample contains approximately 361{,}000 segment-time observations.
+
+\paragraph{Regression.}
+The model is
+\begin{align*}
+\text{travel time}
+  &= \beta_1(\text{boardings per trip})
+   + \beta_2(\text{free fare}) \\
+  &\quad + \beta_3(\text{free fare} \times \text{boardings per trip})
+   + \text{fixed effects}.
+\end{align*}
+\(\beta_1\) describes how segment travel time changes as boardings increase under paid service. \(\beta_2\) captures a general travel-time difference during free service that does not depend on boardings. \(\beta_3\) asks whether the boardings--travel-time relationship changes when fares are free. A negative \(\beta_3\) means additional boardings produce less delay when fares are free, supporting the theory. A positive \(\beta_3\) means additional boardings are associated with more segment time under free service, against the expected mechanism. This remains a proxy: segment travel time also includes traffic, signals, and other delays.
+
+\paragraph{Fixed effects.}
+Observations are not naturally comparable across segments, months, weekdays, or hours. The model removes four sets of fixed effects: segment, month, weekday, and hour. Conceptually, each observation is compared with what is normal for that segment, month, weekday, and hour. The code repeatedly removes these averages until all four sets are effectively zero, because removing one set can partially reintroduce another.
+
+\paragraph{Inference and robustness.}
+The dataset has many rows, but the policy was applied to only five route groups, so 361{,}000 rows are not 361{,}000 independent experiments. Route-clustered standard errors are reported descriptively, but are not treated as decisive with only five treated route groups. We also repeat the model while removing B60, Bx18, M116, Q4, and S46/S96 in turn, and assign fake treatment to similar paid routes using 10{,}000 fake assignments. That placebo is only an equal-route diagnostic, not the formal \(p\)-value for the pooled regression, because the two calculations use different estimands.
+
+We rerun the model with no weighting; weighting by bus trips; at least five trips; at least ten trips; trimming extreme boarding values; excluding Bx18; AM peak only; and PM peak only. A convincing mechanism should give roughly similar answers across these versions. That does not happen here: AM is positive, while PM is approximately zero or slightly negative.
+
+\paragraph{Result.}
+The main interaction is
+\[
++0.0101 \text{ minutes}
+  \approx +0.61 \text{ seconds per additional boarding},
+\]
+with 95\% interval \(-0.46\) to \(+1.67\)~seconds. The data therefore permit a modest time saving, no effect, or a modest increase in delay. The sign also changes across AM, PM, and other specifications.
+
+We only use a precise boarding-time estimate if the expected negative sign appears; the estimate is reasonably precise; AM, PM, and other specifications agree; results are not controlled by one route; placebo assignments support the result; and fixed-effect validation passes. Only the fixed-effect validation clearly passes. The formal decision is therefore
+\[
+\texttt{prefer\_bounds\_over\_point\_estimate}.
+\]
+In plain English: we tested the available public data, but they cannot reliably identify the exact number of boarding seconds saved. Part~3 must show the assumptions under which free fares are worthwhile rather than treating this analysis as a precise answer.
+
+\subsection{Boarding-intensity groups}
+
+The previous analysis asked how many seconds one additional boarding saved and could not answer precisely: its interval included a small saving, no effect, and a small delay, and morning and afternoon results disagreed. That raises a narrower question. Free fares should not matter equally on every segment. Removing fare payment should matter more where many passengers board, and less where only one or two board. The previous model required every additional boarding to have the same effect.
+
+We first test that idea with one continuous boarding-intensity slope. Higher-intensity segments performed slightly better under free fares, but the uncertainty interval is large. We therefore divide segments into four intensity groups and check the pattern across groups, across the five pilot routes, and within each route.
+
+\paragraph{Fixed boarding intensity.}
+We cannot use boardings observed during the free months to define which segments are normally busy, because those boardings were themselves changed by the fare policy. For every segment we instead use September--December~2024, after fares returned:
+\[
+\text{fixed boarding intensity}
+  = \frac{\text{total estimated boardings}}{\text{total bus trips}}.
+\]
+Example: 12{,}000 boardings and 1{,}000 bus trips during the paid months give intensity \(12\) boardings per trip.
+
+A segment is included when it has at least three paid-period months; at least 30 usable weekday-peak observations; at least five bus trips in each observation; and no observation above 100 boardings per trip. This leaves 1{,}038 segments across 97 routes. The intensity is fixed before the regression and does not change from January to August.
+
+Because public APC begins in January~2024, there is no pre-pilot boarding record. September--December is the paid period available. Passenger behavior from the pilot may still carry over into those months, so this is a practical measure of normal boarding intensity rather than a perfectly unaffected route characteristic.
+
+\paragraph{Continuous intensity test.}
+The first test asks: for every ten additional normal boardings per trip, did fare-free segments perform relatively better?
+\begin{align*}
+\text{travel time}
+  &= \text{normal segment-time effects}
+   + \text{month effects} \\
+  &\quad + \beta_1(\text{free fare})
+   + \beta_2(\text{free fare} \times \text{fixed intensity}).
+\end{align*}
+The normal segment-time effect is a separate baseline for every combination of segment, weekday, and hour: a Monday-at-8 segment is compared with itself across months, not with a different street. \(\beta_2\) is the coefficient of interest. A negative value means segments with more normal boardings had relatively better travel times under free fares.
+
+The estimate is \(-0.61\)~seconds per 10 additional normal boardings, with 95\% interval \(-5.20\) to \(+3.97\)~seconds. The direction matches the mechanism---a segment with 20 normal boardings per trip is estimated to have done about \(0.61\)~seconds better than one with 10---but the interval is too wide to establish the result. It includes a useful improvement, no difference, and a worsening.
+
+\paragraph{Four intensity groups.}
+One slope can hide a result that appears only on the busiest segments. We sort the 1{,}038 segments from least busy to busiest and split them into four nearly equal groups at the 25th, 50th, and 75th percentiles of fixed boarding intensity. These are not special theoretical cutoffs.
+\begin{itemize}
+  \item Group~1, low: \(0\)--\(4.8\) boardings per trip, 260 segments.
+  \item Group~2: \(4.8\)--\(9.4\) boardings per trip, 259 segments.
+  \item Group~3: \(9.4\)--\(15.0\) boardings per trip, 259 segments.
+  \item Group~4, high: \(15.0\)--\(67.6\) boardings per trip, 260 segments.
+\end{itemize}
+We keep four groups because the relative improvement is concentrated in the busiest quarter; a three-group split mixes that quarter with weaker segments and shrinks the high-versus-low comparison.
+
+The group model allows a separate free-fare travel-time effect in each group:
+\begin{align*}
+\text{travel time}
+  &= \text{normal segment-time effects}
+   + \text{month effects} \\
+  &\quad + \beta_1(\text{free fare in Group 1})
+   + \beta_2(\text{free fare in Group 2}) \\
+  &\quad + \beta_3(\text{free fare in Group 3})
+   + \beta_4(\text{free fare in Group 4}).
+\end{align*}
+Observations with more bus trips receive more weight. The main comparison is Group~4 minus Group~1: a negative value means the busiest segments performed better than the least busy segments under free fares.
+
+\paragraph{Group results.}
+\begin{table}[ht]
+\centering
+\caption{Free-fare travel-time differences by intensity group}
+\label{tab:intensity-groups}
+\begin{tabular}{lrr}
+\toprule
+Group & Estimate & 95\% interval \\
+\midrule
+1 (low) & $+6.3$~s & $-5.4$ to $+18.1$~s \\
+2 & $+4.3$~s & $-0.5$ to $+9.1$~s \\
+3 & $+6.9$~s & $+1.1$ to $+12.7$~s \\
+4 (high) & $+1.9$~s & $-3.6$ to $+7.3$~s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All four estimates are positive: during the free months, average segment travel time was higher than the segment-time and calendar controls predict. The meaningful comparison is the size of that increase. The busiest group had the smallest increase---\(4.5\)~seconds better than the least busy group:
+\[
+\text{Group 4} - \text{Group 1} = -4.5 \text{ seconds},
+\qquad
+\text{95\% interval: } -15.3 \text{ to } +6.4 \text{ seconds}.
+\]
+The pattern is not perfectly smooth: Group~3 performed worse than Group~2. The improvement appears mainly when the busiest quarter is separated from the other three. The interval around \(-4.5\)~seconds includes zero, so this remains an uncertain descriptive pattern.
+
+\paragraph{Route-level and within-route checks.}
+The same high-versus-low comparison can be calculated separately on each pilot route, with high and low groups defined within that route. The result is the route's January--August change minus its September--December change, for high-intensity segments compared with low-intensity segments.
+\begin{itemize}
+  \item B60: \(-10.5\)~seconds.
+  \item Bx18: \(-7.2\)~seconds.
+  \item M116: \(-10.1\)~seconds.
+  \item Q4: \(+12.0\)~seconds.
+  \item S46/S96: \(-8.4\)~seconds.
+\end{itemize}
+Four routes point toward relatively better performance on their busiest segments; Q4 points strongly the other way. The five-route average is \(-4.8\)~seconds.
+
+We repeat the calculation 10{,}000 times after assigning the comparison to matched routes that remained paid. About \(41\%\) of those fake assignments look at least as favorable as the real pilot average, so the pilot routes are not unusual relative to the paid routes.
+
+A second version divides each route's own segments into four intensity quarters, asking whether a route's busiest segments performed better than its own quiet segments. The within-route high-minus-low result is \(-3.8\)~seconds, with 95\% interval \(-13.2\) to \(+5.5\)~seconds. The direction agrees with the pooled four-group result; the interval remains wide.
+
+\paragraph{Stability.}
+The high-minus-low result stays negative in every pre-specified version:
+\begin{itemize}
+  \item primary sample: \(-4.5\)~seconds;
+  \item excluding Bx18: \(-1.9\)~seconds;
+  \item morning peak: \(-4.0\)~seconds;
+  \item afternoon peak: \(-4.6\)~seconds;
+  \item at least ten bus trips: \(-4.3\)~seconds;
+  \item trimming the most extreme intensities: \(-5.5\)~seconds;
+  \item within-route groups: \(-3.8\)~seconds.
+\end{itemize}
+The continuous slope is less stable: it becomes positive after excluding Bx18 and in the afternoon sample. The four-group comparison is the result we lock in because its direction is stable, while its exact size is not precise.
+
+\subsection{Conclusion}
+
+Ridership increased. In the MTA APC evaluation, school-month weekday ridership rose about \(30\%\) on the pilot routes and \(6\%\) systemwide.
+
+A speed slowdown is observed, but not on every route. The five-route average is about \(-0.5\%\) relative to synthetic paid routes. B60 slows by \(2.8\%\) and speeds up again after fares return. The other routes are mixed.
+
+There is no evidence that each passenger boarded faster. The per-boarding interaction is \(+0.61\)~seconds, with a 95\% interval of \(-0.46\) to \(+1.67\)~seconds.
+
+The busiest segments slowed down less than the quietest segments, by about \(4.5\)~seconds across routes and \(3.8\)~seconds within the same route. Both intervals include zero. The direction is stable. The difference is not established.
+
+\end{document}

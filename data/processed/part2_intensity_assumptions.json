@@ -1,0 +1,25 @@
+{
+  "analysis_status": "separate exploratory Part 2 extension",
+  "does_not_change_existing_part2_decision": true,
+  "exposure": "Fixed segment normal boarding intensity is total mapped segment boardings divided by total segment bus trips in Sep-Dec 2024.",
+  "exposure_period": "paid post-resumption Sep-Dec 2024",
+  "exposure_is_clean_pretreatment": false,
+  "carryover_warning": "The proxy is post-resumption and leave-period-out, but pilot effects may carry into Sep-Dec; it is not a clean pre-treatment exposure.",
+  "denominator_compatible_cells": "weekday-peak cells with at least 5 bus trips, nonnegative intensity, and no more than 100 mapped boardings per trip",
+  "adequate_paid_coverage": {
+    "minimum_distinct_paid_months": 3,
+    "minimum_denominator_compatible_paid_cells": 30
+  },
+  "primary_model": "Trip-weighted travel-time WLS with segment\u00d7weekday\u00d7hour and calendar month fixed effects; descriptive route-clustered covariance.",
+  "continuous_scale": "interaction coefficient is minutes per 10 boardings/trip",
+  "segmented_primary": "pooled absolute segment-intensity quartiles",
+  "segmented_robustness": "within-route segment-intensity quartiles",
+  "expected_sign": "negative for continuous interaction and Q4-Q1",
+  "trim_cutoffs_bpt": [
+    0.3461973924902264,
+    37.71549476877086
+  ],
+  "eligible_segments": 1038,
+  "total_segments_observed_paid_period": 1050,
+  "eligible_routes": 97
+}

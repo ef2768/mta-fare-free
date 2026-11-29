@@ -1,0 +1,18 @@
+{
+  "passes_negative_interaction": false,
+  "passes_marginal_precision": false,
+  "donor_placebo_weaker_or_insignificant": true,
+  "post_placebo_not_stronger": true,
+  "specification_sign_stable": false,
+  "route_assignment_persuasive": false,
+  "pooled_route_assignment_inference_available": false,
+  "route_assignment_p_value": null,
+  "equal_route_diagnostic_p_value": 0.20837916208379162,
+  "fixed_effect_absorption_valid": true,
+  "max_abs_residual_group_mean": 5.030850838797055e-11,
+  "primary_exposure": "boardings_per_trip",
+  "sample_definition": "weekday peak hours only",
+  "part3_action": "use_bounds_and_break_even_frontiers",
+  "decision": "prefer_bounds_over_point_estimate",
+  "interpretation": "A negative free\u00d7boardings-per-trip coefficient would indicate less segment travel time at higher boarding intensity under free fares. The estimate is a proxy, not exact door-dwell seconds."
+}

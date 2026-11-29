@@ -1,0 +1,14 @@
+{
+  "estimand": "balanced_jan_aug_2024_minus_2023_segment_time_change",
+  "assignment_unit": "route group",
+  "estimator": "exact same weighted month-FE change estimator for every assignment",
+  "actual_beta_minutes": 0.09438778306069824,
+  "actual_matches_reported_point": true,
+  "draws": 10000,
+  "placebo_center": -0.006951907456341303,
+  "placebo_q025": -0.12194485826207539,
+  "placebo_q975": 0.12345454084221869,
+  "two_sided_randomization_p": 0.10378962103789621,
+  "donor_sets": "Part 1 selected same-borough matched donors",
+  "interpretation": "Total segment travel-time effect; not a per-rider effect."
+}
