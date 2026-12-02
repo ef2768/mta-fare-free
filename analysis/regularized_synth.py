@@ -1,3 +1,5 @@
+"""Ridge-on-simplex synthetic-control sensitivity for Part 1 speed effects."""
+
 from __future__ import annotations
 
 import argparse
@@ -21,6 +23,7 @@ from analysis.estimate_part1 import (
 )
 from analysis.socrata import CachedSocrataClient
 
+# Candidate λ values; selected by pre-period LOO CV only (no pilot outcomes).
 LAMBDA_GRID = np.array(
     [0.0, 1e-5, 3e-5, 1e-4, 3e-4, 1e-3, 3e-3, 1e-2, 3e-2, 0.1, 0.3, 1.0]
 )
@@ -73,6 +76,7 @@ def solve_ridge_simplex(
 def leave_one_month_out_cv(
     y: np.ndarray, x: np.ndarray
 ) -> tuple[float, pd.DataFrame]:
+    """Choose λ on pre months only; folds never see pilot/post outcomes."""
     records: list[dict[str, float]] = []
     for penalty in LAMBDA_GRID:
         squared_errors: list[float] = []
@@ -112,6 +116,7 @@ def fit_ridge(
     donors: list[str],
     penalty: float,
 ) -> RidgeFit:
+    """Refit ridge weights on the full pre window at the CV-selected λ."""
     values = primary.pivot(
         index="month", columns="route_unit", values="average_speed_mph"
     )[[treated, *donors]].sort_index()
@@ -250,6 +255,7 @@ def run_regularized_placebos(
 
 
 def main() -> None:
+    # Uses passes_hard_rules donors (broader than classical top-20 selected_final).
     parser = argparse.ArgumentParser(
         description="Run cross-validated ridge synthetic controls"
     )

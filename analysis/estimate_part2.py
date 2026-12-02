@@ -120,6 +120,11 @@ def fit_mechanism(
     weight_col: str | None = None,
     notes: str = "",
 ) -> RegressionResult:
+    """Estimate travel_time ~ bpt + free + free×bpt after FE demeaning.
+
+    Interaction (β3) is the seconds-per-boarding differential under free fares
+    (in minutes in the regression; multiply by 60 for seconds).
+    """
     data = panel if sample_mask is None else panel.loc[sample_mask].copy()
     data = data.dropna(
         subset=[outcome, boarding_col, "free_fare", interaction_col, "segment_id"]
@@ -144,6 +149,7 @@ def fit_mechanism(
         sqrt_w = np.sqrt(weights.to_numpy(dtype=float))
         y = y * sqrt_w
         x = x * sqrt_w[:, None]
+    # Inference clusters on route_unit (treated + donors).
     clusters = demeaned["route_unit"].astype(str).to_numpy()
     beta, se = clustered_ols(y, x, clusters)
     t_inter = beta[2] / se[2] if se[2] > 0 else np.nan
@@ -1084,6 +1090,7 @@ def write_report(
 
 
 def main() -> None:
+    # Primary output: part2_mechanism_estimates.csv (+ placebos, gates, PART2_RESULTS.md).
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--panel",
@@ -1101,6 +1108,7 @@ def main() -> None:
         panel["route_type"] = "Pooled Local/Limited"
 
     all_peak_mask = panel["primary_sample"]
+    # Drop thin cells / extreme bpt that make boardings_per_trip unreliable.
     panel["denominator_compatible"] = (
         panel["bus_trip_count"].ge(5) & panel["boardings_per_trip"].le(100)
     )

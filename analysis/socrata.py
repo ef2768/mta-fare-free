@@ -1,3 +1,5 @@
+"""Thin cached client for data.ny.gov (Socrata) downloads into data/raw/."""
+
 from __future__ import annotations
 
 import hashlib
@@ -17,6 +19,8 @@ class SocrataDownloadError(RuntimeError):
 
 
 class CachedSocrataClient:
+    """HTTP client that persists query payloads under cache_dir (usually RAW_DIR)."""
+
     def __init__(
         self,
         cache_dir: Path,
@@ -25,6 +29,7 @@ class CachedSocrataClient:
         retries: int = 3,
     ) -> None:
         headers = {"User-Agent": "mta-fare-free-analysis/1.0"}
+        # Optional app token lowers rate limits when rebuilding raw downloads.
         if token := os.getenv("SOCRATA_APP_TOKEN"):
             headers["X-App-Token"] = token
         self.cache_dir = cache_dir
@@ -62,6 +67,7 @@ class CachedSocrataClient:
         refresh: bool = False,
         page_size: int = 50_000,
     ) -> list[dict[str, Any]]:
+        # Cache key = logical name + hash of SoQL params (not page offsets).
         signature = hashlib.sha256(
             json.dumps(params, sort_keys=True).encode("utf-8")
         ).hexdigest()[:12]
@@ -69,6 +75,7 @@ class CachedSocrataClient:
         if cache_path.exists() and not refresh:
             return json.loads(cache_path.read_text(encoding="utf-8"))
 
+        # Page until a short page; writes one combined JSON file at the end.
         rows: list[dict[str, Any]] = []
         offset = 0
         while True:
@@ -89,6 +96,7 @@ class CachedSocrataClient:
         return rows
 
     def _get_json(self, url: str, params: dict[str, Any]) -> Any:
+        # Exponential backoff on transient HTTP / JSON failures.
         last_error: Exception | None = None
         for attempt in range(self.retries):
             try:
