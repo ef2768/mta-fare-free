@@ -27,6 +27,7 @@ RANDOM_SEED = 20261123
 
 @dataclass
 class FEFit:
+    """Coefficients and clustered covariance after FE absorption."""
     beta: pd.Series
     covariance: pd.DataFrame
     n: int
@@ -169,6 +170,7 @@ def assign_intensity_bins(
 
 
 def attach_intensity(panel: pd.DataFrame, intensity: pd.DataFrame) -> pd.DataFrame:
+    """Merge fixed paid-period intensity bins onto the mechanism panel."""
     columns = [
         "segment_id",
         "fixed_intensity_bpt",
@@ -259,6 +261,7 @@ def _estimate_row(
     contrast: pd.Series,
     units: str,
 ) -> dict[str, Any]:
+    """Package a linear contrast of FE coefficients with descriptive SEs."""
     contrast = contrast.reindex(fit.beta.index, fill_value=0.0)
     estimate = float(contrast @ fit.beta)
     variance = float(contrast @ fit.covariance @ contrast)
@@ -284,6 +287,7 @@ def _estimate_row(
 def fit_continuous(
     panel: pd.DataFrame, *, specification: str, mask: pd.Series, log_model: bool = False
 ) -> list[dict[str, Any]]:
+    """Free × continuous fixed-intensity interaction (levels or log1p)."""
     exposure = "log1p_fixed_intensity" if log_model else "fixed_intensity_per10"
     interaction = f"free_x_{exposure}"
     panel[interaction] = panel["free_fare"].astype(float) * panel[exposure]
@@ -326,6 +330,7 @@ def fit_quartiles(
     mask: pd.Series,
     bin_column: str,
 ) -> list[dict[str, Any]]:
+    """Free × quartile indicators for Q4−Q1 intensity contrasts."""
     regressors = []
     for quartile in range(1, 5):
         column = f"free_q{quartile}"
@@ -483,6 +488,7 @@ def placebo_inference(
 def run_analysis(
     panel: pd.DataFrame, donor_pool: pd.DataFrame, *, draws: int = 10_000
 ) -> dict[str, Any]:
+    """Run the intensity heterogeneity suite and write diagnostic tables."""
     panel = prepare_panel(panel)
     intensity = compute_fixed_intensity(panel)
     intensity, bin_summary = assign_intensity_bins(intensity)

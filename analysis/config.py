@@ -71,5 +71,6 @@ TREATED_UNITS = frozenset({"B60", "BX18AB", "M116", "Q4", "S46_S96"})
 
 
 def ensure_directories() -> None:
+    """Create raw, processed, and reports directories if missing."""
     for path in (RAW_DIR, PROCESSED_DIR, REPORT_DIR):
         path.mkdir(parents=True, exist_ok=True)

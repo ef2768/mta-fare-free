@@ -44,6 +44,7 @@ OUTCOMES = {
 
 @dataclass
 class SyntheticFit:
+    """Container for one treated-route × outcome synthetic-control fit."""
     monthly: pd.DataFrame
     weights: pd.DataFrame
     pre_rmspe: float
@@ -52,6 +53,7 @@ class SyntheticFit:
 
 
 def load_primary_panel(path: Path) -> pd.DataFrame:
+    """Load weekday-peak primary sample and enforce unique route-months."""
     panel = pd.read_csv(path, parse_dates=["month"])
     primary = panel[panel["primary_sample"].astype(bool)].copy()
     primary = primary.sort_values(["route_unit", "month"])
@@ -63,6 +65,7 @@ def load_primary_panel(path: Path) -> pd.DataFrame:
 def fetch_historical_route_stops(
     client: CachedSocrataClient, *, refresh: bool
 ) -> list[dict[str, Any]]:
+    """Pull the fixed Sep 6, 2023 schedule snapshot used for stop-overlap screens."""
     return client.query(
         DATASETS["schedule_2023"]["id"],
         params={
@@ -80,6 +83,7 @@ def fetch_historical_route_stops(
 
 
 def build_stop_sets(rows: list[dict[str, Any]]) -> dict[str, set[str]]:
+    """Map each canonical route to its historical revenue-stop ID set."""
     stop_sets: dict[str, set[str]] = {}
     for row in rows:
         route = canonical_route(row["route_id"])
@@ -120,6 +124,7 @@ def route_features(primary: pd.DataFrame) -> pd.DataFrame:
 def standardized_distances(
     features: pd.DataFrame, treated: str, candidates: list[str]
 ) -> pd.Series:
+    """Mahalanobis-style distances on pre-pilot features for donor ranking."""
     columns = [
         "mean_speed",
         "speed_sd",
@@ -368,6 +373,7 @@ def fit_synthetic(
 
 
 def summarize_fit(fit: SyntheticFit) -> dict[str, Any]:
+    """Collapse a fit into pilot/post effect percentages for reporting."""
     monthly = fit.monthly
 
     def period_stats(period: str) -> tuple[float, float, float]:
@@ -396,6 +402,7 @@ def summarize_fit(fit: SyntheticFit) -> dict[str, Any]:
 
 
 def build_descriptives(primary: pd.DataFrame) -> pd.DataFrame:
+    """Treated-route period means for speed and service outcomes."""
     measures = [
         "average_speed_mph",
         "actual_peak_trips",
@@ -478,6 +485,7 @@ def run_placebos(
 def add_placebo_pvalues(
     summaries: pd.DataFrame, placebos: pd.DataFrame
 ) -> pd.DataFrame:
+    """Attach in-space placebo p-values to speed summary rows."""
     summaries = summaries.copy()
     summaries["placebo_pvalue"] = np.nan
     speed_rows = summaries["outcome"].eq("average_speed_mph")
@@ -544,6 +552,7 @@ def run_leave_one_donor_out(
     weights: pd.DataFrame,
     summaries: pd.DataFrame,
 ) -> pd.DataFrame:
+    """Refit after dropping each positive-weight donor to check sensitivity."""
     rows: list[dict[str, Any]] = []
     speed_weights = weights[weights["outcome"].eq("average_speed_mph")]
     speed_summary = summaries[
@@ -592,6 +601,8 @@ def write_results_report(
     placebo_dates: pd.DataFrame,
     leave_one_out: pd.DataFrame,
 ) -> None:
+    """Emit numeric Part 1 tables only (no interpretive narrative)."""
+    _ = placebos  # placebos are exported as CSV; not duplicated in this markdown
     speed = summaries[summaries["outcome"].eq("average_speed_mph")].copy()
     service = summaries[
         summaries["outcome"].eq("actual_peak_trips_index")
@@ -599,23 +610,14 @@ def write_results_report(
     placebo_date_effects = placebo_dates.set_index("treated_route")[
         "fake_period_effect_pct"
     ]
-    aggregate_effect = speed["pilot_effect_pct"].mean()
+    aggregate_effect = float(speed["pilot_effect_pct"].mean())
     lines = [
-        "# Part 1 preliminary results",
-        "",
-        "These are observational synthetic-control estimates, not randomized effects.",
-        "The primary sample is weekday peak service; September 2023 is excluded.",
-        "",
-        "## Donor specification",
-        "",
-        "- Untreated, non-express routes with complete analysis-window data.",
-        "- Same borough as the treated route.",
-        "- Historical stop overlap screen using the September 6, 2023 schedule.",
-        "- Up to 20 nearest routes selected using pre-pilot speed and service features.",
-        "- Synthetic weights are nonnegative and sum to one.",
+        "# Part 1 results (numeric summary)",
         "",
         "## Speed estimates",
         "",
+        "| route | pilot_effect_pct | pre_rmspe_pct | placebo_p | loo_min | loo_max | post_effect_pct | fake_pre_effect_pct | selected_donors |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for row in speed.sort_values("treated_route").itertuples():
         selected = int(
@@ -628,58 +630,29 @@ def write_results_report(
             leave_one_out["treated_route"].eq(row.treated_route)
         ]["leave_one_out_effect_pct"]
         lines.append(
-            f"- {row.treated_route}: pilot effect {row.pilot_effect_pct:+.2f}%; "
-            f"pre-fit RMSPE {row.pre_rmspe_pct:.2f}% of baseline; "
-            f"placebo p={row.placebo_pvalue:.3f}; leave-one-donor range "
-            f"{sensitivity.min():+.2f}% to {sensitivity.max():+.2f}%; "
-            f"post-resumption effect {row.post_effect_pct:+.2f}%; "
-            f"pre-period fake-policy effect "
-            f"{placebo_date_effects[row.treated_route]:+.2f}%; "
-            f"{selected} candidate donors."
+            f"| {row.treated_route} | {row.pilot_effect_pct:+.2f} | "
+            f"{row.pre_rmspe_pct:.2f} | {row.placebo_pvalue:.3f} | "
+            f"{sensitivity.min():+.2f} | {sensitivity.max():+.2f} | "
+            f"{row.post_effect_pct:+.2f} | "
+            f"{placebo_date_effects[row.treated_route]:+.2f} | {selected} |"
         )
     lines.extend(
         [
             "",
-            f"Equal-weight mean across the five routes: {aggregate_effect:+.2f}%.",
-            "",
-            "A negative speed effect means the treated route was slower than its",
-            "synthetic paid-fare comparison during the pilot.",
-            "",
-            "Only B60 combines a clear negative estimate, a stable donor sensitivity",
-            "range, a near-minimum placebo p-value, and reversal after fares resumed.",
-            "Q4 remains negative under donor deletion but does not reverse after the",
-            "pilot and is not unusual relative to its route placebos.",
+            f"equal_weight_mean_pilot_effect_pct: {aggregate_effect:+.2f}",
             "",
             "## Actual peak-trip estimates",
             "",
+            "| route | pilot_effect_pct | pre_rmspe_pct |",
+            "| --- | ---: | ---: |",
         ]
     )
     for row in service.sort_values("treated_route").itertuples():
-        quality = (
-            "poor pre-fit; do not interpret"
-            if row.pre_rmspe_pct > 10
-            else "usable pre-fit"
-        )
         lines.append(
-            f"- {row.treated_route}: {row.pilot_effect_pct:+.2f}% relative to "
-            f"synthetic; pre-fit RMSPE {row.pre_rmspe_pct:.2f}% ({quality})."
+            f"| {row.treated_route} | {row.pilot_effect_pct:+.2f} | "
+            f"{row.pre_rmspe_pct:.2f} |"
         )
-    lines.extend(
-        [
-            "",
-            "These service estimates describe changes in peak trips. They do not",
-            "identify ridership demand and are not reliability outcomes.",
-            "",
-            "## Interpretation limits",
-            "",
-            "- Donor selection and all matching variables use pre-pilot information.",
-            "- Placebo p-values are descriptive and based on a small donor set.",
-            "- Route-level APC data cannot identify full-pilot ridership effects.",
-            "- Service estimates are separate outcomes, not reliability measures.",
-            "- The fixed-service structural adjustment has not yet been estimated.",
-            "",
-        ]
-    )
+    lines.append("")
     (REPORT_DIR / "PART1_RESULTS.md").write_text("\n".join(lines), encoding="utf-8")
 
 
