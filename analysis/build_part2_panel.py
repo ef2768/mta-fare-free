@@ -50,19 +50,20 @@ def analysis_route_ids(donor_pool: pd.DataFrame) -> list[str]:
 
 
 def _chunked(values: list[str], size: int) -> Iterable[list[str]]:
+    """Yield fixed-size batches for Socrata IN-clause queries."""
     for start in range(0, len(values), size):
         yield values[start : start + size]
 
 
 def _in_clause(route_ids: list[str]) -> str:
+    """Format route IDs as a SoQL IN-list literal."""
     return ",".join(f"'{route}'" for route in route_ids)
 
 
 def fetch_route_segments(
     client: CachedSocrataClient, route_id: str, *, refresh: bool
 ) -> list[dict[str, Any]]:
-    # Primary mechanism panel: 2024 weekday-peak Local/Limited segments only.
-    # Include Local and Limited; School trips remain excluded.
+    """Download 2024 weekday-peak Local/Limited segments (School trips excluded)."""
     return client.query(
         DATASETS["segment_speed"]["id"],
         params={
@@ -111,6 +112,7 @@ def fetch_route_reduced_form_segments(
 def fetch_route_apc(
     client: CachedSocrataClient, route_id: str, *, refresh: bool
 ) -> list[dict[str, Any]]:
+    """Download 2024 weekday-peak APC boardings (no pre-pilot APC window)."""
     # APC starts Jan 2024 — no pre-pilot boarding window for Part 2.
     return client.query(
         DATASETS["apc_stop_ridership"]["id"],
@@ -137,6 +139,7 @@ def fetch_route_apc(
 
 
 def normalize_segments(rows: list[dict[str, Any]]) -> pd.DataFrame:
+    """Clean segment rows and collapse Local/Limited variants."""
     frame = pd.DataFrame(rows)
     if frame.empty:
         return frame
@@ -235,6 +238,7 @@ def collapse_segment_variants(frame: pd.DataFrame) -> pd.DataFrame:
 
 
 def normalize_apc(rows: list[dict[str, Any]]) -> pd.DataFrame:
+    """Clean APC stop/hour boarding aggregates for segment mapping."""
     frame = pd.DataFrame(rows)
     if frame.empty:
         return frame
@@ -491,6 +495,7 @@ def attach_apc_to_segments(
     stop_map: pd.DataFrame,
     direction_crosswalk: pd.DataFrame,
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """Aggregate mapped stop boardings onto segment×time cells."""
     if apc.empty:
         return pd.DataFrame(), {
             "apc_rows": 0,
@@ -634,6 +639,7 @@ def build_mechanism_panel(
 
 
 def validate_panel(panel: pd.DataFrame, join_diagnostics: dict[str, Any]) -> dict[str, Any]:
+    """Check Part 2 panel row counts, free-fare flags, and join shares."""
     if panel.empty:
         return {"rows": 0, "join": join_diagnostics, "unique_keys_ok": True}
     return {
@@ -668,42 +674,27 @@ def validate_panel(panel: pd.DataFrame, join_diagnostics: dict[str, Any]) -> dic
 
 
 def write_inventory_note(validation: dict[str, Any]) -> None:
+    """Emit Part 2 panel counts / mapping shares only."""
     path = REPORT_DIR / "PART2_PANEL_NOTES.md"
     lines = [
-        "# Part 2 panel notes",
+        "# Part 2 panel notes (numeric summary)",
         "",
-        "This panel joins 2024 weekday-peak APC stop/hour boarding estimates to",
-        "Local/Limited timepoint-segment travel times for treated routes and",
-        "Part 1 selected donors. Stops are assigned to segments using APC",
-        "`stop_sequence` between each segment's origin and destination timepoints.",
-        "",
-        f"- Rows: {validation.get('rows')}",
-        f"- Routes: {validation.get('routes')}",
-        f"- Primary weekday-peak rows: {validation.get('primary_sample_rows')}",
-        f"- Free-fare rows: {validation.get('free_fare_rows')}",
+        f"- rows: {validation.get('rows')}",
+        f"- routes: {validation.get('routes')}",
+        f"- primary_sample_rows: {validation.get('primary_sample_rows')}",
+        f"- free_fare_rows: {validation.get('free_fare_rows')}",
         (
-            "- APC boarding share mapped to segments: "
+            "- apc_boarding_share_mapped: "
             f"{validation.get('join', {}).get('apc_boarding_share_mapped')}"
         ),
-        "- Sample definition: weekday peak hours 07:00–09:59 and 16:00–18:59 only.",
-        "- Segment service labels preserve Local, Limited, and pooled cells, but",
-        "  APC boardings were aggregated across Local/Limited trip_type; therefore",
-        "  the boarding exposure does not support service-type-specific estimates.",
-        "",
-        "Limitations:",
-        "",
-        "- APC begins in January 2024, so there is no pre-pilot APC window.",
-        "- Identification uses free months on pilot routes versus paid months",
-        "  after resumption, plus paid donor routes throughout 2024.",
-        "- Segment travel time includes running time and all stop delays, not",
-        "  door-open dwell alone.",
-        "- Alighting time per passenger is assumed unchanged by fare policy.",
+        "- sample: weekday peak hours 07–09 and 16–18",
         "",
     ]
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
 def _merge_diagnostics(total: dict[str, Any], piece: dict[str, Any]) -> None:
+    """Accumulate per-route join diagnostics into a panel-wide total."""
     for key, value in piece.items():
         if key in {"apc_boarding_share_mapped", "mapped_boardings", "total_boardings"}:
             continue

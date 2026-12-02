@@ -31,6 +31,7 @@ LAMBDA_GRID = np.array(
 
 @dataclass
 class RidgeFit:
+    """Container for one ridge-on-simplex synthetic-control fit."""
     weights: np.ndarray
     optimizer_success: bool
     pre_rmspe: float
@@ -163,40 +164,21 @@ def fit_ridge(
 
 
 def write_report(comparison: pd.DataFrame) -> None:
+    """Emit numeric ridge-vs-baseline sensitivity table only."""
     lines = [
-        "# Cross-validated ridge synthetic-control sensitivity",
+        "# Ridge synthetic-control sensitivity (numeric summary)",
         "",
-        "The regularized model uses every donor passing the frozen same-borough,",
-        "coverage, and historical stop-overlap rules. It minimizes pre-pilot mean",
-        "squared speed error plus `lambda * sum(weight^2)` under nonnegative",
-        "weights that sum to one.",
-        "",
-        "`lambda` is selected separately for each treated route by leave-one-month-",
-        "out pre-pilot cross-validation and the one-standard-error rule. No pilot",
-        "outcome is used to choose it.",
-        "",
-        "## Results",
-        "",
+        "| route | baseline_effect_pct | ridge_effect_pct | lambda | hard_rule_donors | effective_donors | max_weight | ridge_pre_rmspe_pct |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for row in comparison.sort_values("treated_route").itertuples():
         lines.append(
-            f"- {row.treated_route}: baseline {row.baseline_effect_pct:+.2f}%; "
-            f"ridge {row.ridge_effect_pct:+.2f}%; lambda={row.selected_lambda:g}; "
-            f"{row.hard_rule_donors} eligible donors; effective donor count "
-            f"{row.effective_donors:.1f}; maximum weight {row.max_weight:.1%}; "
-            f"ridge pre-fit RMSPE {row.ridge_pre_rmspe_pct:.2f}%."
+            f"| {row.treated_route} | {row.baseline_effect_pct:+.2f} | "
+            f"{row.ridge_effect_pct:+.2f} | {row.selected_lambda:g} | "
+            f"{row.hard_rule_donors} | {row.effective_donors:.1f} | "
+            f"{row.max_weight:.3f} | {row.ridge_pre_rmspe_pct:.2f} |"
         )
-    lines.extend(
-        [
-            "",
-            "The effective donor count is `1 / sum(weight^2)`. It is larger when",
-            "weight is spread across routes and smaller when a few routes dominate.",
-            "",
-            "This is a stability sensitivity analysis. It does not fix the short",
-            "12-month pre-period or create missing ridership information.",
-            "",
-        ]
-    )
+    lines.append("")
     (REPORT_DIR / "REGULARIZED_SYNTH_RESULTS.md").write_text(
         "\n".join(lines), encoding="utf-8"
     )
@@ -207,6 +189,7 @@ def run_regularized_placebos(
     donor_pool: pd.DataFrame,
     comparison: pd.DataFrame,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """In-space placebos on hard-rule donors at each route's CV-selected λ."""
     records: list[dict[str, float | str | bool]] = []
     indexed = comparison.set_index("treated_route")
     for treated in sorted(TREATED_UNITS):

@@ -15,6 +15,7 @@ from analysis.config import PROCESSED_DIR, REPORT_DIR, TREATED_UNITS, ensure_dir
 
 @dataclass
 class RegressionResult:
+    """Stored coefficients and SEs for one mechanism regression."""
     name: str
     n: int
     beta_boardings: float
@@ -31,6 +32,7 @@ class RegressionResult:
 
     @property
     def interaction_ci95(self) -> tuple[float, float]:
+        """Approximate 95% CI for the free×boarding interaction."""
         half = 1.96 * self.se_interaction
         return self.beta_interaction - half, self.beta_interaction + half
 
@@ -171,6 +173,7 @@ def fit_mechanism(
 
 
 def result_row(result: RegressionResult) -> dict[str, Any]:
+    """Flatten a RegressionResult into a CSV-friendly dict."""
     low, high = result.interaction_ci95
     return {
         "specification": result.name,
@@ -224,6 +227,7 @@ def placebo_post_as_free(panel: pd.DataFrame) -> RegressionResult:
 
 
 def leave_one_route_out(panel: pd.DataFrame) -> pd.DataFrame:
+    """Refit the primary mechanism after dropping each treated route group."""
     rows = []
     compatible = panel.get("denominator_compatible", True)
     for route in sorted(TREATED_UNITS):
@@ -239,6 +243,7 @@ def leave_one_route_out(panel: pd.DataFrame) -> pd.DataFrame:
 
 
 def route_specific(panel: pd.DataFrame) -> pd.DataFrame:
+    """Estimate the free×boarding interaction separately by route unit."""
     rows = []
     compatible = panel.get("denominator_compatible", True)
     for route in sorted(TREATED_UNITS):
@@ -346,6 +351,7 @@ def route_assignment_inference(
 
 
 def exposure_diagnostics(panel: pd.DataFrame) -> dict[str, Any]:
+    """Quantiles and trip-count flags for boardings-per-trip quality."""
     primary = panel.loc[panel["primary_sample"]].copy()
     quantiles = primary["boardings_per_trip"].quantile(
         [0, 0.01, 0.05, 0.25, 0.5, 0.75, 0.95, 0.99, 1]
@@ -444,6 +450,7 @@ def build_balanced_change_panel(panel: pd.DataFrame) -> tuple[pd.DataFrame, dict
 
 
 def _change_sufficient_statistics(change: pd.DataFrame) -> dict[str, Any]:
+    """Cache weighted month-FE moments for fast reduced-form randomization."""
     work = change.assign(
         weighted_delta=change["pair_weight"] * change["delta_minutes"]
     )
@@ -575,7 +582,7 @@ def estimate_reduced_form(
             / (draws + 1)
         ),
         "donor_sets": "Part 1 selected same-borough matched donors",
-        "interpretation": "Total segment travel-time effect; not a per-rider effect.",
+        "estimand_note": "total_segment_travel_time_not_per_rider",
     }
     return estimates, inference, balance
 
@@ -656,6 +663,7 @@ def validation_gates(
     assignment: dict[str, Any],
     specification_rows: pd.DataFrame,
 ) -> dict[str, Any]:
+    """Apply stop rules that choose point estimate vs bounds language."""
     interaction = primary.beta_interaction
     se = primary.se_interaction
     passes_sign = bool(interaction < 0)
@@ -730,11 +738,7 @@ def validation_gates(
         "primary_exposure": "boardings_per_trip",
         "sample_definition": "weekday peak hours only",
         "decision": decision,
-        "interpretation": (
-            "A negative free×boardings-per-trip coefficient would indicate less "
-            "segment travel time at higher boarding intensity under free fares. "
-            "The estimate is a proxy, not exact door-dwell seconds."
-        ),
+        "estimand_note": "proxy_free_x_boardings_per_trip_minutes_not_door_dwell",
     }
 
 
@@ -748,165 +752,31 @@ def write_report(
     assignment: dict[str, Any],
     feasibility: dict[str, Any],
 ) -> None:
+    """Emit numeric Part 2 tables / key fields only (no interpretive narrative)."""
+    _ = route_rows  # route-level CSV is the machine-readable dump
     primary = primary_rows.loc[
         primary_rows["specification"].eq(
             "primary_peak_denominator_compatible_bpt"
         )
     ].iloc[0]
     lines = [
-        "# Part 2 corrected results",
-        "",
-        "These estimates are observational proxies, not direct dwell measurements.",
-        "Alighting time per passenger is assumed unchanged by fare policy.",
-        "Reliability is excluded; crowding remains outside the primary model.",
-        "",
-        "## Analysis 1: boarding-delay mechanism",
-        "",
-        "### Research question",
-        "",
-        "The theoretical model says charging fares causes boarding delay because",
-        "passengers must tap or pay. Ideally, we would measure how many seconds one",
-        "passenger takes to board when fares are charged versus when fares are free.",
-        "The public data do not contain door-opening, door-closing, or individual",
-        "boarding-time measurements, so segment travel time is used as an indirect",
-        "proxy.",
-        "",
-        "### Step 1: construct the dataset",
-        "",
-        "Two MTA datasets are combined:",
-        "",
-        "1. **APC boarding data.** Automatic Passenger Counter estimates provide",
-        "   boardings by stop, route, month, weekday, and hour for January–December",
-        "   2024.",
-        "2. **Segment travel-time data.** These provide average travel time between",
-        "   two major timepoint stops, the number of bus trips used to calculate that",
-        "   average, and the route, direction, month, weekday, and hour.",
-        "",
-        "The downloaded panel is **weekday peak only** (07–09 and 16–18), not",
-        "all weekday hours. Service-type splits are suppressed: the APC query",
-        "pools Local and Limited `trip_type`, so its boarding numerator cannot be",
-        "matched to service-type-specific segment trip denominators.",
-        "",
-        "### Step 2: match ordinary stops to travel-time segments",
-        "",
-        "A travel-time segment can contain several ordinary bus stops. Every APC",
-        "stop between a segment's origin timepoint and destination timepoint is",
-        "assigned to that segment using route, direction, stop ID, and median stop",
-        "sequence. The destination stop belongs to the following segment. Each stop",
-        "is assigned to at most one segment so its boardings are not counted twice.",
-        "Boardings at all assigned stops are then added to obtain segment boardings.",
-        "",
-        "### Step 3: put boardings and travel time on the same scale",
-        "",
-        "For every segment × month × weekday × hour cell:",
-        "",
-        "```text",
-        "boardings_per_trip = estimated segment boardings / segment bus trips",
-        "```",
-        "",
-        "This is necessary because the outcome, average segment travel time, is also",
-        "measured per bus trip. Total monthly boardings are retained only as a legacy",
-        "sensitivity and are never interpreted as seconds per passenger.",
-        "",
-        "### Step 4: define free and paid service",
-        "",
-        "For the five pilot route groups, January–August 2024 is coded as free and",
-        "September–December 2024 as paid after fare collection resumed. Comparison",
-        "routes selected in Part 1 remain paid throughout 2024.",
-        "",
-        "### Step 5: define the primary sample",
-        "",
-        "The primary sample excludes cells with fewer than five segment trips or",
-        "more than 100 mapped APC boardings per trip. APC has no route-pattern",
-        "identifier, so exact pattern-level numerator/denominator matching is not",
-        "defensible; all-cell estimates remain sensitivity results.",
-        "",
-        "### Step 6: estimate the mechanism regression",
-        "",
-        "```text",
-        "travel_time = β1 boardings_per_trip + β2 free",
-        "            + β3 (free × boardings_per_trip) + fixed effects + error",
-        "```",
-        "",
-        "- `β1` describes how segment travel time changes with an additional",
-        "  boarding per bus under paid service.",
-        "- `β2` captures a general free-period travel-time difference that does not",
-        "  vary with the number of boardings.",
-        "- `β3` asks whether the boarding–travel-time relationship changes when",
-        "  fares are free. A negative value supports the proposed mechanism:",
-        "  additional boardings create less segment delay under free fares.",
-        "",
-        "`β3` is contemporaneous heterogeneity in segment travel time associated",
-        "with one additional APC boarding per bus trip under free versus paid",
-        "service. It is not exact door-dwell seconds or a structural rider effect.",
-        "Traffic, signals, and other movement delay remain inside the segment outcome.",
-        "",
-        "### Step 7: remove normal segment and calendar differences",
-        "",
-        "A raw comparison would be misleading because some segments are always",
-        "slower, some months are more congested, Mondays differ from Fridays, and",
-        "8 AM differs from 4 PM. The regression therefore absorbs four fixed effects:",
-        "",
-        "1. **Segment fixed effects:** compare a segment with its own normal travel",
-        "   time rather than with a different street or route.",
-        "2. **Month fixed effects:** remove systemwide conditions shared in a month,",
-        "   such as seasonal traffic.",
-        "3. **Weekday fixed effects:** remove recurring Monday–Friday differences.",
-        "4. **Hour fixed effects:** remove recurring time-of-day differences.",
-        "",
-        "In plain language, the model first converts every variable into a deviation",
-        "from what is normal for its segment, month, weekday, and hour. These",
-        "categories overlap, so subtracting each average once is not sufficient:",
-        "removing the month average can partially reintroduce a segment average.",
-        "The code therefore cycles through all four groups until every remaining",
-        "group mean is effectively zero. The final coefficient is estimated from",
-        "these within-segment and within-calendar deviations, not from raw",
-        "differences between naturally fast and naturally slow routes.",
-        "",
-        "Fixed effects remove stable or shared average differences. They do not",
-        "magically remove every unmeasured event, such as a route-specific crash or",
-        "construction project occurring at the same time as the policy.",
-        "",
-        "### Step 8: calculate uncertainty without pretending every row is a new",
-        "experiment",
-        "",
-        "Rows from the same route can share traffic conditions, scheduling choices,",
-        "street design, and measurement errors. Ordinary standard errors would",
-        "incorrectly treat those rows as independent. Route-clustered standard",
-        "errors allow all errors within a route group to be correlated while",
-        "treating different route groups as the independent units.",
-        "",
-        "This is an improvement over row-level uncertainty, but it does not solve",
-        "the main limitation: only five route groups actually received free fares.",
-        "Consequently, the clustered confidence interval is reported as a",
-        "descriptive uncertainty measure rather than decisive causal inference.",
-        "Route-level placebos and stability tests receive greater weight.",
+        "# Part 2 results (numeric summary)",
         "",
         "## Primary mechanism estimate",
         "",
-        (
-            f"- Free × boardings per trip: {primary['beta_free_x_boardings']:.6f} "
-            f"minutes (descriptive route-clustered SE "
-            f"{primary['se_free_x_boardings']:.6f})."
-        ),
-        (
-            f"- 95% CI: [{primary['ci95_low']:.6f}, {primary['ci95_high']:.6f}] minutes "
-            f"([{60 * primary['ci95_low']:.3f}, {60 * primary['ci95_high']:.3f}] seconds)."
-        ),
-        (
-            f"- N={int(primary['n']):,}; FE absorption converged in "
-            f"{int(primary['fe_iterations'])} iterations with maximum residual "
-            f"group mean {primary['max_abs_fe_mean']:.2e}."
-        ),
+        f"- specification: {primary['specification']}",
+        f"- beta_free_x_boardings_minutes: {primary['beta_free_x_boardings']:.6f}",
+        f"- se_route_clustered: {primary['se_free_x_boardings']:.6f}",
+        f"- ci95_minutes: [{primary['ci95_low']:.6f}, {primary['ci95_high']:.6f}]",
+        f"- ci95_seconds: [{60 * primary['ci95_low']:.3f}, {60 * primary['ci95_high']:.3f}]",
+        f"- n: {int(primary['n'])}",
+        f"- fe_iterations: {int(primary['fe_iterations'])}",
+        f"- max_abs_fe_mean: {primary['max_abs_fe_mean']:.2e}",
         "",
-        "The interval includes a modest time saving, no effect, and a modest",
-        "increase in delay. It therefore does not identify the exact boarding-time",
-        "effect.",
-        "",
-        "## Exposure and robustness",
+        "## Exposure diagnostics",
         "",
         (
-            "Boardings-per-trip quantiles: "
+            "- quantiles_boardings_per_trip: "
             + ", ".join(
                 f"{key}={value:.3f}"
                 for key, value in exposure["quantiles_boardings_per_trip"].items()
@@ -916,174 +786,93 @@ def write_report(
     for minimum in ("5", "10"):
         item = exposure["minimum_trip_rules"][minimum]
         lines.append(
-            f"- Fewer than {minimum} trips: {item['cells_failing']:,} cells "
-            f"({item['share_failing']:.2%})."
+            f"- cells_failing_min_{minimum}_trips: {item['cells_failing']} "
+            f"(share={item['share_failing']:.4f})"
         )
     compatibility = exposure["denominator_compatibility"]
     lines.extend(
         [
+            f"- cells_flagged_denominator: {compatibility['cells_flagged']}",
+            f"- one_trip_cells: {compatibility['one_trip_cells']}",
             (
-                f"- Denominator-incompatible cells flagged: "
-                f"{compatibility['cells_flagged']:,}; one-trip cells: "
-                f"{compatibility['one_trip_cells']:,}; cells over 100 boardings "
-                f"per trip: {compatibility['over_100_boardings_per_trip_cells']:,}."
+                "- over_100_boardings_per_trip_cells: "
+                f"{compatibility['over_100_boardings_per_trip_cells']}"
             ),
-            "- The 1,585 maximum is a Bx2 cell with 1 segment trip and is excluded",
-            "  from the primary sample; winsorization is not its only treatment.",
             "",
-            "Local-only and Limited-only mechanism estimates are not reported because",
-            "the APC boarding numerator was aggregated across those trip types.",
+            "## Mechanism specifications",
+            "",
+            "| specification | beta_free_x_boardings | se | n |",
+            "| --- | ---: | ---: | ---: |",
         ]
     )
-    lines.append("")
     for _, row in primary_rows.iterrows():
         lines.append(
-            f"- {row['specification']}: β3={row['beta_free_x_boardings']:.6f} "
-            f"(SE {row['se_free_x_boardings']:.6f}, n={int(row['n']):,})."
+            f"| {row['specification']} | {row['beta_free_x_boardings']:.6f} | "
+            f"{row['se_free_x_boardings']:.6f} | {int(row['n'])} |"
         )
     lines.extend(
         [
             "",
-            "The aggregate-boardings model is retained only as a labeled legacy",
-            "sensitivity and is never interpreted as seconds per passenger.",
+            "## Treated-route mapping share",
             "",
-            "## Route-level mapping",
-            "",
+            "| route_id | boarding_share_mapped | below_90_percent |",
+            "| --- | ---: | ---: |",
         ]
     )
     for item in mapping:
-        if item.get("route_unit") in TREATED_UNITS:
-            flag = " — below 90%; flagged sensitivity" if item["below_90_percent"] else ""
+        if item.get("route_unit") not in TREATED_UNITS:
+            continue
         lines.append(
-                f"- {item['route_id']}: {item['boarding_share_mapped']:.1%}{flag}."
-            )
+            f"| {item['route_id']} | {item['boarding_share_mapped']:.4f} | "
+            f"{bool(item['below_90_percent'])} |"
+        )
     lines.extend(
         [
             "",
-            "Bx18A/B remains below the 90% target. Available local APC sequences",
-            "and segment timepoints do not support a defensible repair, so pooled",
-            "results are shown both with and without Bx18.",
+            "## Route-assignment diagnostic",
             "",
-            "## Route-level inference and stability",
-            "",
-            "### Equal-route placebo diagnostic",
-            "",
-            "The many segment rows do not create many independent policy",
-            "experiments. The analysis therefore calculates a separate interaction",
-            "for each route and gives each route equal weight. It then assigns fake",
-            "free-fare status to matched paid donor routes 10,000 times. This asks",
-            "whether the average pilot-route pattern is more unusual than patterns",
-            "that commonly appear on similar routes that continued charging fares.",
-            "",
-            "This equal-route statistic is not identical to the pooled fixed-effect",
-            "coefficient above, so its placebo p-value is deliberately labeled as a",
-            "diagnostic rather than the pooled model's formal p-value.",
-            "",
+            f"- diagnostic_two_sided_p: {assignment['diagnostic_two_sided_p']:.4f}",
+            f"- draws: {assignment['draws']}",
+            f"- placebo_q025: {assignment['placebo_q025']:.6f}",
+            f"- placebo_q975: {assignment['placebo_q975']:.6f}",
             (
-                f"- Equal-route diagnostic placebo p-value: "
-                f"{assignment['diagnostic_two_sided_p']:.4f} "
-                f"({assignment['draws']:,} draws)."
+                "- actual_equal_route_mean_interaction: "
+                f"{assignment['actual_equal_route_mean_interaction']:.6f}"
             ),
-            (
-                f"- Placebo 95% range [{assignment['placebo_q025']:.6f}, "
-                f"{assignment['placebo_q975']:.6f}]; actual equal-route mean "
-                f"{assignment['actual_equal_route_mean_interaction']:.6f}."
-            ),
-            "- This diagnostic averages separate route slopes and is explicitly not",
-            "  the pooled FE coefficient's randomization p-value.",
             "",
-            "### Leave-one-route-out analysis",
+            "## Leave-one-route-out",
             "",
-            "There are only five pilot route groups, so one unusual route could",
-            "control the pooled answer. The full model is therefore estimated five",
-            "more times. Each repetition removes one pilot route group while keeping",
-            "the others and the donor routes. If removing one route causes a large",
-            "sign change, the result is fragile and should not be presented as a",
-            "general fare-free effect. These estimates are stability checks, not five",
-            "new independent experiments.",
-            "",
-            "- Leave-one-treated-route-out estimates:",
+            "| specification | beta_free_x_boardings |",
+            "| --- | ---: |",
         ]
     )
     for _, row in loo_rows.iterrows():
         lines.append(
-            f"  - {row['specification']}: β3={row['beta_free_x_boardings']:.6f}."
+            f"| {row['specification']} | {row['beta_free_x_boardings']:.6f} |"
         )
     lines.extend(
         [
             "",
-            "Single-treated-route conventional t-statistics are not presented as",
-            "causal evidence.",
+            "## Feasibility / supporting checks (machine fields)",
             "",
-            "## Analysis 2: segment-level reduced-form cross-check",
-            "",
-            "**This overlaps substantially with Part 1.** Part 1 is the main",
-            "reduced-form analysis: it estimates overall route-level travel",
-            "performance relative to synthetic controls. Analysis 2 repeats the",
-            "same broad policy question using a different unit and design. It is",
-            "included as a supporting Part 1 robustness check, not as a second",
-            "boarding-mechanism estimate.",
-            "",
-            "Analysis 2 asks whether fare-free service changed total segment travel",
-            "time, regardless of whether that change came from boarding, traffic,",
-            "service changes, or another mechanism. It compares January–August 2023,",
-            "when fares were charged, with the same calendar months in 2024, when",
-            "the pilot routes were free.",
-            "",
-            "A cell is retained only when the same route × segment × weekday × hour",
-            "× calendar-month combination exists in both years. For each balanced",
-            "cell, the outcome is `2024 travel time − 2023 travel time`. Cells are",
-            "weighted by the harmonic mean of their 2023 and 2024 bus-trip counts,",
-            "so a cell needs meaningful coverage in both years to receive substantial",
-            "weight. Calendar-month fixed effects remove systemwide January,",
-            "February, and other month-specific changes.",
-            "",
-            "For inference, the exact same weighted estimator is rerun under 10,000",
-            "matched pseudo-route assignments. Unlike the Analysis 1 equal-route",
-            "diagnostic, this randomization test targets exactly the reported",
-            "reduced-form coefficient.",
-            "",
-            f"- Same-calendar 2023-vs-2024 reduced form: {feasibility['reduced_form']}.",
-            "",
-            "Because this outcome is total segment travel time, it cannot tell us",
-            "how many seconds were saved at the bus door. Its role is to check",
-            "whether the finer segment-level data tell a story consistent with the",
-            "route-level Part 1 results.",
-            "",
-            "## Additional Part 2 supporting checks",
-            "",
+            f"- reduced_form: {json.dumps(feasibility.get('reduced_form'))}",
             (
-                "- Post-resumption leave-period-out exposure heterogeneity: "
-                f"{feasibility['leave_period_out_exposure']}."
+                "- leave_period_out_exposure: "
+                f"{json.dumps(feasibility.get('leave_period_out_exposure'))}"
             ),
-            f"- September resumption/placebo checks: {feasibility['resumption_checks']}.",
+            f"- resumption_checks: {json.dumps(feasibility.get('resumption_checks'))}",
             "",
-            "The leave-period-out exposure uses September–December 2024 boarding",
-            "intensity to describe which segments normally have more boardings after",
-            "fares resumed. It is not cleanly predetermined because pilot effects may",
-            "persist after September. The resumption analysis compares August–",
-            "September changes with matched donors and uses July–August and",
-            "September–October as placebo cutoffs. Seasonal change makes this",
-            "supporting evidence rather than the primary mechanism estimate.",
+            "## Decision gates",
             "",
-            "No unsupported observations were fabricated.",
-            "",
-            "## Decision",
-            "",
-            f"- Decision: `{gates['decision']}`.",
-            f"- Specification sign stable: {gates['specification_sign_stable']}.",
-            f"- Route-assignment persuasive: {gates['route_assignment_persuasive']}.",
-            f"- Converged FE validation passed: {gates['fixed_effect_absorption_valid']}.",
-            "",
-            gates["interpretation"],
-            "",
-            "Unless all stop-rule gates pass, report a bound rather than a",
-            "point estimate of boarding seconds saved.",
+            f"- decision: `{gates['decision']}`",
+            f"- specification_sign_stable: {gates['specification_sign_stable']}",
+            f"- route_assignment_persuasive: {gates['route_assignment_persuasive']}",
+            f"- fixed_effect_absorption_valid: {gates['fixed_effect_absorption_valid']}",
+            f"- estimand_note: {gates.get('estimand_note')}",
             "",
         ]
     )
-    # Keep the plain-language Analysis 1 writeup in PART2_RESULTS.md stable.
-    # Regenerated diagnostics and extended checks belong in the technical report.
+    # Hand-edited narrative stays in PART2_RESULTS.md; this file is regenerable numbers.
     (REPORT_DIR / "PART2_TECHNICAL_RESULTS.md").write_text(
         "\n".join(lines), encoding="utf-8"
     )
@@ -1263,48 +1052,52 @@ def main() -> None:
         (PROCESSED_DIR / "part2_panel_validation.json").read_text(encoding="utf-8")
     )
     mapping = panel_validation.get("join", {}).get("route_mapping", [])
+    leave_period_spec = next(
+        (
+            result
+            for result in specs
+            if result.name == "post_resumption_leave_period_out_exposure_heterogeneity"
+        ),
+        None,
+    )
+    august_resumption = resumption_rows.loc[
+        resumption_rows["check"].eq("august_to_september_resumption")
+    ]
     feasibility = {
         "reduced_form": (
-            (
-                "completed; total-effect coefficient "
-                f"{reduced_form_estimates.iloc[0]['beta_minutes']:.4f} minutes, "
-                "descriptive 95% CI ["
-                f"{reduced_form_estimates.iloc[0]['ci95_low']:.4f}, "
-                f"{reduced_form_estimates.iloc[0]['ci95_high']:.4f}], "
-                "exact-estimator route-assignment p="
-                f"{reduced_form_inference['two_sided_randomization_p']:.4f}, "
-                f"using {reduced_form_balance['balanced_pairs']:,} balanced "
-                "segment×weekday×hour×calendar-month pairs. Jan-Aug 2023 is "
-                "paid pre-pilot and Jan-Aug 2024 is fare-free for pilot routes"
-            )
+            {
+                "status": "completed",
+                "beta_minutes": float(reduced_form_estimates.iloc[0]["beta_minutes"]),
+                "ci95_low": float(reduced_form_estimates.iloc[0]["ci95_low"]),
+                "ci95_high": float(reduced_form_estimates.iloc[0]["ci95_high"]),
+                "two_sided_randomization_p": float(
+                    reduced_form_inference["two_sided_randomization_p"]
+                ),
+                "balanced_pairs": int(reduced_form_balance["balanced_pairs"]),
+            }
             if not reduced_form_estimates.empty
-            else "not estimated because no local 2023 segment panel was available"
+            else {"status": "unavailable"}
         ),
         "leave_period_out_exposure": (
-            (
-                "completed using Sep-Dec 2024 post-resumption segment boardings "
-                "per trip; heterogeneity coefficient "
-                f"{next(result for result in specs if result.name == 'post_resumption_leave_period_out_exposure_heterogeneity').beta_interaction:.4f} "
-                "minutes. This is not cleanly predetermined because policy "
-                "carryover after fare resumption is possible"
-            )
-            if any(
-                result.name
-                == "post_resumption_leave_period_out_exposure_heterogeneity"
-                for result in specs
-            )
-            else "infeasible because paid-period segment exposure was unavailable"
+            {
+                "status": "completed",
+                "beta_interaction_minutes": float(leave_period_spec.beta_interaction),
+            }
+            if leave_period_spec is not None
+            else {"status": "unavailable"}
         ),
         "resumption_checks": (
-            (
-                "completed; treated-minus-donor August-to-September contrast "
-                f"{resumption_rows.loc[resumption_rows['check'].eq('august_to_september_resumption'), 'treated_minus_donor_minutes'].iloc[0]:.4f} "
-                "minutes (assignment p="
-                f"{resumption_rows.loc[resumption_rows['check'].eq('august_to_september_resumption'), 'two_sided_randomization_p'].iloc[0]:.4f}); "
-                "July-August and September-October placebo cutoffs also reported"
-            )
-            if not resumption_rows.empty
-            else "infeasible because adjacent-month segment cells were unavailable"
+            {
+                "status": "completed",
+                "august_to_september_treated_minus_donor_minutes": float(
+                    august_resumption["treated_minus_donor_minutes"].iloc[0]
+                ),
+                "august_to_september_two_sided_randomization_p": float(
+                    august_resumption["two_sided_randomization_p"].iloc[0]
+                ),
+            }
+            if not august_resumption.empty
+            else {"status": "unavailable"}
         ),
     }
 

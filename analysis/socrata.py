@@ -51,6 +51,7 @@ class CachedSocrataClient:
         self.close()
 
     def metadata(self, dataset_id: str, *, refresh: bool = False) -> dict[str, Any]:
+        """Fetch and cache dataset metadata JSON for inventory/docs."""
         cache_path = self.cache_dir / f"{dataset_id}_metadata.json"
         if cache_path.exists() and not refresh:
             return json.loads(cache_path.read_text(encoding="utf-8"))
@@ -67,6 +68,7 @@ class CachedSocrataClient:
         refresh: bool = False,
         page_size: int = 50_000,
     ) -> list[dict[str, Any]]:
+        """Paginated SoQL download with on-disk cache keyed by params hash."""
         # Cache key = logical name + hash of SoQL params (not page offsets).
         signature = hashlib.sha256(
             json.dumps(params, sort_keys=True).encode("utf-8")
@@ -96,7 +98,7 @@ class CachedSocrataClient:
         return rows
 
     def _get_json(self, url: str, params: dict[str, Any]) -> Any:
-        # Exponential backoff on transient HTTP / JSON failures.
+        """GET JSON with exponential backoff on transient failures."""
         last_error: Exception | None = None
         for attempt in range(self.retries):
             try:

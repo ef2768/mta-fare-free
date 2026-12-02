@@ -151,6 +151,7 @@ def _comparison_row(
     contrast: dict[str, float],
     units: str,
 ) -> dict[str, Any]:
+    """Format one baseline-vs-traffic-controlled estimand row."""
     row = _estimate_row(
         fit,
         specification=specification,
@@ -178,6 +179,7 @@ def _fit_comparison(
     weight_col: str,
     outcome: str = "average_travel_time",
 ) -> dict[str, Any]:
+    """Fit one FE spec and return its comparison-row payload."""
     fit = fit_fe_model(
         data,
         regressors,
@@ -393,6 +395,7 @@ def run_traffic_comparison(panel: pd.DataFrame) -> pd.DataFrame:
 
 
 def main() -> None:
+    # Writes part2_traffic_controlled_estimates.csv comparing baseline vs mpm control.
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--panel", default=str(PROCESSED_DIR / "part2_segment_boarding_panel.csv")

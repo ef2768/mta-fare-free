@@ -30,6 +30,7 @@ PANEL_KEYS = ["month", "route_unit", "day_type", "period"]
 
 
 def canonical_route(route_id: object) -> str:
+    """Normalize source route IDs onto stable analysis units (e.g. BX18AB)."""
     route = re.sub(r"\s+", "", str(route_id).upper())
     return ROUTE_CROSSWALK.get(route, route)
 
@@ -48,7 +49,7 @@ def treatment_share(month: pd.Timestamp) -> float:
 
 
 def period_label(month: pd.Timestamp) -> str:
-    # Monthly labels for SC: exclude "transition" (Sep 2023) from main pilot fits.
+    """Map calendar month to pre / transition / pilot / post for SC windows."""
     if month < pd.Timestamp("2023-09-01"):
         return "pre"
     if month == pd.Timestamp("2023-09-01"):
@@ -59,10 +60,12 @@ def period_label(month: pd.Timestamp) -> str:
 
 
 def source_ids(values: Iterable[object]) -> str:
+    """Join distinct uppercase source route IDs for audit trails."""
     return ";".join(sorted({str(value).upper() for value in values}))
 
 
 def borough_value(values: pd.Series) -> str | None:
+    """Pick a stable borough label when collapsing source rows."""
     valid = values.dropna().astype(str)
     if valid.empty:
         return None
@@ -71,6 +74,7 @@ def borough_value(values: pd.Series) -> str | None:
 
 
 def is_express_route(route_unit: str) -> bool:
+    """True for express/commuter prefixes excluded from the donor pool."""
     return bool(re.match(r"^(BM|BXM|QM|SIM|X)\d", route_unit))
 
 
@@ -166,6 +170,7 @@ def build_speed_panel(rows: list[dict[str, Any]]) -> pd.DataFrame:
 
 
 def build_service_panel(rows: list[dict[str, Any]]) -> pd.DataFrame:
+    """Collapse Service Delivered trips onto route_unit × month × day_type × period."""
     frame = pd.DataFrame(rows)
     frame = frame[frame["route_id"].astype(str).str.upper().ne("ALL")].copy()
     frame["month"] = pd.to_datetime(frame["month"]).dt.to_period("M").dt.to_timestamp()
@@ -272,6 +277,7 @@ def make_inventory(
     sources: dict[str, list[dict[str, Any]]],
     metadata: dict[str, dict[str, Any]],
 ) -> dict[str, Any]:
+    """Summarize downloaded coverage and fields for each configured dataset."""
     inventory: dict[str, Any] = {}
     for key, spec in DATASETS.items():
         meta = metadata[key]
@@ -309,6 +315,7 @@ def make_inventory(
 def validate(
     panel: pd.DataFrame, apc: pd.DataFrame, raw_sources: dict[str, list[dict[str, Any]]]
 ) -> dict[str, Any]:
+    """Run structural checks on the Part 1 panel before estimation."""
     duplicate_keys = int(panel.duplicated(PANEL_KEYS).sum())
     nonpositive_speeds = int((panel["average_speed_mph"] <= 0).sum())
     invalid_ratios = int(
@@ -399,6 +406,7 @@ def validate(
 
 
 def write_route_crosswalk() -> None:
+    """Persist the treated-route ID collapses used throughout the pipeline."""
     rows = [
         {
             "source_route_id": "BX18",
@@ -430,43 +438,33 @@ def write_route_crosswalk() -> None:
 
 
 def write_inventory_markdown(inventory: dict[str, Any]) -> None:
+    """Emit dataset inventory fields only (no interpretive narrative)."""
     lines = [
         "# Part 1 dataset inventory",
         "",
-        "Analysis window: September 2022 through December 2024.",
+        "analysis_window: 2022-09 through 2024-12",
         "",
     ]
-    for key, entry in inventory.items():
+    for entry in inventory.values():
         lines.extend(
             [
                 f"## {entry['name']} (`{entry['dataset_id']}`)",
                 "",
-                f"- Role: {entry['role']}",
-                f"- Downloaded rows: {entry.get('downloaded_rows', 'metadata only')}",
+                f"- role: {entry['role']}",
+                f"- downloaded_rows: {entry.get('downloaded_rows', 'metadata only')}",
                 (
-                    "- Downloaded coverage: "
+                    "- downloaded_coverage: "
                     f"{entry.get('downloaded_min_month', 'not downloaded')} to "
                     f"{entry.get('downloaded_max_month', 'not downloaded')}"
                 ),
-                f"- Distinct downloaded route IDs: {entry.get('downloaded_route_ids', 'n/a')}",
-                "- Fields: "
+                f"- downloaded_route_ids: {entry.get('downloaded_route_ids', 'n/a')}",
+                "- fields: "
                 + ", ".join(
                     field["field"] for field in entry["fields"] if field["field"]
                 ),
                 "",
             ]
         )
-    lines.extend(
-        [
-            "## Interpretation constraints",
-            "",
-            "- APC stop estimates are retained as an incomplete boarding index, not total `Q`.",
-            "- Paid-entry data cannot measure treated-route ridership during the free-fare period.",
-            "- Service Delivered is used only to measure effective service quantity `B`.",
-            "- No reliability outcome is downloaded, constructed, or analyzed.",
-            "",
-        ]
-    )
     (REPORT_DIR / "DATA_INVENTORY.md").write_text("\n".join(lines), encoding="utf-8")
 
 
