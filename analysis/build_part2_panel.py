@@ -42,6 +42,7 @@ SEG_PEAK_SQL = (
 
 
 def analysis_route_ids(donor_pool: pd.DataFrame) -> list[str]:
+    """Treated source IDs plus Part 1 selected donors (depends on final_donor_pool)."""
     selected = donor_pool.loc[donor_pool["selected_final"].astype(bool), "donor_route"]
     donor_ids = {str(route).upper() for route in selected}
     treated_ids = {route for routes in SOURCE_ROUTE_IDS.values() for route in routes}
@@ -60,6 +61,7 @@ def _in_clause(route_ids: list[str]) -> str:
 def fetch_route_segments(
     client: CachedSocrataClient, route_id: str, *, refresh: bool
 ) -> list[dict[str, Any]]:
+    # Primary mechanism panel: 2024 weekday-peak Local/Limited segments only.
     # Include Local and Limited; School trips remain excluded.
     return client.query(
         DATASETS["segment_speed"]["id"],
@@ -109,6 +111,7 @@ def fetch_route_reduced_form_segments(
 def fetch_route_apc(
     client: CachedSocrataClient, route_id: str, *, refresh: bool
 ) -> list[dict[str, Any]]:
+    # APC starts Jan 2024 — no pre-pilot boarding window for Part 2.
     return client.query(
         DATASETS["apc_stop_ridership"]["id"],
         params={
@@ -583,6 +586,11 @@ def attach_apc_to_segments(
 def build_mechanism_panel(
     segments: pd.DataFrame, segment_boardings: pd.DataFrame
 ) -> pd.DataFrame:
+    """Join travel time to mapped boardings; exposure is boardings per bus trip.
+
+    Outcome is segment travel time (running + stop delay), not door-open dwell.
+    free_fare is treated routes in months through Aug 2024 (fare-free window).
+    """
     if segments.empty or segment_boardings.empty:
         return pd.DataFrame()
     panel = segments.merge(
@@ -707,6 +715,7 @@ def _merge_diagnostics(total: dict[str, Any], piece: dict[str, Any]) -> None:
 
 
 def main() -> None:
+    # Writes part2_segment_boarding_panel.csv (+ maps/validation). Needs Part 1 donors.
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refresh", action="store_true")
     parser.add_argument("--max-routes", type=int, default=0)

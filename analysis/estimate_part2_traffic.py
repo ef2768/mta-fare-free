@@ -40,6 +40,7 @@ def borough_of(route: str) -> str:
 def _traffic_indexes(
     donors: pd.DataFrame, keys: list[str]
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Per-route and pooled minutes-per-mile so donors can leave themselves out."""
     route = donors.groupby(["route_unit", *keys], as_index=False).agg(
         weight=("mpm_weight", "sum"), trips=("bus_trip_count", "sum")
     )
@@ -108,6 +109,7 @@ def add_donor_predicted_time(
             how="left",
         )
 
+    # Coarsest → finest fallback: treated use pooled donor mpm; donors use LOO.
     treated = out["treated_route"].to_numpy(dtype=bool)
     mpm = np.full(len(out), np.nan)
     trips = np.full(len(out), np.nan)
@@ -129,6 +131,7 @@ def add_donor_predicted_time(
     out["donor_minutes_per_mile"] = mpm
     out["donor_traffic_trips"] = trips
     out["traffic_index_level"] = source
+    # predicted_running_time ≈ traffic noise; residual is closer to stop delay.
     out["predicted_running_time"] = out["donor_minutes_per_mile"] * distance
     out["traffic_adjusted_time"] = (
         out["average_travel_time"] - out["predicted_running_time"]
@@ -192,11 +195,12 @@ def _fit_comparison(
 
 
 def run_traffic_comparison(panel: pd.DataFrame) -> pd.DataFrame:
-    """Estimate baseline and traffic-controlled models on a common sample."""
+    """Re-estimate mechanism / intensity specs with predicted_running_time control."""
     panel = add_donor_predicted_time(prepare_panel(panel))
     intensity = compute_fixed_intensity(panel)
     intensity, _ = assign_intensity_bins(intensity)
     panel = attach_intensity(panel, intensity)
+    # Common sample so baseline vs traffic-controlled rows are comparable.
     available = (
         panel["primary_sample"]
         & panel["denominator_compatible"]

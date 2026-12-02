@@ -1,3 +1,5 @@
+"""Part 1 classical synthetic controls for route-level weekday-peak outcomes."""
+
 from __future__ import annotations
 
 import argparse
@@ -21,6 +23,7 @@ from analysis.config import (
 )
 from analysis.socrata import CachedSocrataClient
 
+# Strict SC months: Sep 2023 transition excluded from pre and pilot averages.
 PRE_START = pd.Timestamp("2022-09-01")
 PRE_END = pd.Timestamp("2023-08-01")
 PILOT_START = pd.Timestamp("2023-10-01")
@@ -30,6 +33,7 @@ POST_END = pd.Timestamp("2024-12-01")
 SCHEDULE_SNAPSHOT = "2023-09-06T00:00:00"
 MAX_DONORS = 20
 
+# True → index outcome to pre-period mean (=100) before fitting weights.
 OUTCOMES = {
     "average_speed_mph": False,
     "actual_peak_trips": True,
@@ -84,6 +88,7 @@ def build_stop_sets(rows: list[dict[str, Any]]) -> dict[str, set[str]]:
 
 
 def route_features(primary: pd.DataFrame) -> pd.DataFrame:
+    """Pre-pilot speed/service features used only for donor distance ranking."""
     pre = primary[primary["month"].between(PRE_START, PRE_END)].copy()
 
     def summarize(group: pd.DataFrame) -> pd.Series:
@@ -133,6 +138,12 @@ def standardized_distances(
 def freeze_donor_pool(
     primary: pd.DataFrame, stop_sets: dict[str, set[str]]
 ) -> pd.DataFrame:
+    """Apply hard rules then keep up to MAX_DONORS nearest pre-feature matches.
+
+    Hard rules (pre-outcome only): same borough, complete window, stop sets
+    present, and exclude likely corridor spillover via historical stop overlap.
+    selected_final = classical SC donor set; passes_hard_rules = ridge pool.
+    """
     features = route_features(primary)
     route_borough = primary.groupby("route_unit")["borough"].agg(
         lambda values: values.mode().iloc[0]
@@ -168,6 +179,7 @@ def freeze_donor_pool(
             overlap_share = (
                 shared_stops / smaller_route_stops if smaller_route_stops else np.nan
             )
+            # Shared stops screen: drop likely corridor neighbors as donors.
             spillover = shared_stops >= 5 or (
                 shared_stops >= 3 and overlap_share >= 0.20
             )
@@ -232,6 +244,7 @@ def freeze_donor_pool(
 
 
 def solve_simplex(y: np.ndarray, x: np.ndarray) -> tuple[np.ndarray, bool]:
+    """Classical SC: nonnegative weights summing to one that match pre path y."""
     donor_count = x.shape[1]
     initial = np.repeat(1 / donor_count, donor_count)
 
@@ -289,6 +302,7 @@ def fit_synthetic(
     fit_start: pd.Timestamp = PRE_START,
     fit_end: pd.Timestamp = PRE_END,
 ) -> SyntheticFit:
+    """Fit weights on [fit_start, fit_end]; project synthetic path for all months."""
     values = primary.pivot(index="month", columns="route_unit", values=outcome)
     needed = [treated, *donors]
     values = values[needed].sort_index()
@@ -305,6 +319,7 @@ def fit_synthetic(
     y_pre = transformed.loc[pre_months, treated].to_numpy(dtype=float)
     x_pre = transformed.loc[pre_months, donors].to_numpy(dtype=float)
     weights, success = solve_simplex(y_pre, x_pre)
+    # Weights are frozen from pre only; synthetic continues into pilot/post.
     synthetic = transformed[donors].to_numpy(dtype=float) @ weights
     monthly = pd.DataFrame(
         {
@@ -419,6 +434,7 @@ def run_placebos(
     donor_pool: pd.DataFrame,
     treated_summaries: pd.DataFrame,
 ) -> pd.DataFrame:
+    """In-space placebos: treat each selected donor as if it were the pilot route."""
     rows: list[dict[str, Any]] = []
     speed_summaries = treated_summaries[
         treated_summaries["outcome"].eq("average_speed_mph")
@@ -478,6 +494,7 @@ def add_placebo_pvalues(
 def run_placebo_dates(
     primary: pd.DataFrame, donor_pool: pd.DataFrame
 ) -> pd.DataFrame:
+    """In-time placebo: train on early pre months; evaluate a fake late-pre 'pilot'."""
     fake_start = pd.Timestamp("2023-03-01")
     fake_end = PRE_END
     rows: list[dict[str, Any]] = []
@@ -667,6 +684,7 @@ def write_results_report(
 
 
 def main() -> None:
+    # Writes final_donor_pool.csv + part1_synthetic_*.csv and PART1_RESULTS.md.
     parser = argparse.ArgumentParser(description="Estimate Part 1 synthetic controls")
     parser.add_argument("--refresh", action="store_true", help="Refresh route-stop data")
     args = parser.parse_args()

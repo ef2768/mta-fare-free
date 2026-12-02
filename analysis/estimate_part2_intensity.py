@@ -35,7 +35,11 @@ class FEFit:
 
 
 def prepare_panel(panel: pd.DataFrame) -> pd.DataFrame:
-    """Normalize fields and define the denominator-compatible peak sample."""
+    """Normalize fields and define the denominator-compatible peak sample.
+
+    free_fare here is Jan–Aug 2024 on treated routes (APC window only).
+    cell_fe = segment × weekday × hour for within-cell FE absorption.
+    """
     out = panel.copy()
     out["month"] = pd.to_datetime(out["month"]).dt.to_period("M").dt.to_timestamp()
     for column in ("treated_route", "primary_sample", "weekday_peak"):
@@ -117,7 +121,11 @@ def _quartile_codes(values: pd.Series) -> tuple[pd.Series, list[float]]:
 def assign_intensity_bins(
     intensity: pd.DataFrame,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Assign pooled absolute quartiles and within-route quartiles."""
+    """Assign pooled absolute quartiles and within-route quartiles.
+
+    Q4−Q1 contrasts use these fixed bins; intensity itself is not re-estimated
+    inside the free-fare months.
+    """
     out = intensity.copy()
     out["pooled_quartile"] = pd.Series(pd.NA, index=out.index, dtype="Int64")
     out["within_route_quartile"] = pd.Series(pd.NA, index=out.index, dtype="Int64")
@@ -204,7 +212,7 @@ def fit_fe_model(
     groups: list[str] | None = None,
     weight_col: str = "bus_trip_count",
 ) -> FEFit:
-    """Fit WLS after absorbing the supplied fixed effects."""
+    """Fit trip-weighted WLS after absorbing cell_fe and month (by default)."""
     group_columns = groups or ["cell_fe", "month"]
     columns = [outcome, *regressors]
     residual, absorption = absorb_fixed_effects(
@@ -572,6 +580,7 @@ def run_analysis(
 
 
 def main() -> None:
+    # Writes part2_intensity_estimates.csv and placebo / bin diagnostics.
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--panel", default=str(PROCESSED_DIR / "part2_segment_boarding_panel.csv")

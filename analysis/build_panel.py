@@ -1,3 +1,5 @@
+"""Build the Part 1 route × month × day_type × period panel from open data."""
+
 from __future__ import annotations
 
 import argparse
@@ -33,6 +35,10 @@ def canonical_route(route_id: object) -> str:
 
 
 def treatment_share(month: pd.Timestamp) -> float:
+    """Fraction of calendar days in the month overlapping the fare-free window.
+
+    September 2023 is partial (pilot started the 24th) → 7/30.
+    """
     first = date(month.year, month.month, 1)
     last = date(month.year, month.month, calendar.monthrange(month.year, month.month)[1])
     overlap_start = max(first, PILOT_START)
@@ -42,6 +48,7 @@ def treatment_share(month: pd.Timestamp) -> float:
 
 
 def period_label(month: pd.Timestamp) -> str:
+    # Monthly labels for SC: exclude "transition" (Sep 2023) from main pilot fits.
     if month < pd.Timestamp("2023-09-01"):
         return "pre"
     if month == pd.Timestamp("2023-09-01"):
@@ -70,6 +77,7 @@ def is_express_route(route_unit: str) -> bool:
 def fetch_sources(
     client: CachedSocrataClient, *, refresh: bool
 ) -> tuple[dict[str, list[dict[str, Any]]], dict[str, dict[str, Any]]]:
+    """Download speed, service, and 2024 APC aggregates used by Part 1."""
     metadata = {
         key: client.metadata(source["id"], refresh=refresh)
         for key, source in DATASETS.items()
@@ -129,6 +137,7 @@ def fetch_sources(
 
 
 def build_speed_panel(rows: list[dict[str, Any]]) -> pd.DataFrame:
+    """Collapse source route IDs to route_unit; recompute mph from miles/hours."""
     frame = pd.DataFrame(rows)
     frame = frame[frame["route_id"].astype(str).str.upper().ne("ALL")].copy()
     frame["month"] = pd.to_datetime(frame["month"]).dt.to_period("M").dt.to_timestamp()
@@ -138,6 +147,7 @@ def build_speed_panel(rows: list[dict[str, Any]]) -> pd.DataFrame:
     for column in ("total_operating_time", "total_mileage", "average_speed"):
         frame[column] = pd.to_numeric(frame[column], errors="coerce")
 
+    # Sum components before dividing so Bx18 / S46_S96 combinations stay valid.
     grouped = (
         frame.groupby(PANEL_KEYS, dropna=False)
         .agg(
@@ -182,16 +192,19 @@ def build_service_panel(rows: list[dict[str, Any]]) -> pd.DataFrame:
 
 
 def add_design_fields(panel: pd.DataFrame) -> pd.DataFrame:
+    """Attach treatment flags, primary-sample mask, and a coarse donor screen."""
     panel = panel.copy()
     panel["treated_route"] = panel["route_unit"].isin(TREATED_UNITS)
     panel["treatment_share"] = panel["month"].map(treatment_share)
     panel["pilot_month"] = panel["month"].between("2023-10-01", "2024-08-01")
     panel["transition_month"] = panel["month"].eq(pd.Timestamp("2023-09-01"))
     panel["policy_period"] = panel["month"].map(period_label)
+    # Bx18 redesign month mixes old + new IDs; drop from primary estimation.
     panel["route_redesign_transition"] = panel["route_unit"].eq(
         "BX18AB"
     ) & panel["month"].eq(pd.Timestamp("2023-01-01"))
     panel["analysis_excluded"] = panel["route_redesign_transition"]
+    # Part 1 SC uses weekday peak only (day_type=1, period=Peak).
     panel["primary_sample"] = (
         panel["day_type"].eq(1)
         & panel["period"].eq("Peak")
@@ -199,6 +212,8 @@ def add_design_fields(panel: pd.DataFrame) -> pd.DataFrame:
     )
     panel["reliability_outcome_included"] = False
 
+    # Preliminary donor flag: untreated, non-express, ≥10 of 12 pre months.
+    # estimate_part1.freeze_donor_pool applies borough / spillover / distance cuts.
     pre_primary = panel[
         panel["primary_sample"]
         & panel["month"].between("2022-09-01", "2023-08-01")
@@ -215,6 +230,7 @@ def add_design_fields(panel: pd.DataFrame) -> pd.DataFrame:
 
 
 def build_apc_bridge(rows: list[dict[str, Any]]) -> pd.DataFrame:
+    """2024 APC boarding index only — explicitly not total ridership Q."""
     frame = pd.DataFrame(rows)
     frame = frame[frame["route_id"].astype(str).str.upper().ne("ALL")].copy()
     frame["month"] = pd.to_datetime(frame["month"]).dt.to_period("M").dt.to_timestamp()
@@ -455,6 +471,7 @@ def write_inventory_markdown(inventory: dict[str, Any]) -> None:
 
 
 def main() -> None:
+    # Outputs: route_month_period_panel.csv (+ APC bridge, inventory, validation).
     parser = argparse.ArgumentParser(description="Build the Part 1 route-period panel")
     parser.add_argument("--refresh", action="store_true", help="Ignore source cache")
     args = parser.parse_args()

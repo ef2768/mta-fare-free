@@ -1,19 +1,24 @@
+"""Shared paths, pilot calendar, Socrata dataset IDs, and treated route units."""
+
 from __future__ import annotations
 
 from datetime import date
 from pathlib import Path
 
+# All analysis modules resolve inputs/outputs relative to the repo root.
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = PROJECT_ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
 PROCESSED_DIR = DATA_DIR / "processed"
 REPORT_DIR = PROJECT_ROOT / "reports"
 
+# Inclusive analysis window; pilot calendar dates (not monthly labels).
 ANALYSIS_START = "2022-09-01T00:00:00"
 ANALYSIS_END = "2024-12-31T23:59:59"
 PILOT_START = date(2023, 9, 24)
 PILOT_END = date(2024, 8, 31)
 
+# Open-data sources on data.ny.gov; ids feed CachedSocrataClient queries.
 DATASETS = {
     "route_speed": {
         "id": "cudb-vcni",
@@ -53,6 +58,7 @@ DATASETS = {
 }
 
 # Route IDs are normalized to uppercase before lookup.
+# Bx18 branches and S46/S96 collapse to stable analysis units.
 ROUTE_CROSSWALK = {
     "BX18": "BX18AB",
     "BX18A": "BX18AB",
