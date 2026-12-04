@@ -256,6 +256,59 @@ def plot_speed_histogram_rawish(
     return path
 
 
+def plot_prelim_data_histograms(
+    *,
+    out_dir: Path | None = None,
+    show: bool = False,
+) -> Path:
+    """Preliminary data distributions: speed and boarding intensity."""
+    _style()
+    panel = load_route_panel()
+    speeds = panel["average_speed_mph"].dropna()
+    part2 = pd.read_csv(
+        PROCESSED_DIR / "part2_segment_boarding_panel.csv",
+        usecols=["boardings_per_trip", "primary_sample", "treated_route"],
+    )
+    primary = part2[part2["primary_sample"].astype(bool)].copy()
+    boardings = primary["boardings_per_trip"].clip(upper=100)
+    treated_boardings = primary.loc[primary["treated_route"].astype(bool), "boardings_per_trip"].clip(upper=100)
+
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.8))
+
+    axes[0].hist(speeds, bins=35, color=DONOR_COLOR, edgecolor="white", alpha=0.9)
+    axes[0].axvline(speeds.median(), color=ACCENT, lw=2, label=f"median {speeds.median():.2f} mph")
+    axes[0].set_title("Speed distribution (full route-month-period panel)")
+    axes[0].set_xlabel("Average speed (mph)")
+    axes[0].set_ylabel("Cells")
+    axes[0].legend()
+
+    axes[1].hist(boardings, bins=45, color=TREATED_COLOR, edgecolor="white", alpha=0.85)
+    axes[1].axvline(
+        boardings.median(),
+        color=DONOR_COLOR,
+        lw=2,
+        ls="--",
+        label=f"all primary median {boardings.median():.1f}",
+    )
+    axes[1].axvline(
+        treated_boardings.median(),
+        color=ACCENT,
+        lw=2,
+        label=f"treated median {treated_boardings.median():.1f}",
+    )
+    axes[1].set_title("Boarding intensity (Part 2 primary sample, clipped at 100)")
+    axes[1].set_xlabel("Boardings per trip")
+    axes[1].set_ylabel("Segment-hour cells")
+    axes[1].legend()
+
+    fig.suptitle("Preliminary data distributions", y=1.02, fontsize=13)
+    fig.tight_layout()
+    path = _save(fig, "prelim_data_histograms.png", out_dir)
+    if show:
+        pass
+    return path
+
+
 # ---------------------------------------------------------------------------
 # 2) Cleaning story — filters / aggregation as visuals
 # ---------------------------------------------------------------------------
@@ -973,35 +1026,36 @@ DEMO_FIGURE_HOOKS: dict[str, Callable[..., Path]] = {
     "plot_part2_ci_whiskers": plot_part2_ci_whiskers,
     "plot_part2_intensity_quartiles": plot_part2_intensity_quartiles,
     "plot_part2_boarding_intensity_hist": plot_part2_boarding_intensity_hist,
+    "plot_prelim_data_histograms": plot_prelim_data_histograms,
 }
+
+# Presentation order requested by user.
+RECOMMENDED_DEMO_SEQUENCE: list[tuple[str, Callable[..., Path], dict]] = [
+    ("clean_sample_funnel.png", plot_sample_funnel, {}),
+    ("clean_primary_vs_full_speed.png", plot_primary_vs_full_speed, {}),
+    ("clean_treated_vs_donors_b60.png", plot_treated_vs_donor_speed_paths, {"treated": "B60"}),
+    ("part1_sc_paths_all_routes.png", plot_part1_sc_paths_all_routes, {}),
+    ("part2_intensity_quartiles.png", plot_part2_intensity_quartiles, {}),
+    ("prelim_data_histograms.png", plot_prelim_data_histograms, {}),
+]
 
 
 def list_demo_hooks() -> list[str]:
-    """Names Colab / notebooks can call."""
+    """Colab-callable hooks in final recommended demo sequence order."""
+    return [fn.__name__ for _, fn, _ in RECOMMENDED_DEMO_SEQUENCE]
+
+
+def list_all_hooks() -> list[str]:
+    """All available plotting helpers, including non-demo utilities."""
     return list(DEMO_FIGURE_HOOKS.keys())
 
 
 def save_all_demo_figures(*, out_dir: Path | None = None) -> list[Path]:
-    """Generate the full demo figure set under reports/figures/."""
+    """Generate only the final recommended demo figure sequence."""
     ensure_figures_dir(out_dir)
     paths: list[Path] = []
-    paths.append(plot_route_month_speeds(out_dir=out_dir))
-    paths.append(plot_apc_boardings_over_time(out_dir=out_dir))
-    paths.append(plot_panel_coverage_over_time(out_dir=out_dir))
-    paths.append(plot_speed_histogram_rawish(out_dir=out_dir))
-    paths.append(plot_sample_funnel(out_dir=out_dir))
-    paths.append(plot_primary_vs_full_speed(out_dir=out_dir))
-    paths.append(plot_donor_pool_screen("B60", out_dir=out_dir))
-    paths.append(plot_treated_vs_donor_speed_paths("B60", out_dir=out_dir))
-    paths.append(plot_part1_sc_paths("B60", out_dir=out_dir))
-    paths.append(plot_part1_sc_paths_all_routes(out_dir=out_dir))
-    paths.append(plot_part1_sc_effects(out_dir=out_dir))
-    paths.append(plot_part1_ridge_vs_baseline(out_dir=out_dir))
-    paths.append(plot_part1_sc_gaps_small_multiples(out_dir=out_dir))
-    paths.append(plot_part2_mechanism_interaction(out_dir=out_dir))
-    paths.append(plot_part2_ci_whiskers(out_dir=out_dir))
-    paths.append(plot_part2_intensity_quartiles(out_dir=out_dir))
-    paths.append(plot_part2_boarding_intensity_hist(out_dir=out_dir))
+    for _, fn, kwargs in RECOMMENDED_DEMO_SEQUENCE:
+        paths.append(fn(out_dir=out_dir, **kwargs))
     return paths
 
 
@@ -1052,7 +1106,11 @@ def main() -> None:
     for path in paths:
         print(f"  {path.relative_to(PROJECT_ROOT)}")
     if args.copy_to is not None:
-        copied = copy_figures_to(args.copy_to, source_dir=args.out_dir)
+        copied = copy_figures_to(
+            args.copy_to,
+            source_dir=args.out_dir,
+            names=[path.name for path in paths],
+        )
         print(f"copied {len(copied)} figures to {args.copy_to}")
 
 
