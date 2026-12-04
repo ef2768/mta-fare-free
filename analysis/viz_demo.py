@@ -474,6 +474,55 @@ def plot_part1_sc_paths(
     return path
 
 
+def plot_part1_sc_paths_all_routes(
+    outcome: str = "average_speed_mph",
+    *,
+    out_dir: Path | None = None,
+    show: bool = False,
+) -> Path:
+    """Multi-panel actual vs synthetic paths for all treated routes in Part 1."""
+    _style()
+    monthly = pd.read_csv(PROCESSED_DIR / "part1_synthetic_monthly.csv", parse_dates=["month"])
+    summary = pd.read_csv(PROCESSED_DIR / "part1_synthetic_summary.csv")
+    speed = monthly[monthly["outcome"] == outcome].copy()
+    routes = ["B60", "BX18AB", "M116", "Q4", "S46_S96"]
+
+    fig, axes = plt.subplots(2, 3, figsize=(13.5, 7.2), sharex=True)
+    axes_flat = list(axes.ravel())
+    for ax, route in zip(axes_flat, routes):
+        series = speed[speed["treated_route"] == route].sort_values("month")
+        if series.empty:
+            continue
+        effect = summary.loc[
+            (summary["treated_route"] == route) & (summary["outcome"] == outcome),
+            "pilot_effect_pct",
+        ]
+        effect_str = f"{float(effect.iloc[0]):+.2f}%" if not effect.empty else "n/a"
+
+        ax.plot(series["month"], series["actual"], color=TREATED_COLOR, lw=2.0, label="actual")
+        ax.plot(series["month"], series["synthetic"], color=ACCENT, lw=1.8, ls="--", label="synthetic")
+        _mark_policy(ax)
+        ax.set_title(f"{route} ({effect_str})", fontsize=11)
+        ax.tick_params(axis="x", rotation=28)
+
+    axes_flat[-1].axis("off")
+    # One shared legend for cleaner slide display.
+    legend_handles = [
+        plt.Line2D([0], [0], color=TREATED_COLOR, lw=2.0, label="actual"),
+        plt.Line2D([0], [0], color=ACCENT, lw=1.8, ls="--", label="synthetic"),
+        plt.Rectangle((0, 0), 1, 1, fc=ACCENT, alpha=0.12, label="fare-free window"),
+    ]
+    fig.legend(handles=legend_handles, loc="lower center", ncol=3, frameon=True, bbox_to_anchor=(0.5, 0.01))
+    fig.suptitle("Part 1 SC paths — treated routes vs synthetic controls (weekday-peak speed)", y=0.98)
+    fig.text(0.5, 0.04, "Month", ha="center")
+    fig.text(0.02, 0.5, "Average speed (mph)", va="center", rotation="vertical")
+    fig.tight_layout(rect=[0.03, 0.07, 0.98, 0.94])
+    path = _save(fig, "part1_sc_paths_all_routes.png", out_dir)
+    if show:
+        pass
+    return path
+
+
 def plot_part1_sc_effects(
     *,
     out_dir: Path | None = None,
@@ -916,6 +965,7 @@ DEMO_FIGURE_HOOKS: dict[str, Callable[..., Path]] = {
     "plot_donor_pool_screen": plot_donor_pool_screen,
     "plot_treated_vs_donor_speed_paths": plot_treated_vs_donor_speed_paths,
     "plot_part1_sc_paths": plot_part1_sc_paths,
+    "plot_part1_sc_paths_all_routes": plot_part1_sc_paths_all_routes,
     "plot_part1_sc_effects": plot_part1_sc_effects,
     "plot_part1_ridge_vs_baseline": plot_part1_ridge_vs_baseline,
     "plot_part1_sc_gaps_small_multiples": plot_part1_sc_gaps_small_multiples,
@@ -944,6 +994,7 @@ def save_all_demo_figures(*, out_dir: Path | None = None) -> list[Path]:
     paths.append(plot_donor_pool_screen("B60", out_dir=out_dir))
     paths.append(plot_treated_vs_donor_speed_paths("B60", out_dir=out_dir))
     paths.append(plot_part1_sc_paths("B60", out_dir=out_dir))
+    paths.append(plot_part1_sc_paths_all_routes(out_dir=out_dir))
     paths.append(plot_part1_sc_effects(out_dir=out_dir))
     paths.append(plot_part1_ridge_vs_baseline(out_dir=out_dir))
     paths.append(plot_part1_sc_gaps_small_multiples(out_dir=out_dir))
