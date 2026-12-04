@@ -14,4 +14,5 @@ data/raw/*
 !data/raw/.gitkeep
 
 data/processed/part2_reduced_form_panel.csv
+data/processed/*_demo.csv
 
