@@ -1031,8 +1031,8 @@ DEMO_FIGURE_HOOKS: dict[str, Callable[..., Path]] = {
 
 # Presentation order requested by user.
 RECOMMENDED_DEMO_SEQUENCE: list[tuple[str, Callable[..., Path], dict]] = [
-    ("clean_sample_funnel.png", plot_sample_funnel, {}),
     ("clean_primary_vs_full_speed.png", plot_primary_vs_full_speed, {}),
+    ("clean_sample_funnel.png", plot_sample_funnel, {}),
     ("clean_treated_vs_donors_b60.png", plot_treated_vs_donor_speed_paths, {"treated": "B60"}),
     ("part1_sc_paths_all_routes.png", plot_part1_sc_paths_all_routes, {}),
     ("part2_intensity_quartiles.png", plot_part2_intensity_quartiles, {}),
