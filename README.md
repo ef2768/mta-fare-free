@@ -32,10 +32,14 @@ analysis/
   estimate_part2.py           # boarding × free interaction
   estimate_part2_intensity.py # intensity-group analysis
   estimate_part2_traffic.py   # traffic-control sensitivity
+  viz_demo.py                 # audience EDA / result figures (Colab hooks)
+notebooks/
+  eda_demo.ipynb              # thin demo notebook (separate from Colab menu)
 data/
   processed/                  # analysis-ready outputs (committed)
   raw/                        # source cache (not committed)
 reports/                      # writeups + validation JSON
+  figures/                    # PNG demos from viz_demo.py
 tests/
 ```
 
@@ -74,6 +78,13 @@ Use `--refresh` on the panel builders to replace the local raw cache.
 
 ```powershell
 python -m pytest -q
+```
+
+Audience EDA / slide figures (from processed CSVs; no re-estimation):
+
+```powershell
+python -m analysis.viz_demo
+# or open notebooks/eda_demo.ipynb
 ```
 
 ## Key outputs
