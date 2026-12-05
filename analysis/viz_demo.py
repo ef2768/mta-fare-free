@@ -781,15 +781,14 @@ def plot_part2_ci_whiskers(
     out_dir: Path | None = None,
     show: bool = False,
 ) -> Path:
-    """Slide-focused forest plot: Part 2 primary CI, LOO range, intensity Q4−Q1.
+    """Boarding-interaction forest plot: main β̂₃ + leave-one-route-out checks.
 
-    Emphasizes interval width / zero-crossing rather than the point estimate alone.
-    Y-axis labels use short multi-word wording instead of Primary / LOO jargon.
+    Single panel. Main estimate is visually primary; LOO rows are quieter
+    robustness checks. Labels use short multi-word wording (no Primary / LOO jargon).
     """
     _style()
     mech = pd.read_csv(PROCESSED_DIR / "part2_mechanism_estimates.csv")
     loo = pd.read_csv(PROCESSED_DIR / "part2_leave_one_route_out.csv")
-    intensity = pd.read_csv(PROCESSED_DIR / "part2_intensity_estimates.csv")
 
     primary = mech[mech["specification"] == "primary_peak_denominator_compatible_bpt"].iloc[0]
     primary_point = float(primary["beta_free_x_boardings"] * 60.0)
@@ -802,31 +801,6 @@ def plot_part2_ci_whiskers(
     loo["ci_low_s"] = loo["ci95_low"] * 60.0
     loo["ci_high_s"] = loo["ci95_high"] * 60.0
 
-    q_gap = intensity[
-        (intensity["specification"] == "primary")
-        & (intensity["estimand"] == "q4_minus_q1")
-    ].iloc[0]
-    within = intensity[
-        (intensity["specification"] == "primary_within_route_bins")
-        & (intensity["estimand"] == "q4_minus_q1")
-    ]
-    # Fallback name variants if present under different model tags.
-    if within.empty:
-        within = intensity[
-            (intensity["specification"].str.contains("within", case=False, na=False))
-            & (intensity["estimand"] == "q4_minus_q1")
-        ]
-    within_row = within.iloc[0] if not within.empty else None
-
-    fig, axes = plt.subplots(
-        1,
-        2,
-        figsize=(12.5, 5.2),
-        gridspec_kw={"width_ratios": [1.35, 1.0]},
-    )
-
-    # Left: mechanism primary + LOO whiskers
-    ax = axes[0]
     rows = [("Main estimate (all routes)", primary_point, primary_lo, primary_hi)]
     for row in loo.itertuples():
         rows.append((row.label, row.seconds, row.ci_low_s, row.ci_high_s))
@@ -836,25 +810,55 @@ def plot_part2_ci_whiskers(
     highs = np.array([r[3] for r in rows])
     y = np.arange(len(rows))[::-1]
 
+    fig, ax = plt.subplots(figsize=(9.2, 5.0))
     ax.axvline(0, color="#94A3B8", lw=1.3, zorder=1)
-    # Highlight primary CI band as a vertical span so the audience sees the range.
-    ax.axvspan(primary_lo, primary_hi, color=ACCENT, alpha=0.12, zorder=0, label="primary 95% CI")
-    colors = [ACCENT] + [TREATED_COLOR] * (len(rows) - 1)
-    for yi, pt, lo, hi, col in zip(y, points, lows, highs, colors):
-        _draw_ci_whiskers(
-            ax,
-            y=[yi],
-            point=[pt],
-            low=[lo],
-            high=[hi],
-            color=col,
-            whisker_color=DONOR_COLOR if col == TREATED_COLOR else ACCENT,
-            point_size=70 if col == ACCENT else 45,
-        )
+    # Orange band = main 95% CI for comparison across rows.
+    ax.axvspan(primary_lo, primary_hi, color=ACCENT, alpha=0.14, zorder=0, label="Main 95% CI")
+
+    # LOO first (lighter / smaller), then main on top as the hero row.
+    for yi, pt, lo, hi, label in zip(y, points, lows, highs, labels):
+        is_main = label.startswith("Main estimate")
+        if is_main:
+            _draw_ci_whiskers(
+                ax,
+                y=[yi],
+                point=[pt],
+                low=[lo],
+                high=[hi],
+                color=ACCENT,
+                whisker_color=ACCENT,
+                point_size=120,
+            )
+        else:
+            # Quieter supplemental checks: thinner muted whiskers + smaller points.
+            ax.hlines(yi, lo, hi, color="#B0B8C1", lw=1.4, zorder=2, alpha=0.85)
+            cap = 0.12
+            ax.vlines(lo, yi - cap, yi + cap, color="#B0B8C1", lw=1.3, zorder=2, alpha=0.85)
+            ax.vlines(hi, yi - cap, yi + cap, color="#B0B8C1", lw=1.3, zorder=2, alpha=0.85)
+            ax.scatter(
+                [pt],
+                [yi],
+                s=28,
+                color="#9AA5B1",
+                zorder=3,
+                edgecolors="white",
+                linewidths=0.4,
+                alpha=0.95,
+            )
+
     ax.set_yticks(y)
     ax.set_yticklabels(labels)
+    tick_labels = ax.get_yticklabels()
+    for tick, label in zip(tick_labels, labels):
+        if label.startswith("Main estimate"):
+            tick.set_fontsize(12)
+            tick.set_fontweight("bold")
+            tick.set_color("#1E293B")
+        else:
+            tick.set_fontsize(9)
+            tick.set_color("#94A3B8")
     ax.set_xlabel("Seconds per boarding")
-    ax.set_title("Boarding interaction — point + 95% CI whiskers")
+    ax.set_title("Part 2 — boarding interaction (prefer the interval)", fontsize=13)
     ax.legend(loc="lower right", fontsize=8)
     ax.text(
         0.02,
@@ -862,69 +866,10 @@ def plot_part2_ci_whiskers(
         f"Main {primary_point:+.2f}s\n[{primary_lo:+.2f}, {primary_hi:+.2f}]",
         transform=ax.transAxes,
         va="top",
-        fontsize=9,
-        color="#334155",
+        fontsize=10,
+        fontweight="bold",
+        color=ACCENT,
     )
-
-    # Right: intensity gap whiskers (pooled + within-route when available)
-    ax2 = axes[1]
-    intens_rows = [
-        (
-            "Q4 − Q1 (pooled)",
-            float(q_gap["estimate"] * 60.0),
-            float(q_gap["ci95_low"] * 60.0),
-            float(q_gap["ci95_high"] * 60.0),
-        )
-    ]
-    if within_row is not None:
-        intens_rows.append(
-            (
-                "Q4 − Q1 (within route)",
-                float(within_row["estimate"] * 60.0),
-                float(within_row["ci95_low"] * 60.0),
-                float(within_row["ci95_high"] * 60.0),
-            )
-        )
-    # Also show continuous intensity slope scaled to seconds per 10 bpt.
-    cont = intensity[
-        (intensity["specification"] == "primary")
-        & (intensity["estimand"] == "free_x_intensity")
-    ]
-    if not cont.empty:
-        c = cont.iloc[0]
-        intens_rows.append(
-            (
-                "Continuous ×10 bpt",
-                float(c["estimate"] * 60.0),
-                float(c["ci95_low"] * 60.0),
-                float(c["ci95_high"] * 60.0),
-            )
-        )
-
-    y2 = np.arange(len(intens_rows))[::-1]
-    pts2 = np.array([r[1] for r in intens_rows])
-    lo2 = np.array([r[2] for r in intens_rows])
-    hi2 = np.array([r[3] for r in intens_rows])
-    ax2.axvline(0, color="#94A3B8", lw=1.3, zorder=1)
-    for yi, pt, lo, hi in zip(y2, pts2, lo2, hi2):
-        crosses_zero = lo <= 0 <= hi
-        band = MUTED if crosses_zero else "#C6E0C3"
-        ax2.axhspan(yi - 0.35, yi + 0.35, color=band, alpha=0.5, zorder=0)
-        _draw_ci_whiskers(ax2, y=[yi], point=[pt], low=[lo], high=[hi], color=ACCENT, whisker_color=DONOR_COLOR)
-    ax2.set_yticks(y2)
-    ax2.set_yticklabels([r[0] for r in intens_rows])
-    ax2.set_xlabel("Seconds (travel-time effect)")
-    ax2.set_title("Intensity gaps — CI whiskers")
-    ax2.text(
-        0.02,
-        0.02,
-        "Shaded rows: 95% CI includes 0",
-        transform=ax2.transAxes,
-        fontsize=8,
-        color="#64748B",
-    )
-
-    fig.suptitle("Part 2 uncertainty — prefer intervals over point estimates", y=1.02, fontsize=13)
     fig.tight_layout()
     path = _save(fig, "part2_ci_whiskers.png", out_dir)
     if show:
