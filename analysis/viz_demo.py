@@ -858,7 +858,7 @@ def plot_part2_ci_whiskers(
             tick.set_fontsize(9)
             tick.set_color("#94A3B8")
     ax.set_xlabel("Seconds per boarding")
-    ax.set_title("Part 2 — boarding interaction (prefer the interval)", fontsize=13)
+    ax.set_title("Analysis 1 — boarding interaction (prefer the interval)", fontsize=13)
     ax.legend(loc="lower right", fontsize=8)
     ax.text(
         0.02,
