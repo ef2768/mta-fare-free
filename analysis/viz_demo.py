@@ -776,29 +776,15 @@ def plot_part2_mechanism_interaction(
     return path
 
 
-def _loo_route_display(specification: str) -> str:
-    """Map loo_without_<route_unit> to a short passenger-facing route name."""
-    route = specification.removeprefix("loo_without_")
-    display = {
-        "B60": "B60",
-        "BX18AB": "Bx18",
-        "M116": "M116",
-        "Q4": "Q4",
-        "S46_S96": "S46/S96",
-    }.get(route, route)
-    return f"Drop {display} and re-estimate"
-
-
 def plot_part2_ci_whiskers(
     *,
     out_dir: Path | None = None,
     show: bool = False,
 ) -> Path:
-    """Audience-readable Part 2 β̂₃ forest plot (primary + leave-one-route-out).
+    """Slide-focused forest plot: Part 2 primary CI, LOO range, intensity Q4−Q1.
 
-    Left panel is the boarding-interaction story in seconds per boarding.
-    Right panel optionally keeps intensity Q4−Q1 / continuous gaps as a second
-    uncertainty check. Labels explain jargon (Primary, LOO) on-figure.
+    Emphasizes interval width / zero-crossing rather than the point estimate alone.
+    Y-axis labels use short multi-word wording instead of Primary / LOO jargon.
     """
     _style()
     mech = pd.read_csv(PROCESSED_DIR / "part2_mechanism_estimates.csv")
@@ -806,18 +792,12 @@ def plot_part2_ci_whiskers(
     intensity = pd.read_csv(PROCESSED_DIR / "part2_intensity_estimates.csv")
 
     primary = mech[mech["specification"] == "primary_peak_denominator_compatible_bpt"].iloc[0]
-    primary_n = int(primary["n"])
     primary_point = float(primary["beta_free_x_boardings"] * 60.0)
     primary_lo = float(primary["ci95_low"] * 60.0)
     primary_hi = float(primary["ci95_high"] * 60.0)
-    # Exact slide numbers (CSV → seconds, rounded to hundredths).
-    primary_point_txt = f"{primary_point:+.2f}s"
-    primary_ci_txt = f"[{primary_lo:+.2f}, {primary_hi:+.2f}]"
-    n_k = f"{primary_n / 1000:.0f}k"
 
-    primary_label = f"Main estimate (all 5 free-fare routes, N≈{n_k} peak cells)"
     loo = loo.copy()
-    loo["label"] = loo["specification"].map(_loo_route_display)
+    loo["label"] = loo["specification"].str.replace("loo_without_", "Drop route ", regex=False)
     loo["seconds"] = loo["beta_free_x_boardings"] * 60.0
     loo["ci_low_s"] = loo["ci95_low"] * 60.0
     loo["ci_high_s"] = loo["ci95_high"] * 60.0
@@ -830,6 +810,7 @@ def plot_part2_ci_whiskers(
         (intensity["specification"] == "primary_within_route_bins")
         & (intensity["estimand"] == "q4_minus_q1")
     ]
+    # Fallback name variants if present under different model tags.
     if within.empty:
         within = intensity[
             (intensity["specification"].str.contains("within", case=False, na=False))
@@ -840,13 +821,13 @@ def plot_part2_ci_whiskers(
     fig, axes = plt.subplots(
         1,
         2,
-        figsize=(13.2, 6.0),
-        gridspec_kw={"width_ratios": [1.55, 1.0]},
+        figsize=(12.5, 5.2),
+        gridspec_kw={"width_ratios": [1.35, 1.0]},
     )
 
-    # Left: β̂₃ main estimate + leave-one-route-out robustness
+    # Left: mechanism primary + LOO whiskers
     ax = axes[0]
-    rows = [(primary_label, primary_point, primary_lo, primary_hi)]
+    rows = [("Main estimate (all routes)", primary_point, primary_lo, primary_hi)]
     for row in loo.itertuples():
         rows.append((row.label, row.seconds, row.ci_low_s, row.ci_high_s))
     labels = [r[0] for r in rows]
@@ -855,21 +836,9 @@ def plot_part2_ci_whiskers(
     highs = np.array([r[3] for r in rows])
     y = np.arange(len(rows))[::-1]
 
-    ax.axvline(
-        0,
-        color="#94A3B8",
-        lw=1.4,
-        zorder=1,
-        label="No free-fare boarding effect",
-    )
-    ax.axvspan(
-        primary_lo,
-        primary_hi,
-        color=ACCENT,
-        alpha=0.14,
-        zorder=0,
-        label=f"Main 95% CI {primary_ci_txt}",
-    )
+    ax.axvline(0, color="#94A3B8", lw=1.3, zorder=1)
+    # Highlight primary CI band as a vertical span so the audience sees the range.
+    ax.axvspan(primary_lo, primary_hi, color=ACCENT, alpha=0.12, zorder=0, label="primary 95% CI")
     colors = [ACCENT] + [TREATED_COLOR] * (len(rows) - 1)
     for yi, pt, lo, hi, col in zip(y, points, lows, highs, colors):
         _draw_ci_whiskers(
@@ -880,40 +849,28 @@ def plot_part2_ci_whiskers(
             high=[hi],
             color=col,
             whisker_color=DONOR_COLOR if col == TREATED_COLOR else ACCENT,
-            point_size=78 if col == ACCENT else 48,
+            point_size=70 if col == ACCENT else 45,
         )
     ax.set_yticks(y)
-    ax.set_yticklabels(labels, fontsize=9.5)
-    ax.set_xlabel("Extra seconds of segment travel time per boarding")
-    ax.set_title("Boarding interaction (β̂₃ × 60)", fontsize=12, pad=8)
-    ax.legend(loc="lower right", fontsize=8, frameon=True, fancybox=False, edgecolor=MUTED)
+    ax.set_yticklabels(labels)
+    ax.set_xlabel("Seconds per boarding")
+    ax.set_title("Boarding interaction — point + 95% CI whiskers")
+    ax.legend(loc="lower right", fontsize=8)
     ax.text(
         0.02,
         0.98,
-        (
-            f"Main point {primary_point_txt}; prefer the interval\n"
-            f"95% CI {primary_ci_txt}  ·  crosses 0 (uncertain)"
-        ),
+        f"Main {primary_point:+.2f}s\n[{primary_lo:+.2f}, {primary_hi:+.2f}]",
         transform=ax.transAxes,
         va="top",
         fontsize=9,
         color="#334155",
-        linespacing=1.35,
-    )
-    ax.text(
-        0.02,
-        0.02,
-        "Whiskers = 95% confidence interval for each estimate",
-        transform=ax.transAxes,
-        fontsize=8,
-        color="#64748B",
     )
 
-    # Right: intensity-gap checks (same Part 2 uncertainty story)
+    # Right: intensity gap whiskers (pooled + within-route when available)
     ax2 = axes[1]
     intens_rows = [
         (
-            "Busiest − quietest quartile\n(Q4 − Q1, pooled)",
+            "Q4 − Q1 (pooled)",
             float(q_gap["estimate"] * 60.0),
             float(q_gap["ci95_low"] * 60.0),
             float(q_gap["ci95_high"] * 60.0),
@@ -922,12 +879,13 @@ def plot_part2_ci_whiskers(
     if within_row is not None:
         intens_rows.append(
             (
-                "Same Q4 − Q1 gap,\nbins within each route",
+                "Q4 − Q1 (within route)",
                 float(within_row["estimate"] * 60.0),
                 float(within_row["ci95_low"] * 60.0),
                 float(within_row["ci95_high"] * 60.0),
             )
         )
+    # Also show continuous intensity slope scaled to seconds per 10 bpt.
     cont = intensity[
         (intensity["specification"] == "primary")
         & (intensity["estimand"] == "free_x_intensity")
@@ -936,7 +894,7 @@ def plot_part2_ci_whiskers(
         c = cont.iloc[0]
         intens_rows.append(
             (
-                "Continuous intensity\n(+10 boardings / trip)",
+                "Continuous ×10 bpt",
                 float(c["estimate"] * 60.0),
                 float(c["ci95_low"] * 60.0),
                 float(c["ci95_high"] * 60.0),
@@ -947,24 +905,16 @@ def plot_part2_ci_whiskers(
     pts2 = np.array([r[1] for r in intens_rows])
     lo2 = np.array([r[2] for r in intens_rows])
     hi2 = np.array([r[3] for r in intens_rows])
-    ax2.axvline(0, color="#94A3B8", lw=1.4, zorder=1)
+    ax2.axvline(0, color="#94A3B8", lw=1.3, zorder=1)
     for yi, pt, lo, hi in zip(y2, pts2, lo2, hi2):
         crosses_zero = lo <= 0 <= hi
         band = MUTED if crosses_zero else "#C6E0C3"
         ax2.axhspan(yi - 0.35, yi + 0.35, color=band, alpha=0.5, zorder=0)
-        _draw_ci_whiskers(
-            ax2,
-            y=[yi],
-            point=[pt],
-            low=[lo],
-            high=[hi],
-            color=ACCENT,
-            whisker_color=DONOR_COLOR,
-        )
+        _draw_ci_whiskers(ax2, y=[yi], point=[pt], low=[lo], high=[hi], color=ACCENT, whisker_color=DONOR_COLOR)
     ax2.set_yticks(y2)
-    ax2.set_yticklabels([r[0] for r in intens_rows], fontsize=9.5)
-    ax2.set_xlabel("Seconds of free-fare travel-time effect")
-    ax2.set_title("Intensity checks (also uncertain)", fontsize=12, pad=8)
+    ax2.set_yticklabels([r[0] for r in intens_rows])
+    ax2.set_xlabel("Seconds (travel-time effect)")
+    ax2.set_title("Intensity gaps — CI whiskers")
     ax2.text(
         0.02,
         0.02,
@@ -974,27 +924,8 @@ def plot_part2_ci_whiskers(
         color="#64748B",
     )
 
-    fig.suptitle(
-        "Part 2 — free fare and boarding: how much extra time per boarding?",
-        y=1.06,
-        fontsize=14,
-        fontweight="bold",
-        color="#0F172A",
-    )
-    fig.text(
-        0.5,
-        1.015,
-        (
-            "Estimate = extra seconds of segment travel time per boarding when fares are free "
-            f"(vs paid). Main result {primary_point_txt}, 95% CI {primary_ci_txt} crosses 0 — "
-            "prefer the interval over the point."
-        ),
-        ha="center",
-        va="bottom",
-        fontsize=9.5,
-        color="#475569",
-    )
-    fig.tight_layout(rect=(0, 0, 1, 0.98))
+    fig.suptitle("Part 2 uncertainty — prefer intervals over point estimates", y=1.02, fontsize=13)
+    fig.tight_layout()
     path = _save(fig, "part2_ci_whiskers.png", out_dir)
     if show:
         pass
