@@ -40,6 +40,16 @@ def test_solve_ridge_simplex_method_dispatch() -> None:
         solve_ridge_simplex(y, x, 0.01, method="lbfgs")
 
 
+def test_resolve_ridge_solver_env(monkeypatch) -> None:
+    from analysis.regularized_synth import resolve_ridge_solver
+
+    monkeypatch.delenv("MTA_RIDGE_SOLVER", raising=False)
+    assert resolve_ridge_solver(None) == "nnls"
+    monkeypatch.setenv("MTA_RIDGE_SOLVER", "slsqp")
+    assert resolve_ridge_solver(None) == "slsqp"
+    assert resolve_ridge_solver("nnls") == "nnls"
+
+
 def test_loo_cv_selects_from_grid() -> None:
     y, x = _toy_pre()
     selected, scores = leave_one_month_out_cv(y, x, method="nnls")

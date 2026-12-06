@@ -208,13 +208,18 @@ def run_ridge_demo() -> int:
     return 0
 
 
-def run_ridge_b60_demo() -> int:
-    """B60-only CV ridge SC via NNLS + treated-vs-synthetic figure (talk path)."""
+def run_ridge_b60_demo(solver: str | None = None) -> int:
+    """B60-only CV ridge SC + treated-vs-synthetic figure (talk path)."""
     from analysis.estimate_part1 import load_primary_panel
-    from analysis.regularized_synth import fit_ridge, leave_one_month_out_cv
+    from analysis.regularized_synth import (
+        fit_ridge,
+        leave_one_month_out_cv,
+        resolve_ridge_solver,
+    )
     from analysis.viz_demo import plot_part1_ridge_sc_paths_b60
 
     treated = "B60"
+    solver = resolve_ridge_solver(solver)
     panel_path = PROCESSED_DIR / "route_month_period_panel.csv"
     donor_path = PROCESSED_DIR / "final_donor_pool.csv"
     baseline_path = PROCESSED_DIR / "part1_synthetic_summary.csv"
@@ -224,12 +229,13 @@ def run_ridge_b60_demo() -> int:
         return 1
 
     print(
-        "Nugget 3 live path — ridge SC code demo (NNLS ≡ simplex ridge)\n"
+        f"Nugget 3 live path — ridge SC code demo ({solver} ≡ simplex ridge)\n"
         "  for ν in grid:\n"
         "    LOO pre months: build C → nnls → w = v/sum(v); score held-out\n"
         "  ν* = largest ν within 1 SE of min CV MSE\n"
         "  refit ŵ on all pre months; plot actual vs synthetic through pilot/post\n"
         "  (pilot/post never enter ν choice)\n"
+        "  SLSQP fallback: --solver slsqp or MTA_RIDGE_SOLVER=slsqp\n"
     )
 
     t0 = time.time()
@@ -246,10 +252,10 @@ def run_ridge_b60_demo() -> int:
     y_pre, x_pre = _ridge_pre_matrices(primary, treated, donors)
     print(
         f"{treated}: {len(donors)} hard-rule donors, "
-        f"{len(y_pre)} pre months — NNLS ridge CV + refit"
+        f"{len(y_pre)} pre months — {solver} ridge CV + refit"
     )
-    penalty, cv_scores = leave_one_month_out_cv(y_pre, x_pre, method="nnls")
-    fit = fit_ridge(primary, treated, donors, penalty, method="nnls")
+    penalty, cv_scores = leave_one_month_out_cv(y_pre, x_pre, method=solver)
+    fit = fit_ridge(primary, treated, donors, penalty, method=solver)
     fig_path = plot_part1_ridge_sc_paths_b60(
         monthly=fit.monthly,
         penalty=penalty,
@@ -296,7 +302,7 @@ def run_ridge_b60_demo() -> int:
         f"optimizer_success={fit.optimizer_success}"
     )
     print(f"Figure: {fig_path.relative_to(PROJECT_ROOT)}")
-    print(f"Elapsed {elapsed:.2f}s (NNLS; no placebos, no Socrata/rebuild)")
+    print(f"Elapsed {elapsed:.2f}s ({solver}; no placebos, no Socrata/rebuild)")
 
     out = PROCESSED_DIR / "regularized_synth_b60_demo.csv"
     pd.DataFrame(
@@ -311,7 +317,7 @@ def run_ridge_b60_demo() -> int:
                 "max_weight": float(fit.weights.max()),
                 "ridge_pre_rmspe_pct": fit.pre_rmspe_pct,
                 "optimizer_success": fit.optimizer_success,
-                "solver": "nnls",
+                "solver": solver,
                 "elapsed_seconds": elapsed,
                 "prior_lambda": prior_lambda,
                 "prior_ridge_effect_pct": prior_effect,
@@ -417,11 +423,19 @@ def socrata_smoke() -> int:
     return 0
 
 
+# Choice 4 binds solver at call time via main()/run_choice (see _ridge_b60_action).
+_B60_SOLVER: str | None = None
+
+
+def _ridge_b60_action() -> int:
+    return run_ridge_b60_demo(solver=_B60_SOLVER)
+
+
 ACTIONS: dict[str, Callable[[], int]] = {
     "1": setup_verify,
     "2": run_part1_fast,
     "3": run_ridge_demo,
-    "4": run_ridge_b60_demo,
+    "4": _ridge_b60_action,
     "5": run_part2_mechanism,
     "6": socrata_smoke,
 }
@@ -477,11 +491,20 @@ def main(argv: list[str] | None = None) -> int:
         help="Run one menu item non-interactively (1–7), then exit",
     )
     parser.add_argument(
+        "--solver",
+        choices=("nnls", "slsqp"),
+        default=None,
+        help="Ridge solver for B60 menu item 4 (default nnls; or MTA_RIDGE_SOLVER)",
+    )
+    parser.add_argument(
         "--once",
         action="store_true",
         help="Show menu, read one choice from stdin, then exit",
     )
     args = parser.parse_args(argv)
+
+    global _B60_SOLVER
+    _B60_SOLVER = args.solver
 
     if Path.cwd().resolve() != PROJECT_ROOT.resolve():
         print(
