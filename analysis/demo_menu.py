@@ -31,10 +31,11 @@ from analysis.socrata import BASE_URL, CachedSocrataClient
 MENU_ITEMS: list[tuple[str, str]] = [
     ("1", "Setup / verify paths & processed data sizes"),
     ("2", "Run Part 1 estimate from processed panel (fast)"),
-    ("3", "Run ridge / regularized synth (demo; no placebos)"),
-    ("4", "Run Part 2 mechanism from processed panel"),
-    ("5", "Optional: Socrata smoke test (small pull only)"),
-    ("6", "Quit"),
+    ("3", "Run ridge / regularized synth — all five routes (demo; no placebos)"),
+    ("4", "Run ridge / regularized synth — B60 only (fast NNLS)"),
+    ("5", "Run Part 2 mechanism from processed panel"),
+    ("6", "Optional: Socrata smoke test (small pull only)"),
+    ("7", "Quit"),
 ]
 
 KEY_PROCESSED = [
@@ -135,13 +136,25 @@ def run_part1_fast() -> int:
     return 0
 
 
+def _ridge_pre_matrices(
+    primary: pd.DataFrame, treated: str, donors: list[str]
+) -> tuple[object, object]:
+    """Pre-period outcome / donor matrices for ridge CV (processed panel only)."""
+    from analysis.estimate_part1 import PRE_END, PRE_START
+
+    values = primary.pivot(
+        index="month", columns="route_unit", values="average_speed_mph"
+    )[[treated, *donors]].sort_index()
+    pre = values.index.to_series().between(PRE_START, PRE_END)
+    pre &= values[treated].notna()
+    y_pre = values.loc[pre, treated].to_numpy(dtype=float)
+    x_pre = values.loc[pre, donors].to_numpy(dtype=float)
+    return y_pre, x_pre
+
+
 def run_ridge_demo() -> int:
-    """CV ridge SC for speed only; skip in-space placebos for demo latency."""
-    from analysis.estimate_part1 import (
-        PRE_END,
-        PRE_START,
-        load_primary_panel,
-    )
+    """CV ridge SC for all five routes; skip in-space placebos for demo latency."""
+    from analysis.estimate_part1 import load_primary_panel
     from analysis.regularized_synth import fit_ridge, leave_one_month_out_cv
 
     panel_path = PROCESSED_DIR / "route_month_period_panel.csv"
@@ -168,13 +181,7 @@ def run_ridge_demo() -> int:
             donor_pool["treated_route"].eq(treated) & donor_pool["passes_hard_rules"],
             "donor_route",
         ].tolist()
-        values = primary.pivot(
-            index="month", columns="route_unit", values="average_speed_mph"
-        )[[treated, *donors]].sort_index()
-        pre = values.index.to_series().between(PRE_START, PRE_END)
-        pre &= values[treated].notna()
-        y_pre = values.loc[pre, treated].to_numpy(dtype=float)
-        x_pre = values.loc[pre, donors].to_numpy(dtype=float)
+        y_pre, x_pre = _ridge_pre_matrices(primary, treated, donors)
         penalty, _cv = leave_one_month_out_cv(y_pre, x_pre)
         fit = fit_ridge(primary, treated, donors, penalty)
         base = float(baseline.loc[treated, "pilot_effect_pct"])
@@ -198,6 +205,127 @@ def run_ridge_demo() -> int:
     comparison.to_csv(out, index=False)
     print(f"\nWrote {out.relative_to(PROJECT_ROOT)}  ({time.time() - t0:.1f}s)")
     print("Demo skips regularized placebos (slow). Full run: python -m analysis.regularized_synth")
+    return 0
+
+
+def run_ridge_b60_demo(solver: str | None = None) -> int:
+    """B60-only CV ridge SC + treated-vs-synthetic figure (talk path)."""
+    from analysis.estimate_part1 import load_primary_panel
+    from analysis.regularized_synth import (
+        fit_ridge,
+        leave_one_month_out_cv,
+        resolve_ridge_solver,
+    )
+    from analysis.viz_demo import plot_part1_ridge_sc_paths_b60
+
+    treated = "B60"
+    solver = resolve_ridge_solver(solver)
+    panel_path = PROCESSED_DIR / "route_month_period_panel.csv"
+    donor_path = PROCESSED_DIR / "final_donor_pool.csv"
+    baseline_path = PROCESSED_DIR / "part1_synthetic_summary.csv"
+    prior_path = PROCESSED_DIR / "regularized_synth_comparison.csv"
+    if not panel_path.exists() or not donor_path.exists():
+        print("Need route_month_period_panel.csv and final_donor_pool.csv.")
+        return 1
+
+    print(
+        f"Nugget 3 live path — ridge SC code demo ({solver} ≡ simplex ridge)\n"
+        "  for ν in grid:\n"
+        "    LOO pre months: build C → nnls → w = v/sum(v); score held-out\n"
+        "  ν* = largest ν within 1 SE of min CV MSE\n"
+        "  refit ŵ on all pre months; plot actual vs synthetic through pilot/post\n"
+        "  (pilot/post never enter ν choice)\n"
+        "  SLSQP fallback: --solver slsqp or MTA_RIDGE_SOLVER=slsqp\n"
+    )
+
+    t0 = time.time()
+    primary = load_primary_panel(panel_path)
+    donor_pool = pd.read_csv(donor_path)
+    donors = donor_pool.loc[
+        donor_pool["treated_route"].eq(treated) & donor_pool["passes_hard_rules"],
+        "donor_route",
+    ].tolist()
+    if len(donors) < 5:
+        print(f"Too few hard-rule donors for {treated}: {len(donors)}")
+        return 1
+
+    y_pre, x_pre = _ridge_pre_matrices(primary, treated, donors)
+    print(
+        f"{treated}: {len(donors)} hard-rule donors, "
+        f"{len(y_pre)} pre months — {solver} ridge CV + refit"
+    )
+    penalty, cv_scores = leave_one_month_out_cv(y_pre, x_pre, method=solver)
+    fit = fit_ridge(primary, treated, donors, penalty, method=solver)
+    fig_path = plot_part1_ridge_sc_paths_b60(
+        monthly=fit.monthly,
+        penalty=penalty,
+        effect=fit.pilot_effect_pct,
+    )
+    elapsed = time.time() - t0
+
+    baseline_effect = None
+    if baseline_path.exists():
+        baseline = pd.read_csv(baseline_path)
+        speed = baseline[baseline["outcome"].eq("average_speed_mph")].set_index(
+            "treated_route"
+        )
+        if treated in speed.index:
+            baseline_effect = float(speed.loc[treated, "pilot_effect_pct"])
+
+    prior_lambda = prior_effect = None
+    if prior_path.exists():
+        prior = pd.read_csv(prior_path).set_index("treated_route")
+        if treated in prior.index:
+            prior_lambda = float(prior.loc[treated, "selected_lambda"])
+            prior_effect = float(prior.loc[treated, "ridge_effect_pct"])
+
+    selected = cv_scores.loc[cv_scores["selected"]].iloc[0]
+    print(
+        f"selected λ={penalty:g}  (CV MSE={selected['cv_mse']:.6g}, "
+        f"1-SE rule on pre months only)"
+    )
+    if baseline_effect is not None:
+        print(f"baseline SC effect: {baseline_effect:+.2f}%")
+    print(
+        f"ridge ATT (pilot):  {fit.pilot_effect_pct:+.4f}%  "
+        f"pre RMSPE={fit.pre_rmspe_pct:.2f}% of baseline"
+    )
+    if prior_effect is not None and prior_lambda is not None:
+        print(
+            f"prior committed ridge: λ={prior_lambda:g}, "
+            f"ATT={prior_effect:+.4f}%  "
+            f"(ΔATT={fit.pilot_effect_pct - prior_effect:+.4f} pp)"
+        )
+    print(
+        f"effective donors={1 / float(fit.weights @ fit.weights):.1f}  "
+        f"max weight={float(fit.weights.max()):.3f}  "
+        f"optimizer_success={fit.optimizer_success}"
+    )
+    print(f"Figure: {fig_path.relative_to(PROJECT_ROOT)}")
+    print(f"Elapsed {elapsed:.2f}s ({solver}; no placebos, no Socrata/rebuild)")
+
+    out = PROCESSED_DIR / "regularized_synth_b60_demo.csv"
+    pd.DataFrame(
+        [
+            {
+                "treated_route": treated,
+                "baseline_effect_pct": baseline_effect,
+                "ridge_effect_pct": fit.pilot_effect_pct,
+                "selected_lambda": penalty,
+                "hard_rule_donors": len(donors),
+                "effective_donors": 1 / float(fit.weights @ fit.weights),
+                "max_weight": float(fit.weights.max()),
+                "ridge_pre_rmspe_pct": fit.pre_rmspe_pct,
+                "optimizer_success": fit.optimizer_success,
+                "solver": solver,
+                "elapsed_seconds": elapsed,
+                "prior_lambda": prior_lambda,
+                "prior_ridge_effect_pct": prior_effect,
+                "figure": str(fig_path.relative_to(PROJECT_ROOT)),
+            }
+        ]
+    ).to_csv(out, index=False)
+    print(f"Wrote {out.relative_to(PROJECT_ROOT)}")
     return 0
 
 
@@ -295,12 +423,21 @@ def socrata_smoke() -> int:
     return 0
 
 
+# Choice 4 binds solver at call time via main()/run_choice (see _ridge_b60_action).
+_B60_SOLVER: str | None = None
+
+
+def _ridge_b60_action() -> int:
+    return run_ridge_b60_demo(solver=_B60_SOLVER)
+
+
 ACTIONS: dict[str, Callable[[], int]] = {
     "1": setup_verify,
     "2": run_part1_fast,
     "3": run_ridge_demo,
-    "4": run_part2_mechanism,
-    "5": socrata_smoke,
+    "4": _ridge_b60_action,
+    "5": run_part2_mechanism,
+    "6": socrata_smoke,
 }
 
 
@@ -315,12 +452,12 @@ def print_menu() -> None:
 
 def run_choice(choice: str) -> int:
     choice = choice.strip()
-    if choice == "6":
+    if choice == "7":
         print("Quit.")
         return 0
     action = ACTIONS.get(choice)
     if action is None:
-        print(f"Unknown choice: {choice!r}. Enter 1–6.")
+        print(f"Unknown choice: {choice!r}. Enter 1–7.")
         return 2
     print(f"\n>>> {dict(MENU_ITEMS)[choice]}")
     return action()
@@ -338,7 +475,7 @@ def interactive_loop() -> int:
             print("\nInterrupted — quit.")
             return 0
         code = run_choice(choice)
-        if choice == "6":
+        if choice == "7":
             return code
         if code != 0:
             print(f"(item exited with code {code})")
@@ -351,7 +488,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--choice",
         type=str,
-        help="Run one menu item non-interactively (1–6), then exit",
+        help="Run one menu item non-interactively (1–7), then exit",
+    )
+    parser.add_argument(
+        "--solver",
+        choices=("nnls", "slsqp"),
+        default=None,
+        help="Ridge solver for B60 menu item 4 (default nnls; or MTA_RIDGE_SOLVER)",
     )
     parser.add_argument(
         "--once",
@@ -359,6 +502,9 @@ def main(argv: list[str] | None = None) -> int:
         help="Show menu, read one choice from stdin, then exit",
     )
     args = parser.parse_args(argv)
+
+    global _B60_SOLVER
+    _B60_SOLVER = args.solver
 
     if Path.cwd().resolve() != PROJECT_ROOT.resolve():
         print(

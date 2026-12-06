@@ -4,11 +4,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
-from scipy.optimize import minimize
+from scipy.optimize import minimize, nnls
 
 from analysis.config import PROCESSED_DIR, RAW_DIR, REPORT_DIR, TREATED_UNITS
 from analysis.estimate_part1 import (
@@ -23,10 +24,30 @@ from analysis.estimate_part1 import (
 )
 from analysis.socrata import CachedSocrataClient
 
-# Candidate λ values; selected by pre-period LOO CV only (no pilot outcomes).
+# Candidate λ / ν values; selected by pre-period LOO CV only (no pilot outcomes).
 LAMBDA_GRID = np.array(
     [0.0, 1e-5, 3e-5, 1e-4, 3e-4, 1e-3, 3e-3, 1e-2, 3e-2, 0.1, 0.3, 1.0]
 )
+
+# Default solver: professor NNLS form (≡ simplex ridge). SLSQP kept as fallback
+# via env MTA_RIDGE_SOLVER=slsqp or CLI --solver slsqp.
+_ALLOWED_RIDGE_SOLVERS = frozenset({"nnls", "slsqp"})
+
+
+def resolve_ridge_solver(method: str | None = None) -> str:
+    """Pick ridge solver: explicit arg > MTA_RIDGE_SOLVER env > nnls default."""
+    if method is None:
+        method = os.environ.get("MTA_RIDGE_SOLVER", "nnls")
+    method = str(method).strip().lower()
+    if method not in _ALLOWED_RIDGE_SOLVERS:
+        raise ValueError(
+            f"Unknown ridge solver {method!r}; use 'nnls' or 'slsqp' "
+            "(env MTA_RIDGE_SOLVER)."
+        )
+    return method
+
+
+DEFAULT_RIDGE_SOLVER = resolve_ridge_solver()
 
 
 @dataclass
@@ -40,10 +61,41 @@ class RidgeFit:
     monthly: pd.DataFrame
 
 
-def solve_ridge_simplex(
+def _ridge_design(y: np.ndarray, x: np.ndarray, penalty: float) -> np.ndarray:
+    """Build C = [(X − y 1ᵀ)/√T; √ν I] for the NNLS ridge formulation."""
+    observations = len(y)
+    centered = (x - y[:, None]) / np.sqrt(observations)
+    if penalty <= 0:
+        return centered
+    ridge_block = np.sqrt(penalty) * np.eye(x.shape[1])
+    return np.vstack([centered, ridge_block])
+
+
+def solve_ridge_simplex_nnls(
     y: np.ndarray, x: np.ndarray, penalty: float
 ) -> tuple[np.ndarray, bool]:
-    """Minimize mean squared error plus L2 weight penalty on the simplex."""
+    """NNLS ≡ simplex ridge: soft sum-to-one then renormalize.
+
+    Solves min_{v≥0} ‖Cv‖² + (1ᵀv − 1)² via nnls on stacked [C; 1ᵀ] vs [0; 1],
+    then returns w = v / sum(v). Same objective as ridge-on-simplex for fixed ν.
+    """
+    donor_count = x.shape[1]
+    design = _ridge_design(y, x, penalty)
+    stacked = np.vstack([design, np.ones((1, donor_count))])
+    target = np.zeros(stacked.shape[0])
+    target[-1] = 1.0
+    coefficients, _residual = nnls(stacked, target)
+    total = float(coefficients.sum())
+    if total <= 0:
+        weights = np.repeat(1.0 / donor_count, donor_count)
+        return weights, False
+    return coefficients / total, True
+
+
+def solve_ridge_simplex_slsqp(
+    y: np.ndarray, x: np.ndarray, penalty: float
+) -> tuple[np.ndarray, bool]:
+    """Legacy SLSQP ridge-on-simplex (kept for timing / equivalence checks)."""
     donor_count = x.shape[1]
     initial = np.repeat(1 / donor_count, donor_count)
     observations = len(y)
@@ -74,17 +126,33 @@ def solve_ridge_simplex(
     return weights, bool(result.success)
 
 
+def solve_ridge_simplex(
+    y: np.ndarray,
+    x: np.ndarray,
+    penalty: float,
+    method: str | None = None,
+) -> tuple[np.ndarray, bool]:
+    """Minimize mean squared error plus L2 weight penalty on the simplex."""
+    method = resolve_ridge_solver(method)
+    if method == "nnls":
+        return solve_ridge_simplex_nnls(y, x, penalty)
+    return solve_ridge_simplex_slsqp(y, x, penalty)
+
+
 def leave_one_month_out_cv(
-    y: np.ndarray, x: np.ndarray
+    y: np.ndarray,
+    x: np.ndarray,
+    method: str | None = None,
 ) -> tuple[float, pd.DataFrame]:
     """Choose λ on pre months only; folds never see pilot/post outcomes."""
+    method = resolve_ridge_solver(method)
     records: list[dict[str, float]] = []
     for penalty in LAMBDA_GRID:
         squared_errors: list[float] = []
         for held_out in range(len(y)):
             training = np.arange(len(y)) != held_out
             weights, success = solve_ridge_simplex(
-                y[training], x[training], float(penalty)
+                y[training], x[training], float(penalty), method=method
             )
             if not success:
                 raise RuntimeError(
@@ -116,8 +184,10 @@ def fit_ridge(
     treated: str,
     donors: list[str],
     penalty: float,
+    method: str | None = None,
 ) -> RidgeFit:
     """Refit ridge weights on the full pre window at the CV-selected λ."""
+    method = resolve_ridge_solver(method)
     values = primary.pivot(
         index="month", columns="route_unit", values="average_speed_mph"
     )[[treated, *donors]].sort_index()
@@ -125,7 +195,7 @@ def fit_ridge(
     pre &= values[treated].notna()
     y_pre = values.loc[pre, treated].to_numpy(dtype=float)
     x_pre = values.loc[pre, donors].to_numpy(dtype=float)
-    weights, success = solve_ridge_simplex(y_pre, x_pre, penalty)
+    weights, success = solve_ridge_simplex(y_pre, x_pre, penalty, method=method)
     synthetic = values[donors].to_numpy(dtype=float) @ weights
     monthly = pd.DataFrame(
         {
@@ -243,7 +313,15 @@ def main() -> None:
         description="Run cross-validated ridge synthetic controls"
     )
     parser.add_argument("--refresh", action="store_true")
+    parser.add_argument(
+        "--solver",
+        choices=sorted(_ALLOWED_RIDGE_SOLVERS),
+        default=None,
+        help="Ridge weight solver (default nnls; or set MTA_RIDGE_SOLVER=slsqp)",
+    )
     args = parser.parse_args()
+    solver = resolve_ridge_solver(args.solver)
+    print(f"ridge solver: {solver}")
     primary = load_primary_panel(PROCESSED_DIR / "route_month_period_panel.csv")
     with CachedSocrataClient(RAW_DIR) as client:
         stop_rows = fetch_historical_route_stops(client, refresh=args.refresh)
@@ -270,8 +348,8 @@ def main() -> None:
         pre &= values[treated].notna()
         y_pre = values.loc[pre, treated].to_numpy(dtype=float)
         x_pre = values.loc[pre, donors].to_numpy(dtype=float)
-        penalty, cv_scores = leave_one_month_out_cv(y_pre, x_pre)
-        fit = fit_ridge(primary, treated, donors, penalty)
+        penalty, cv_scores = leave_one_month_out_cv(y_pre, x_pre, method=solver)
+        fit = fit_ridge(primary, treated, donors, penalty, method=solver)
         effective_donors = 1 / float(fit.weights @ fit.weights)
         comparisons.append(
             {
