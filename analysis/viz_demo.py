@@ -1,6 +1,7 @@
 """Audience-facing EDA and result figures for live demos / slides.
 
-Reads committed `data/processed/` CSVs. Does not re-estimate models.
+Most helpers read committed `data/processed/` CSVs. The B60 ridge path
+helper can optionally refit with the NNLS ridge solver for live talks.
 Named `plot_*` / `save_*` helpers are intended as Colab menu hooks.
 """
 
@@ -527,6 +528,99 @@ def plot_part1_sc_paths(
     return path
 
 
+def _b60_ridge_monthly_live() -> tuple[pd.DataFrame, float, float]:
+    """Live NNLS ridge CV + refit for B60 (processed panels only)."""
+    from analysis.estimate_part1 import PRE_END, PRE_START, load_primary_panel
+    from analysis.regularized_synth import fit_ridge, leave_one_month_out_cv
+
+    treated = "B60"
+    primary = load_primary_panel(PROCESSED_DIR / "route_month_period_panel.csv")
+    donor_pool = pd.read_csv(PROCESSED_DIR / "final_donor_pool.csv")
+    donors = donor_pool.loc[
+        donor_pool["treated_route"].eq(treated) & donor_pool["passes_hard_rules"],
+        "donor_route",
+    ].tolist()
+    values = primary.pivot(
+        index="month", columns="route_unit", values="average_speed_mph"
+    )[[treated, *donors]].sort_index()
+    pre = values.index.to_series().between(PRE_START, PRE_END) & values[treated].notna()
+    y_pre = values.loc[pre, treated].to_numpy(dtype=float)
+    x_pre = values.loc[pre, donors].to_numpy(dtype=float)
+    penalty, _scores = leave_one_month_out_cv(y_pre, x_pre, method="nnls")
+    fit = fit_ridge(primary, treated, donors, penalty, method="nnls")
+    return fit.monthly.copy(), float(penalty), float(fit.pilot_effect_pct)
+
+
+def plot_part1_ridge_sc_paths_b60(
+    *,
+    live: bool = True,
+    monthly: pd.DataFrame | None = None,
+    penalty: float | None = None,
+    effect: float | None = None,
+    out_dir: Path | None = None,
+    show: bool = False,
+) -> Path:
+    """B60 actual vs NNLS ridge synthetic — Part 1 treated-vs-synthetic figure.
+
+    Default ``live=True`` refits with the professor NNLS ridge solver on the
+    committed panel + donor pool (no raw rebuild). Pass ``monthly`` / ``penalty``
+    / ``effect`` to reuse a fit already computed by the demo menu. Set
+    ``live=False`` (and omit monthly) to plot committed
+    ``regularized_synth_monthly.csv`` for B60 only.
+    """
+    _style()
+    treated = "B60"
+    synth_col = "synthetic_regularized"
+    if monthly is not None:
+        series = monthly.sort_values("month")
+        if penalty is None or effect is None:
+            raise ValueError("penalty and effect are required when monthly is provided")
+    elif live:
+        series, penalty, effect = _b60_ridge_monthly_live()
+        series = series.sort_values("month")
+    else:
+        stored = pd.read_csv(
+            PROCESSED_DIR / "regularized_synth_monthly.csv", parse_dates=["month"]
+        )
+        series = stored[stored["treated_route"].eq(treated)].sort_values("month")
+        if series.empty:
+            raise ValueError("No ridge monthly rows for B60")
+        cmp = pd.read_csv(PROCESSED_DIR / "regularized_synth_comparison.csv")
+        row = cmp.loc[cmp["treated_route"].eq(treated)].iloc[0]
+        penalty = float(row["selected_lambda"])
+        effect = float(row["ridge_effect_pct"])
+
+    fig, ax = plt.subplots(figsize=(10, 5.2))
+    ax.plot(
+        series["month"],
+        series["actual"],
+        color=TREATED_COLOR,
+        lw=2.2,
+        label=f"{treated} actual",
+    )
+    ax.plot(
+        series["month"],
+        series[synth_col],
+        color=RIDGE_COLOR,
+        lw=2.0,
+        ls="--",
+        label="ridge synthetic (NNLS)",
+    )
+    _mark_policy(ax)
+    ax.set_title(
+        f"Part 1 ridge SC — {treated} "
+        f"(λ={penalty:g}, pilot effect {effect:+.2f}%)"
+    )
+    ax.set_xlabel("Month")
+    ax.set_ylabel("Average speed (mph)")
+    ax.legend(loc="best")
+    fig.autofmt_xdate()
+    path = _save(fig, "part1_ridge_sc_paths_b60.png", out_dir)
+    if show:
+        pass
+    return path
+
+
 def plot_part1_sc_paths_all_routes(
     outcome: str = "average_speed_mph",
     *,
@@ -964,6 +1058,7 @@ DEMO_FIGURE_HOOKS: dict[str, Callable[..., Path]] = {
     "plot_donor_pool_screen": plot_donor_pool_screen,
     "plot_treated_vs_donor_speed_paths": plot_treated_vs_donor_speed_paths,
     "plot_part1_sc_paths": plot_part1_sc_paths,
+    "plot_part1_ridge_sc_paths_b60": plot_part1_ridge_sc_paths_b60,
     "plot_part1_sc_paths_all_routes": plot_part1_sc_paths_all_routes,
     "plot_part1_sc_effects": plot_part1_sc_effects,
     "plot_part1_ridge_vs_baseline": plot_part1_ridge_vs_baseline,
@@ -975,12 +1070,12 @@ DEMO_FIGURE_HOOKS: dict[str, Callable[..., Path]] = {
     "plot_prelim_data_histograms": plot_prelim_data_histograms,
 }
 
-# Presentation order requested by user.
+# Presentation order: Part 1 treated-vs-synthetic is B60 NNLS ridge (not five-route classical SC).
 RECOMMENDED_DEMO_SEQUENCE: list[tuple[str, Callable[..., Path], dict]] = [
     ("clean_primary_vs_full_speed.png", plot_primary_vs_full_speed, {}),
     ("clean_sample_funnel.png", plot_sample_funnel, {}),
     ("clean_treated_vs_donors_b60.png", plot_treated_vs_donor_speed_paths, {"treated": "B60"}),
-    ("part1_sc_paths_all_routes.png", plot_part1_sc_paths_all_routes, {}),
+    ("part1_ridge_sc_paths_b60.png", plot_part1_ridge_sc_paths_b60, {"live": True}),
     ("part2_intensity_quartiles.png", plot_part2_intensity_quartiles, {}),
     ("prelim_data_histograms.png", plot_prelim_data_histograms, {}),
 ]

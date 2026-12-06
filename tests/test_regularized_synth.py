@@ -46,3 +46,11 @@ def test_loo_cv_selects_from_grid() -> None:
     assert selected in set(scores["lambda"])
     assert bool(scores.loc[scores["lambda"].eq(selected), "selected"].iloc[0])
     assert scores["selected"].sum() == 1
+
+
+def test_b60_ridge_path_figure_from_committed_monthly(tmp_path) -> None:
+    from analysis.viz_demo import plot_part1_ridge_sc_paths_b60
+
+    path = plot_part1_ridge_sc_paths_b60(live=False, out_dir=tmp_path)
+    assert path.name == "part1_ridge_sc_paths_b60.png"
+    assert path.exists() and path.stat().st_size > 0

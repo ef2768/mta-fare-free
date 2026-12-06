@@ -209,9 +209,10 @@ def run_ridge_demo() -> int:
 
 
 def run_ridge_b60_demo() -> int:
-    """B60-only CV ridge SC via NNLS; processed panels only (no raw rebuild)."""
+    """B60-only CV ridge SC via NNLS + treated-vs-synthetic figure (talk path)."""
     from analysis.estimate_part1 import load_primary_panel
     from analysis.regularized_synth import fit_ridge, leave_one_month_out_cv
+    from analysis.viz_demo import plot_part1_ridge_sc_paths_b60
 
     treated = "B60"
     panel_path = PROCESSED_DIR / "route_month_period_panel.csv"
@@ -221,6 +222,15 @@ def run_ridge_b60_demo() -> int:
     if not panel_path.exists() or not donor_path.exists():
         print("Need route_month_period_panel.csv and final_donor_pool.csv.")
         return 1
+
+    print(
+        "Nugget 3 live path — ridge SC code demo (NNLS ≡ simplex ridge)\n"
+        "  for ν in grid:\n"
+        "    LOO pre months: build C → nnls → w = v/sum(v); score held-out\n"
+        "  ν* = largest ν within 1 SE of min CV MSE\n"
+        "  refit ŵ on all pre months; plot actual vs synthetic through pilot/post\n"
+        "  (pilot/post never enter ν choice)\n"
+    )
 
     t0 = time.time()
     primary = load_primary_panel(panel_path)
@@ -240,6 +250,11 @@ def run_ridge_b60_demo() -> int:
     )
     penalty, cv_scores = leave_one_month_out_cv(y_pre, x_pre, method="nnls")
     fit = fit_ridge(primary, treated, donors, penalty, method="nnls")
+    fig_path = plot_part1_ridge_sc_paths_b60(
+        monthly=fit.monthly,
+        penalty=penalty,
+        effect=fit.pilot_effect_pct,
+    )
     elapsed = time.time() - t0
 
     baseline_effect = None
@@ -280,6 +295,7 @@ def run_ridge_b60_demo() -> int:
         f"max weight={float(fit.weights.max()):.3f}  "
         f"optimizer_success={fit.optimizer_success}"
     )
+    print(f"Figure: {fig_path.relative_to(PROJECT_ROOT)}")
     print(f"Elapsed {elapsed:.2f}s (NNLS; no placebos, no Socrata/rebuild)")
 
     out = PROCESSED_DIR / "regularized_synth_b60_demo.csv"
@@ -299,6 +315,7 @@ def run_ridge_b60_demo() -> int:
                 "elapsed_seconds": elapsed,
                 "prior_lambda": prior_lambda,
                 "prior_ridge_effect_pct": prior_effect,
+                "figure": str(fig_path.relative_to(PROJECT_ROOT)),
             }
         ]
     ).to_csv(out, index=False)
