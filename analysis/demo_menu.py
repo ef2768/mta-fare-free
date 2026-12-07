@@ -197,7 +197,7 @@ def run_ridge_demo() -> int:
         )
         print(
             f"{treated}: baseline={base:+.2f}%  ridge={fit.pilot_effect_pct:+.2f}%  "
-            f"λ={penalty:g}  donors={len(donors)}"
+            f"ν={penalty:g}  donors={len(donors)}"
         )
 
     comparison = pd.DataFrame(rows)
@@ -281,7 +281,7 @@ def run_ridge_b60_demo(solver: str | None = None) -> int:
 
     selected = cv_scores.loc[cv_scores["selected"]].iloc[0]
     print(
-        f"selected λ={penalty:g}  (CV MSE={selected['cv_mse']:.6g}, "
+        f"selected ν={penalty:g}  (CV MSE={selected['cv_mse']:.6g}, "
         f"1-SE rule on pre months only)"
     )
     if baseline_effect is not None:
@@ -292,7 +292,7 @@ def run_ridge_b60_demo(solver: str | None = None) -> int:
     )
     if prior_effect is not None and prior_lambda is not None:
         print(
-            f"prior committed ridge: λ={prior_lambda:g}, "
+            f"prior committed ridge: ν={prior_lambda:g}, "
             f"ATT={prior_effect:+.4f}%  "
             f"(ΔATT={fit.pilot_effect_pct - prior_effect:+.4f} pp)"
         )
