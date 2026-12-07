@@ -609,7 +609,7 @@ def plot_part1_ridge_sc_paths_b60(
     _mark_policy(ax)
     ax.set_title(
         f"Part 1 ridge SC — {treated} "
-        f"(λ={penalty:g}, pilot effect {effect:+.2f}%)"
+        f"(ν={penalty:g}, pilot effect {effect:+.2f}%)"
     )
     ax.set_xlabel("Month")
     ax.set_ylabel("Average speed (mph)")
@@ -723,7 +723,7 @@ def plot_part1_ridge_vs_baseline(
     ax.set_ylabel("Pilot effect (%)")
     ax.set_title("Part 1 — baseline vs ridge synthetic control")
     for i, row in enumerate(cmp.itertuples()):
-        ax.text(i + width / 2, row.ridge_effect_pct, f"λ={row.selected_lambda:g}", ha="center", va="bottom" if row.ridge_effect_pct >= 0 else "top", fontsize=8, color=RIDGE_COLOR)
+        ax.text(i + width / 2, row.ridge_effect_pct, f"ν={row.selected_lambda:g}", ha="center", va="bottom" if row.ridge_effect_pct >= 0 else "top", fontsize=8, color=RIDGE_COLOR)
     ax.legend()
     path = _save(fig, "part1_ridge_vs_baseline.png", out_dir)
     if show:
