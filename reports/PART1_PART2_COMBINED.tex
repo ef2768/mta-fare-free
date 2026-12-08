@@ -324,6 +324,11 @@ The model is
 \end{align*}
 \(\beta_1\) describes how segment travel time changes as boardings increase under paid service. \(\beta_2\) captures a general travel-time difference during free service that does not depend on boardings. \(\beta_3\) asks whether the boardings--travel-time relationship changes when fares are free. A negative \(\beta_3\) means additional boardings produce less delay when fares are free, supporting the theory. A positive \(\beta_3\) means additional boardings are associated with more segment time under free service, against the expected mechanism. This remains a proxy: segment travel time also includes traffic, signals, and other delays.
 
+\paragraph{Literature provenance.}
+The linear role of \(\beta_1\) is standard in the bus-cost literature. Mohring's published model writes expected time per bus-mile as running time at cruising speed, plus fixed passenger-handling time \(\varepsilon\) times passengers boarded and alighted per mile, plus expected stopping/starting time \citep[eq.~(3)]{Mohring:1972}. That fixed per-passenger handling time is the conceptual counterpart of our \(\beta_1\). Parry and Small use a closely related linear form for bus in-vehicle time per passenger-mile: moving time plus occupancy times average dwell time per passenger from boarding and alighting, divided by trip length \citep[eq.~(3c)]{ParrySmall:2009}. Neither published source estimates, or even writes down, an interaction of free-fare status with boardings per trip. The \(\mathrm{Free}\times\mathrm{BPT}\) term (\(\beta_3\))---and the associated test that free boarding changes the per-passenger slope---is original to this project.
+
+Published parameter values also motivate a rough 2--4~second literature band for paid boarding/alighting delay. Mohring's Appendix reports \(\varepsilon \approx 2.6\)~seconds to board in New York when fare collection is required, versus \(\varepsilon \approx 1.5\)~seconds for unloading in New York and for both loading and unloading in London \citep[p.~603]{Mohring:1972}. Parry and Small's online appendix adopts midrange Highway Capacity Manual values for typical boarding and alighting together, yielding \(4.275\)~seconds per passenger for U.S.\ cities under cash payment (and \(3.375\)~seconds for London under prepayment) \citep{ParrySmall:2009App}. Our paid-service slope \(\hat\beta_1\) is on the order of about two seconds per boarding, inside that band, though the outcome remains segment travel time rather than door-open dwell.
+
 \paragraph{Fixed effects.}
 Observations are not naturally comparable across segments, months, weekdays, or hours. The model removes four sets of fixed effects: segment, month, weekday, and hour. Conceptually, each observation is compared with what is normal for that segment, month, weekday, and hour. The code repeatedly removes these averages until all four sets are effectively zero, because removing one set can partially reintroduce another.
 
@@ -338,13 +343,16 @@ The main interaction is
 +0.0101 \text{ minutes}
   \approx +0.61 \text{ seconds per additional boarding},
 \]
-with 95\% interval \(-0.46\) to \(+1.67\)~seconds. The data therefore permit a modest time saving, no effect, or a modest increase in delay. The sign also changes across AM, PM, and other specifications.
+with 95\% interval \(-0.46\) to \(+1.67\)~seconds. The data therefore permit a modest time saving, no effect, or a modest increase in delay. The sign also changes across AM, PM, and other specifications. Relative to the paid slope \(\hat\beta_1 \approx 1.94\)~seconds per boarding, that interval rules out only a large proportional saving---above roughly \(24\%\) of paid boarding time---not a small one.
+
+\paragraph{Comparison to historical fare-collection gaps.}
+Mohring's New York versus London contrast is useful as a question rather than a contradiction. With fare collection, New York boarding took \(2.6\)~seconds; London (prepayment, no coin collection at the door) took \(1.5\)~seconds, about \(40\%\) less \citep[p.~603]{Mohring:1972}. Our confidence interval rules out free-fare savings larger than about \(24\%\) of the paid slope. Why might a modern free-fare pilot save less than that historical gap? Payment technology is different: OMNY and MetroCard tapping already take far less time than 1970s coin fares, so removing payment removes less. And some riders already board without paying, which shrinks the intensive-margin gain from making the route officially free. The Mohring numbers are also more than fifty years old and compare cities, not a within-route policy change. The point is not that the older figures are wrong, but that today's residual boarding-time margin may be thinner than the classic fare-collection margin.
 
 We only use a precise boarding-time estimate if the expected negative sign appears; the estimate is reasonably precise; AM, PM, and other specifications agree; results are not controlled by one route; placebo assignments support the result; and fixed-effect validation passes. Only the fixed-effect validation clearly passes. The formal decision is therefore
 \[
 \texttt{prefer\_bounds\_over\_point\_estimate}.
 \]
-In plain English: we tested the available public data, but they cannot reliably identify the exact number of boarding seconds saved. Part~3 must show the assumptions under which free fares are worthwhile rather than treating this analysis as a precise answer.
+In plain English: we tested the available public data, but they cannot reliably identify the exact number of boarding seconds saved. Welfare calculations should treat this analysis as a bound rather than a precise boarding-time estimate.
 
 \subsection{Boarding-intensity groups}
 
@@ -458,8 +466,49 @@ Ridership increased. In the MTA APC evaluation, school-month weekday ridership r
 
 A speed slowdown is observed, but not on every route. The five-route average is about \(-0.5\%\) relative to synthetic paid routes. B60 slows by \(2.8\%\) and speeds up again after fares return. The other routes are mixed.
 
-There is no evidence that each passenger boarded faster. The per-boarding interaction is \(+0.61\)~seconds, with a 95\% interval of \(-0.46\) to \(+1.67\)~seconds.
+There is no evidence that each passenger boarded faster. The per-boarding interaction is \(+0.61\)~seconds, with a 95\% interval of \(-0.46\) to \(+1.67\)~seconds. That interval rules out only savings above about \(24\%\) of the paid per-boarding slope; smaller savings remain possible. Relative to Mohring's historical New York--London boarding gap (\(\approx 40\%\)), a thinner modern margin is plausible given tap payment and unpaid boardings under fares.
 
 The busiest segments slowed down less than the quietest segments, by about \(4.5\)~seconds across routes and \(3.8\)~seconds within the same route. Both intervals include zero. The direction is stable. The difference is not established.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{References}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{thebibliography}{99}
+
+\bibitem[Mohring(1972)]{Mohring:1972}
+Herbert Mohring.
+\newblock Optimization and scale economies in urban bus transportation.
+\newblock \emph{American Economic Review}, 62(4):591--604, September 1972.
+\newblock Equation~(3) on p.~596 writes expected time per mile as running
+time plus passenger-handling time times boardings/alightings plus expected
+stopping time. Appendix, p.~603, reports \(\varepsilon \approx 2.6\)~s to
+board in New York with fare collection and \(\varepsilon \approx 1.5\)~s for
+London loading/unloading (and New York unloading).
+\newblock (The 1971 Minnesota discussion paper numbered the mile-time
+identity as eq.~17; the published AER renumbers it as eq.~(3).)
+
+\bibitem[Parry and Small(2009)]{ParrySmall:2009}
+Ian~W.~H. Parry and Kenneth~A. Small.
+\newblock Should urban transit subsidies be reduced?
+\newblock \emph{American Economic Review}, 99(3):700--724, June 2009.
+\newblock DOI: \url{https://doi.org/10.1257/aer.99.3.700}.
+\newblock Equation~(3c) is the published bus in-vehicle-time identity with a
+linear dwell component (same equation number as in the authors' 2009
+preprint). Exact print page of (3c) within 700--724 was not re-checked
+against a paginated PDF in this pass; the equation number and substance are
+confirmed from the published AER HTML.
+
+\bibitem[Parry and Small(2009, app.)]{ParrySmall:2009App}
+Ian~W.~H. Parry and Kenneth~A. Small.
+\newblock Online appendix to ``Should urban transit subsidies be reduced?''
+\newblock \emph{American Economic Review}, 99(3), 2009.
+\newblock ``Dwell times'' paragraph (appendix pagination App-14 in the
+authors' materials): midrange TRB~(2000) Exhibit~27-9 values, two doors,
+cash payment for U.S.\ cities \(\Rightarrow 4.275\)~seconds per passenger
+for boarding and alighting together (\(3.375\)~s for London under
+prepayment).
+
+\end{thebibliography}
 
 \end{document}

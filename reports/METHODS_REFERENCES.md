@@ -1,4 +1,32 @@
-# Synthetic-control methods and regularization
+# Methods references
+
+## Bus boarding / dwell time (Part 2 mechanism)
+
+Mohring, Herbert (1972), “Optimization and Scale Economies in Urban Bus
+Transportation,” *American Economic Review* 62(4), 591–604.
+
+- JSTOR: https://www.jstor.org/stable/1806101
+- Published eq. (3), p. 596: expected time per mile = running time +
+  passenger-handling time × boardings/alightings + expected stop time
+  (1971 discussion paper numbered this identity as eq. 17).
+- Appendix, p. 603: ε ≈ 2.6 s to board in New York with fare collection;
+  ε ≈ 1.5 s for London loading/unloading and New York unloading.
+
+Parry, Ian W. H., and Kenneth A. Small (2009), “Should Urban Transit
+Subsidies Be Reduced?” *American Economic Review* 99(3), 700–724.
+
+- DOI: https://doi.org/10.1257/aer.99.3.700
+- Published eq. (3c): bus in-vehicle time with linear dwell
+  (occupancy × average boarding+alighting dwell / trip length). Equation
+  number matches the 2009 preprint; exact print page of (3c) within
+  700–724 not re-verified from a paginated PDF here.
+- Online appendix (“Dwell times,” App-14 in authors’ materials): 4.275 s
+  per passenger for U.S. cities (boarding and alighting together; midrange
+  TRB 2000 Exhibit 27-9, cash payment, two doors); 3.375 s for London
+  under prepayment.
+
+Neither paper estimates a Free × boardings interaction; that term is
+original to the Part 2 segment regression in this project.
 
 ## Foundational synthetic control
 
